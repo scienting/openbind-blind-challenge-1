@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 Scienting
+# SPDX-License-Identifier: Apache-2.0
+# Declarative opt-in configuration for GATE-001 Stage-0 audit (RUN-20261216-6006).
+# Disabled by default in config/workflow.yaml so canonical S10 replay stays byte-identical.
+
+run_id: "RUN-20261216-6006"
+gate_id: "GATE-001"
+
+budget:
+  max_wall_clock_minutes: 36.0
+  max_vram_gb: 0.0
+  max_scratch_gb: 0.50
+
+paths:
+  baseline_submission_zip: "results/releases/submission.zip"
+  baseline_submission_sha256: "730f804fb3f55df0946fe764bf98e893deb75f4ede63c3f4e6174609ac5e5b72"
+  s8_backup_zip: "results/releases/S8.zip"
+  cofold_chunks_sha256sums: "results/cofold_chunks/SHA256SUMS.txt"
+  holo_catalog_csv: "data/holo_library/s1_holo_catalog.csv"
+  symmetry_wall_pdb: "data/holo_library/p4322_symmetry_wall.pdb"
+  submission_telemetry_json: "results/releases/submission.telemetry.json"
+  unseen17_dir: "data/validation/unseen17"
+  out_verdict_json: "results/audit/stage0_verdict.json"

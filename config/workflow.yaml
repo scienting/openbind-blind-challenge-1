@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: 2026 Scienting
+# SPDX-License-Identifier: Apache-2.0
+# Master Snakemake configuration for OpenBind Blind Challenge 1 reproduction.
+
+# Execution mode:
+#   - "replay"   : CPU-only byte-exact reproduction of base_assembly and submission from
+#                  SHA-256-verified co-folding chunk archives (256.81 MB / 244.91 MiB,
+#                  256,809,583 bytes) and the locked Track-1 physics trunk.
+#   - "full_gpu" : End-to-end reproduction from provsnap-locked RCSB/HF raw inputs,
+#                  re-executing all 6 dual-engine GPU chunks (278 x 20 = 5,560 CIFs).
+mode: "replay"
+
+# Container images (Apptainer .sif or docker:// URIs; see containers/README.md)
+containers:
+  core_cpu: "containers/core_cpu.sif"
+  physics_soak: "containers/physics_soak.sif"
+  cofold: "containers/cofold.sif"
+
+# External public weight mounts (required only when mode="full_gpu")
+weights:
+  protenix_root: "/weights/protenix_root"
+  openfold3_ckpt: "/weights/of3-ob-2025-06-30-174k.pt"
+  openfold_cache: "/weights/openfold_cache"
+
+# Compute defaults
+threads:
+  cpu_workers: 12
+  gpu_chunk_size: 47
+  of3_precision: "bf16-mixed"   # Use "32-true" on Turing/sm_75 (T4)
+  protenix_seeds: 10
+  of3_seeds: 5
+  of3_samples: 2
+
+# Cryptographic verification anchors
+anchors:
+  track1_physics_zip: "results/releases/track1_physics_trunk.zip"
+  track1_physics_sha256: "a9272c59fc0bb54034c201cce89ab10164e9078b1df08ebd0445dbc923a2f16f"
+  base_assembly_zip: "results/releases/base_assembly.zip"
+  base_assembly_sha256: "2eeebd3e9144550c325564008370b1c067013c27962b3028dacce31f55ce3dd4"
+  submission_zip: "results/releases/submission.zip"
+  submission_sha256: "730f804fb3f55df0946fe764bf98e893deb75f4ede63c3f4e6174609ac5e5b72"
+  cofold_sha256sums: "results/cofold_chunks/SHA256SUMS.txt"
+
+# Opt-in diagnostic and pre-submission audits (default false so canonical S10 replay stays
+# 100% byte-identical unless explicitly switched on).
+opt_in_audits:
+  enable_stage0_gate: false
+  enable_pocket_prior_audit: false
+  enable_prospective_risk_triage: false
+  stage0_gate_config: "config/stage0_gate.yaml"
+  gnina_bin: ""
+  gnina_ld_library_path: ""

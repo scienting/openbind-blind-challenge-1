@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "release": "submission",
+  "archive": "results/releases/submission.zip",
+  "archive_sha256": "730f804fb3f55df0946fe764bf98e893deb75f4ede63c3f4e6174609ac5e5b72",
+  "archive_bytes": 11903553,
+  "submitted_utc": "2026-12-16 01:07 UTC",
+  "username": "scient.ing",
+  "open_code": true,
+  "proprietary_data": false,
+  "model_report_url": "https://research.scient.ing/artifacts/openbind-blind-challenge-1-model-report/",
+  "public_200_metrics": {
+    "rank": 17,
+    "n_teams": 97,
+    "success_rate_pct": 73.0,
+    "hits_200": 146,
+    "se_pp": 3.14,
+    "wilson_ci95_pct": [
+      66.46,
+      78.68
+    ],
+    "clopper_pearson_ci95_pct": [
+      66.28,
+      79.02
+    ],
+    "pb_successes_200": 200,
+    "lddt_pli_mean": 0.85855,
+    "lddt_pli_std": 0.015057,
+    "lddt_pli_successes_200": 157,
+    "bisy_rmsd_mean": 1.528618,
+    "bisy_rmsd_std": 0.148188,
+    "bisy_rmsd_successes_200": 147,
+    "lddt_lp_mean": 0.980288,
+    "lddt_lp_std": 0.001487
+  }
+}

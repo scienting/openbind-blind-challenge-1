@@ -1,0 +1,47 @@
+[
+  {
+    "step": "unpack_or_pull_repo",
+    "elapsed_s": 2.72,
+    "status": "ok"
+  },
+  {
+    "step": "restore_drive_caches",
+    "elapsed_s": 73.84,
+    "status": "ok"
+  },
+  {
+    "step": "install_core_python_deps",
+    "elapsed_s": 5.98,
+    "status": "ok"
+  },
+  {
+    "step": "create_protenix_venv",
+    "elapsed_s": 0.24,
+    "status": "ok"
+  },
+  {
+    "step": "install_protenix_py312",
+    "elapsed_s": 49.37,
+    "status": "ok"
+  },
+  {
+    "step": "create_of3_venv",
+    "elapsed_s": 0.1,
+    "status": "ok"
+  },
+  {
+    "step": "install_of3_py312",
+    "elapsed_s": 31.89,
+    "status": "ok"
+  },
+  {
+    "step": "preflight_checks",
+    "elapsed_s": 45.83,
+    "status": "ok"
+  },
+  {
+    "step": "stage2_production_chunk04",
+    "elapsed_s": 11823.07,
+    "status": "failed_rc_1"
+  }
+]

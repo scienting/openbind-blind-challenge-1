@@ -1,0 +1,57 @@
+# SPDX-FileCopyrightText: 2026 Scienting
+# SPDX-License-Identifier: Apache-2.0
+Bootstrap: docker
+From: nvidia/cuda:12.4.1-cudnn-runtime-ubuntu22.04
+
+%labels
+    Author "Alex Maldonado (aalexmmaldonado)"
+    Project openbind-blind-challenge-1
+    Stages "07"
+    Environment cofold
+    Version 1.0.0
+    CUDA 12.4.1
+
+%files
+    src /app/src
+    scripts /app/scripts
+    resources/openbind_tutorial /app/resources/openbind_tutorial
+
+%post -c /bin/bash
+    set -euo pipefail
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update && apt-get install -y --no-install-recommends \
+        build-essential ca-certificates curl git libgomp1 libxrender1 libxext6 \
+    && rm -rf /var/lib/apt/lists/*
+
+    curl -LsSf https://astral.sh/uv/0.6.14/install.sh | env UV_INSTALL_DIR=/usr/local/bin sh
+    mkdir -p /opt/envs
+
+    # Lean Python 3.13 driver (zero orb-models, zero holostate, zero openstructure)
+    uv venv --python 3.13 /opt/envs/driver_py313
+    uv pip install --no-cache --python /opt/envs/driver_py313/bin/python \
+        "rdkit>=2024.9.1" "gemmi>=0.7.0" "posebusters==0.6.5" \
+        "pandas>=2.2" "numpy>=1.26" "pyyaml>=6.0" "polars>=1.0"
+
+    # Isolated Python 3.12 venv #1: protenix==2.0.0 (biotite==1.4.0, torch==2.7.1)
+    uv venv --python 3.12 /opt/envs/protenix_venv
+    uv pip install --no-cache --python /opt/envs/protenix_venv/bin/python "protenix==2.0.0"
+    ln -sf /opt/envs/protenix_venv/bin/protenix /usr/local/bin/protenix
+
+    # Isolated Python 3.12 venv #2: openfold3==0.5.1 (biotite>=1.6)
+    uv venv --python 3.12 /opt/envs/of3_venv
+    uv pip install --no-cache --python /opt/envs/of3_venv/bin/python "openfold3==0.5.1"
+    ln -sf /opt/envs/of3_venv/bin/run_openfold /usr/local/bin/run_openfold
+
+%environment
+    export PATH="/opt/envs/driver_py313/bin:/usr/local/bin:$PATH"
+    export PYTHONPATH="/app/src:/app/scripts:${PYTHONPATH:-}"
+    export LAYERNORM_TYPE="torch"
+    export PROTENIX_ROOT_DIR="${PROTENIX_ROOT_DIR:-/weights/protenix_root}"
+    export OPENFOLD_CACHE="${OPENFOLD_CACHE:-/weights/openfold_cache}"
+    export OPENFOLD_CACHE_DIR="${OPENFOLD_CACHE_DIR:-/weights/openfold_cache}"
+    export PYTHONHASHSEED=0
+
+%test
+    /opt/envs/driver_py313/bin/python -c "import rdkit, gemmi, posebusters, polars; assert posebusters.__version__ == '0.6.5'"
+    /usr/local/bin/protenix pred --help > /dev/null
+    /usr/local/bin/run_openfold predict --help > /dev/null

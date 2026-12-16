@@ -1,0 +1,48 @@
+{
+  "notebook": "03_OB1_Stage2_Batched_CoFold_Colab",
+  "run_id": "20261214_223542_stage2_chunk02",
+  "created_utc": "2026-12-15T02:34:42.732332+00:00",
+  "python": "3.13.18",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "gpu": {
+    "gpu_name": "NVIDIA L4",
+    "gpu_mem_used_mib": 0.0,
+    "gpu_mem_total_mib": 23034.0,
+    "gpu_util_pct": 0.0,
+    "gpu_temp_c": 35.0,
+    "gpu_power_w": 12.83,
+    "compute_cap": "8.9",
+    "compute_cap_tuple": [
+      8,
+      9
+    ],
+    "cuda_arch": "sm_89"
+  },
+  "cuda_arch": "sm_89",
+  "of3_precision": "bf16-mixed",
+  "chunk_index": 2,
+  "chunk_size": 47,
+  "input_tar": "/content/drive/MyDrive/ob1-colab-tests/ob1_stage2_inputs.tar.gz",
+  "input_sha256": "9b053e2ecf3c3ead6fe554812aa8e9de8dd7bd1f529c291dbd0f90b7394966b6",
+  "of3_ckpt": "/content/weights/of3-ob-2025-06-30-174k.pt",
+  "protenix_root_dir": "/content/protenix_root",
+  "msa_195_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa",
+  "cache_events": {
+    "repo_source": "tarball:ob1_stage2_inputs.tar.gz (15.0 MB)",
+    "of3-ob-2025-06-30-174k.pt": "HIT (Drive -> NVMe, 2287.9 MB)",
+    "protenix_root_dir": "HIT (142.5 MB, copied=1, dir=/content/protenix_root)",
+    "compile_cache_sm_89": "HIT (8.3 MB tarball)",
+    "msa_cache_195aa": "HIT (repo canonical /content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa)",
+    "protenix_root_synced_back": "4 file(s) -> /content/drive/MyDrive/ob1-colab-tests/cache/weights/protenix"
+  },
+  "metrics_summary": {
+    "n_samples": 940,
+    "total_elapsed_s": 14119.45,
+    "peak_vram_mib": 3504.0,
+    "mean_gpu_util_pct": 43.85,
+    "peak_gpu_temp_c": 81.0,
+    "peak_gpu_power_w": 74.3,
+    "peak_ram_gib": 20.06,
+    "min_disk_free_gib": 216.5
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "n_raw_records": 277,
+  "n_dummy_skipped": 0,
+  "n_malformed_skipped": 0,
+  "n_rows_A": 141,
+  "n_rows_B": 141,
+  "n_unpaired_A": 123,
+  "n_unpaired_B": 233,
+  "min_non_gap_A": 23,
+  "min_non_gap_B": 88,
+  "msa_cache_195aa": "data/msa/195aa",
+  "retrieval_source": "ColabFold MMseqs2 API (UniRef30 + ColabFoldDB/colabfold_envdb; 0 PDB IDs / 0 templates)",
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "upstream_attribution": "UniProt Consortium (UniRef30) and ColabFoldDB (Steinegger Lab)",
+  "modifications": "Filtered to canonical 195-aa ZIKV NS2B-NS3 construct and anonymized sequence headers to synthetic pair_row / unpair identifiers.",
+  "a3m_sha256": {
+    "chain_A/non_pairing.a3m": "ffff4e51023ad77cca1b55c796491e3ee09a4dda977c226fcf095017845c6619",
+    "chain_A/pairing.a3m": "2e078d02b44ff9a4990f4086abd6d385f9643c88e688293ce7fedc350e084d0a",
+    "chain_B/non_pairing.a3m": "e0285093e451293950a728b0b41651a1fc7a23acc667a5735bac2c162b2ac832",
+    "chain_B/pairing.a3m": "3788aec15e1d13c8d8729017907508ccbb7d145b1a62391df4eae17260874c4a"
+  }
+}

@@ -1,0 +1,1844 @@
+{
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "queries": {
+    "blind_challenge_174_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "O=C(Nc1cc(Cl)cc(C(=O)Nc2ccc3c(c2)CNCCO3)c1)OCc1ccccc1"
+        }
+      ]
+    },
+    "blind_challenge_175_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "CC(=O)Nc1cc(Cl)cc(C(=O)Nc2cccc(CN)c2)c1"
+        }
+      ]
+    },
+    "blind_challenge_176_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "NCc1cc(F)cc(NC(=O)c2cc(Cl)cc(NC(=O)OCc3ccccc3)c2)c1"
+        }
+      ]
+    },
+    "blind_challenge_177_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "CS(=O)(=O)N(c1cc(Cl)cc(C(=O)Nc2cccc(CN)c2)c1)S(C)(=O)=O"
+        }
+      ]
+    },
+    "blind_challenge_178_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "N[C@H]1CCOc2ccc(NC(=O)c3cc(Cl)cc(NC(=O)OCc4ccccc4)c3)cc21"
+        }
+      ]
+    },
+    "blind_challenge_179_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "CS(=O)(=O)Nc1c(Cl)cc(Cl)cc1C(=O)Nc1cccc(CN)c1"
+        }
+      ]
+    },
+    "blind_challenge_180_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "NCc1cccc(NC(=O)c2cc(N)cc(Cl)c2)c1"
+        }
+      ]
+    },
+    "blind_challenge_181_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "N[C@H]1CCc2ccc(NC(=O)c3cc(Cl)cc(NC(=O)OCc4ccccc4)c3)cc21"
+        }
+      ]
+    },
+    "blind_challenge_182_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "NCc1cc(Cl)cc(C(=O)Nc2cccc(C3CCNCC3)c2)c1"
+        }
+      ]
+    },
+    "blind_challenge_183_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "O=C(Nc1ccc([C@H]2CCNC2)cc1)c1cc(Cl)cc2[nH]ncc12"
+        }
+      ]
+    },
+    "blind_challenge_186_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "CNC(=O)[C@]1(Nc2ccc3c(c2)CNC3)CCc2ccc(Cl)cc21"
+        }
+      ]
+    },
+    "blind_challenge_190_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "COCCNC(=O)[C@@H](Nc1ccc2c(c1)CNC2)c1cc(Cl)cc(C2CC2)c1"
+        }
+      ]
+    },
+    "blind_challenge_192_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "O=C(NCc1ccc(F)cc1)[C@@H](Nc1ccc2c(c1)CNC2)c1cc(Cl)cc2[nH]ncc12"
+        }
+      ]
+    },
+    "blind_challenge_194_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "COC(=O)CNC(=O)[C@@H](Nc1ccc2c(c1)CNC2)c1cc(Cl)cc(C2CC2)c1"
+        }
+      ]
+    },
+    "blind_challenge_196_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "O=C(Nc1ccc2c(c1)CNC2)c1nccc2[nH]ncc12"
+        }
+      ]
+    },
+    "blind_challenge_198_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "Cn1cnc2nc(Cl)cc(C(=O)Nc3ccc4c(c3)CNC4)c21"
+        }
+      ]
+    },
+    "blind_challenge_199_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "N#C[C@]1(Nc2ccc3c(c2)CNC3)C(=O)Nc2ccc(Cl)cc21"
+        }
+      ]
+    },
+    "blind_challenge_200_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "O=C(Nc1ccc2c(c1)OCCNC2)c1cc(Cl)cc2[nH]ncc12"
+        }
+      ]
+    },
+    "blind_challenge_201_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "Cn1cc(CNC(=O)[C@@H](Nc2ccc3c(c2)CNC3)c2cc(Cl)cc(C3CC3)c2)cn1"
+        }
+      ]
+    },
+    "blind_challenge_202_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "O=C(NC[C@H]1CCCO1)[C@@H](Nc1ccc2c(c1)CNC2)c1cc(Cl)cc(C2CC2)c1"
+        }
+      ]
+    },
+    "blind_challenge_205_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "O=C(Nc1ccc2c(c1)CNC2)c1c(Br)cc(Cl)c2[nH]ncc12"
+        }
+      ]
+    },
+    "blind_challenge_206_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "N#Cc1cc(Cl)cc([C@@H](C#N)Nc2ccc3c(c2)CNC3)c1"
+        }
+      ]
+    },
+    "blind_challenge_208_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "CCc1ncc(Cl)cc1C(=O)Nc1ccc2c(c1)CNC2"
+        }
+      ]
+    },
+    "blind_challenge_210_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "O=C(Nc1ccc2c(c1)CNC2)c1cc(Br)cc2[nH]c([C@H]3CCOC3)nc12"
+        }
+      ]
+    },
+    "blind_challenge_211_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "COc1cc(Br)cc2c1NC(=O)[C@@]2(Nc1ccc2c(c1)CNC2)C(N)=O"
+        }
+      ]
+    },
+    "blind_challenge_212_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "O=C1CCN(c2cc(Cl)cc(C(=O)Nc3ccc4c(c3)CNC4)c2)C(=O)N1"
+        }
+      ]
+    },
+    "blind_challenge_214_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "O=C(Nc1ccc2c(c1)CNC2)c1cc(Cl)ccc1OCC(F)(F)F"
+        }
+      ]
+    },
+    "blind_challenge_215_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "N#C[C@@H](Nc1ccc2c(c1)CNC2)c1cccc2c1CCNC2=O"
+        }
+      ]
+    },
+    "blind_challenge_216_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "CCS(=O)(=O)c1ccc(Cl)cc1C(=O)Nc1ccc2c(c1)CNC2"
+        }
+      ]
+    },
+    "blind_challenge_219_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "CNC(=O)[C@@H](Nc1ccc2c(c1)CNC2)c1cc(Cl)cc(C2CC2)c1"
+        }
+      ]
+    },
+    "blind_challenge_220_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "O=C(Nc1ccc2c(c1)CNC2)c1cc(Cl)ccc1SC1CCCC1"
+        }
+      ]
+    },
+    "blind_challenge_221_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "CC(C)COc1ccc(Cl)cc1C(=O)Nc1ccc2c(c1)CNC2"
+        }
+      ]
+    },
+    "blind_challenge_223_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "O=C(Nc1cc(Cl)cc(C(=O)Nc2ccc(C3CNC3)cc2)c1)OCc1ccccc1"
+        }
+      ]
+    },
+    "blind_challenge_224_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "NCc1cccc(NC(=O)c2cc(Cl)cc([C@H]3CCCCN3)c2)c1"
+        }
+      ]
+    },
+    "blind_challenge_225_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "Cc1cc(C(=O)Nc2cccc(CN)c2)c(NC(=O)[C@H]2CCCO2)s1"
+        }
+      ]
+    },
+    "blind_challenge_226_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "N[C@H]1Cc2ccc(NC(=O)c3cc(Cl)cc(NC(=O)OCc4ccccc4)c3)cc2C1"
+        }
+      ]
+    },
+    "blind_challenge_227_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "NCc1ccc(C#CCO)c(NC(=O)c2cc(Cl)cc(NC(=O)OCc3ccccc3)c2)c1"
+        }
+      ]
+    },
+    "blind_challenge_228_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "NCc1cccc(NC(=O)c2cc(Br)cc(-n3cnnn3)c2)c1"
+        }
+      ]
+    },
+    "blind_challenge_229_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "O=C(Nc1cc(Cl)cc(C(=O)Nc2ccc(OC3CNC3)cc2)c1)OCc1ccccc1"
+        }
+      ]
+    },
+    "blind_challenge_230_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "O=C(Nc1cc(Cl)cc(C(=O)Nc2ccc3c(c2)CCNC3)c1)OCc1ccccc1"
+        }
+      ]
+    },
+    "blind_challenge_231_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "N[C@@H]1CCc2cc(NC(=O)c3cc(Cl)cc(NC(=O)OCc4ccccc4)c3)ccc21"
+        }
+      ]
+    },
+    "blind_challenge_232_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "Cc1c(C(=O)Nc2cc(F)cc(CN)c2)cc(C2CC2)n1C"
+        }
+      ]
+    },
+    "blind_challenge_233_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "CCNC(=O)Nc1cc(Cl)cc(C(=O)Nc2cc(C)cc(CN)c2)c1"
+        }
+      ]
+    },
+    "blind_challenge_234_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "CCNC(=O)Nc1cc(Cl)cc(C(=O)Nc2ccc3c(c2)CNCCO3)c1"
+        }
+      ]
+    },
+    "blind_challenge_235_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "CCNC(=O)Nc1cc(Cl)cc(C(=O)Nc2cc(CCCN)ccc2F)c1"
+        }
+      ]
+    },
+    "blind_challenge_236_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "CS(=O)(=O)NC(=O)c1cc(CN)cc(NC(=O)c2cc(Cl)cc(NC(=O)OCc3ccccc3)c2)c1"
+        }
+      ]
+    },
+    "blind_challenge_237_195aa": {
+      "use_msas": true,
+      "use_paired_msas": true,
+      "chains": [
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "A"
+          ],
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "protein",
+          "chain_ids": [
+            "B"
+          ],
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "main_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_main.a3m"
+          ],
+          "paired_msa_file_paths": [
+            "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/colabfold_paired.a3m"
+          ]
+        },
+        {
+          "molecule_type": "ligand",
+          "chain_ids": [
+            "C"
+          ],
+          "smiles": "NCCc1ccc(NC(=O)c2cc(Cl)cc(CN)c2)cc1"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1103 @@
+{
+  "experiment": "M2_pairwise_compatibility_matrix",
+  "scope": "Stage 1 ONLY (Starting Structure Mapping & 3D Compatibility)",
+  "alignment_frame": "7H2O_openstructure_bs4_heavy_atom_contact_ca",
+  "bs_radius_A": 4.0,
+  "n_templates": 187,
+  "n_receptors_pool": 154,
+  "n_symwall_atoms": 80,
+  "bs4_template_shift_summary": {
+    "median_lig_shift_rmsd_A": 0.1187,
+    "p95_lig_shift_rmsd_A": 0.2449,
+    "max_lig_shift_rmsd_A": 0.4346,
+    "median_n_contact_res": 11
+  },
+  "loo_leakage_audit": {
+    "splits_file": "data/benchmark_142/benchmark_splits.json",
+    "used_splits_v2_keys": true,
+    "crystal_loo_leaks": 0,
+    "series_loo_leaks": 0,
+    "crystal_loo_mean_masked": 1.0282,
+    "series_loo_mean_masked": 4.0352
+  },
+  "pair_telemetry_counts": {
+    "total_rows": 6185,
+    "by_dataset": {
+      "bench142_crystal_loo": 1233,
+      "bench142_series_loo": 1325,
+      "blind400": 3627
+    },
+    "mean_pairs_per_query_blind400": 9.07
+  },
+  "bench142_crystal_loo": {
+    "n_targets": 142,
+    "top1_2d_hit_lt15": 44,
+    "top1_2d_hit_rate": 0.3099,
+    "best_3d_hit_lt15": 54,
+    "best_3d_hit_rate": 0.3803,
+    "oracle_top5_hit_lt15": 82,
+    "oracle_top5_hit_rate": 0.5775,
+    "top1_2d_mean_rmsd": 3.1171,
+    "top1_2d_median_rmsd": 2.6535,
+    "best_3d_mean_rmsd": 2.7349,
+    "best_3d_median_rmsd": 2.1503,
+    "oracle_top5_mean_rmsd": 1.6822,
+    "best_3d_mean_lddt_pli": 0.7202,
+    "n_pose_cliffs_top1_2d": 98,
+    "n_pose_cliffs_best_3d": 88,
+    "pose_cliff_roc_on_top1_2d": {
+      "2D_mcs_only": {
+        "roc_auc": 0.7782,
+        "roc_auc_ci95": [
+          0.7028,
+          0.8496
+        ],
+        "pr_auc": 0.9011
+      },
+      "2D_mcs_and_tan": {
+        "roc_auc": 0.859,
+        "roc_auc_ci95": [
+          0.7971,
+          0.9103
+        ],
+        "pr_auc": 0.9391
+      },
+      "3D_mmff_strain_only": {
+        "roc_auc": 0.4381,
+        "roc_auc_ci95": [
+          0.341,
+          0.531
+        ],
+        "pr_auc": 0.7022
+      },
+      "3D_min_vdw_only": {
+        "roc_auc": 0.6436,
+        "roc_auc_ci95": [
+          0.5429,
+          0.7372
+        ],
+        "pr_auc": 0.8153
+      },
+      "3D_s1_ifp_only": {
+        "roc_auc": 0.8017,
+        "roc_auc_ci95": [
+          0.733,
+          0.8668
+        ],
+        "pr_auc": 0.9087
+      },
+      "3D_physics_composite": {
+        "roc_auc": 0.6447,
+        "roc_auc_ci95": [
+          0.5506,
+          0.7349
+        ],
+        "pr_auc": 0.8266
+      },
+      "2D_oof_logreg": {
+        "roc_auc": 0.8629,
+        "roc_auc_ci95": [
+          0.8002,
+          0.914
+        ],
+        "pr_auc": 0.9391
+      },
+      "3D_oof_logreg": {
+        "roc_auc": 0.8738,
+        "roc_auc_ci95": [
+          0.8105,
+          0.9299
+        ],
+        "pr_auc": 0.9423
+      },
+      "combined_2D_plus_3D_oof_logreg": {
+        "roc_auc": 0.9086,
+        "roc_auc_ci95": [
+          0.8559,
+          0.9485
+        ],
+        "pr_auc": 0.9601
+      }
+    },
+    "pose_cliff_roc_on_best_3d": {
+      "2D_mcs_only": {
+        "roc_auc": 0.7841,
+        "roc_auc_ci95": [
+          0.7046,
+          0.8567
+        ],
+        "pr_auc": 0.8546
+      },
+      "2D_mcs_and_tan": {
+        "roc_auc": 0.8272,
+        "roc_auc_ci95": [
+          0.752,
+          0.8921
+        ],
+        "pr_auc": 0.8787
+      },
+      "3D_mmff_strain_only": {
+        "roc_auc": 0.4395,
+        "roc_auc_ci95": [
+          0.3505,
+          0.5404
+        ],
+        "pr_auc": 0.6116
+      },
+      "3D_min_vdw_only": {
+        "roc_auc": 0.5967,
+        "roc_auc_ci95": [
+          0.4996,
+          0.6926
+        ],
+        "pr_auc": 0.7219
+      },
+      "3D_s1_ifp_only": {
+        "roc_auc": 0.7351,
+        "roc_auc_ci95": [
+          0.6503,
+          0.8169
+        ],
+        "pr_auc": 0.8301
+      },
+      "3D_physics_composite": {
+        "roc_auc": 0.513,
+        "roc_auc_ci95": [
+          0.4236,
+          0.6143
+        ],
+        "pr_auc": 0.6786
+      },
+      "combined_2D_plus_3D_oof_logreg": {
+        "roc_auc": 0.827,
+        "roc_auc_ci95": [
+          0.7492,
+          0.8951
+        ],
+        "pr_auc": 0.8662
+      }
+    },
+    "operational_3d_gate_prf": {
+      "tp": 12,
+      "fp": 3,
+      "tn": 51,
+      "fn": 76,
+      "precision": 0.8,
+      "recall": 0.1364,
+      "specificity": 0.9444,
+      "f1": 0.233
+    },
+    "full_stage1_unlock_prf": {
+      "tp": 82,
+      "fp": 22,
+      "tn": 32,
+      "fn": 6,
+      "precision": 0.7885,
+      "recall": 0.9318,
+      "specificity": 0.5926,
+      "f1": 0.8542
+    },
+    "high_mcs_pose_cliff_subset": {
+      "n_high_mcs": 87,
+      "n_cliffs_top1_2d": 48,
+      "n_cliffs_best_3d": 38,
+      "roc_2D_mcs_only": {
+        "roc_auc": 0.645,
+        "roc_auc_ci95": [
+          0.5285,
+          0.7476
+        ],
+        "pr_auc": 0.7464
+      },
+      "roc_3D_physics_composite": {
+        "roc_auc": 0.6116,
+        "roc_auc_ci95": [
+          0.5042,
+          0.7303
+        ],
+        "pr_auc": 0.7094
+      },
+      "roc_3D_mmff_strain_only": {
+        "roc_auc": 0.4439,
+        "roc_auc_ci95": [
+          0.3229,
+          0.5662
+        ],
+        "pr_auc": 0.6044
+      },
+      "roc_3D_min_vdw_only": {
+        "roc_auc": 0.5483,
+        "roc_auc_ci95": [
+          0.4267,
+          0.6707
+        ],
+        "pr_auc": 0.6236
+      },
+      "roc_3D_s1_ifp_only": {
+        "roc_auc": 0.8285,
+        "roc_auc_ci95": [
+          0.7375,
+          0.9091
+        ],
+        "pr_auc": 0.8855
+      },
+      "operational_3d_flag_prf": {
+        "tp": 6,
+        "fp": 2,
+        "tn": 47,
+        "fn": 32,
+        "precision": 0.75,
+        "recall": 0.1579,
+        "specificity": 0.9592,
+        "f1": 0.2609
+      }
+    },
+    "stratum_breakdown": {
+      "fragment": {
+        "n": 51,
+        "top1_2d_hit_lt15": 3,
+        "top1_2d_hit_rate": 0.0588,
+        "best_3d_hit_lt15": 10,
+        "best_3d_hit_rate": 0.1961,
+        "oracle_top5_hit_lt15": 17,
+        "oracle_top5_hit_rate": 0.3333,
+        "top1_2d_mean_rmsd": 4.4556,
+        "best_3d_mean_rmsd": 3.3753,
+        "n_pose_cliffs_best_3d": 41,
+        "cliff_roc_2D_mcs": 0.6427,
+        "cliff_roc_3D_composite": 0.7024,
+        "n_2frag_merge_candidates": 15
+      },
+      "lead": {
+        "n": 91,
+        "top1_2d_hit_lt15": 41,
+        "top1_2d_hit_rate": 0.4505,
+        "best_3d_hit_lt15": 44,
+        "best_3d_hit_rate": 0.4835,
+        "oracle_top5_hit_lt15": 65,
+        "oracle_top5_hit_rate": 0.7143,
+        "top1_2d_mean_rmsd": 2.3669,
+        "best_3d_mean_rmsd": 2.376,
+        "n_pose_cliffs_best_3d": 47,
+        "cliff_roc_2D_mcs": 0.8392,
+        "cliff_roc_3D_composite": 0.5469,
+        "n_2frag_merge_candidates": 32
+      }
+    },
+    "tier_breakdown": {
+      "T1_high_cov_lead": {
+        "n": 54,
+        "top1_2d_hit_lt15": 36,
+        "best_3d_hit_lt15": 41,
+        "oracle_top5_hit_lt15": 49,
+        "best_3d_mean_rmsd": 1.2427,
+        "assigned_single_donor": 32,
+        "assigned_5state_ensemble": 22,
+        "n_2frag_merge_candidates": 10
+      },
+      "T2_mid_cov_lead": {
+        "n": 36,
+        "top1_2d_hit_lt15": 5,
+        "best_3d_hit_lt15": 3,
+        "oracle_top5_hit_lt15": 16,
+        "best_3d_mean_rmsd": 4.0377,
+        "assigned_single_donor": 0,
+        "assigned_5state_ensemble": 36,
+        "n_2frag_merge_candidates": 22
+      },
+      "T3_novel_lead": {
+        "n": 1,
+        "top1_2d_hit_lt15": 0,
+        "best_3d_hit_lt15": 0,
+        "oracle_top5_hit_lt15": 0,
+        "best_3d_mean_rmsd": 3.7479,
+        "assigned_single_donor": 0,
+        "assigned_5state_ensemble": 1,
+        "n_2frag_merge_candidates": 0
+      },
+      "F1_crystal_analog_frag": {
+        "n": 10,
+        "top1_2d_hit_lt15": 1,
+        "best_3d_hit_lt15": 3,
+        "oracle_top5_hit_lt15": 7,
+        "best_3d_mean_rmsd": 3.0551,
+        "assigned_single_donor": 5,
+        "assigned_5state_ensemble": 5,
+        "n_2frag_merge_candidates": 1
+      },
+      "F2a_frag_analog": {
+        "n": 6,
+        "top1_2d_hit_lt15": 0,
+        "best_3d_hit_lt15": 1,
+        "oracle_top5_hit_lt15": 2,
+        "best_3d_mean_rmsd": 3.2975,
+        "assigned_single_donor": 1,
+        "assigned_5state_ensemble": 5,
+        "n_2frag_merge_candidates": 0
+      },
+      "F2b_ambiguous_frag": {
+        "n": 35,
+        "top1_2d_hit_lt15": 2,
+        "best_3d_hit_lt15": 6,
+        "oracle_top5_hit_lt15": 8,
+        "best_3d_mean_rmsd": 3.4801,
+        "assigned_single_donor": 0,
+        "assigned_5state_ensemble": 35,
+        "n_2frag_merge_candidates": 14
+      }
+    },
+    "n_2frag_merge_candidates": 47
+  },
+  "bench142_series_loo": {
+    "n_targets": 142,
+    "top1_2d_hit_lt15": 34,
+    "top1_2d_hit_rate": 0.2394,
+    "best_3d_hit_lt15": 41,
+    "best_3d_hit_rate": 0.2887,
+    "oracle_top5_hit_lt15": 66,
+    "oracle_top5_hit_rate": 0.4648,
+    "top1_2d_mean_rmsd": 3.7007,
+    "top1_2d_median_rmsd": 3.1309,
+    "best_3d_mean_rmsd": 2.9648,
+    "best_3d_median_rmsd": 2.4061,
+    "oracle_top5_mean_rmsd": 1.9546,
+    "best_3d_mean_lddt_pli": 0.7012,
+    "n_pose_cliffs_top1_2d": 108,
+    "n_pose_cliffs_best_3d": 101,
+    "pose_cliff_roc_on_top1_2d": {
+      "2D_mcs_only": {
+        "roc_auc": 0.7872,
+        "roc_auc_ci95": [
+          0.6927,
+          0.8654
+        ],
+        "pr_auc": 0.9189
+      },
+      "2D_mcs_and_tan": {
+        "roc_auc": 0.8328,
+        "roc_auc_ci95": [
+          0.744,
+          0.9047
+        ],
+        "pr_auc": 0.9388
+      },
+      "3D_mmff_strain_only": {
+        "roc_auc": 0.4769,
+        "roc_auc_ci95": [
+          0.3668,
+          0.5818
+        ],
+        "pr_auc": 0.7566
+      },
+      "3D_min_vdw_only": {
+        "roc_auc": 0.6262,
+        "roc_auc_ci95": [
+          0.5269,
+          0.7206
+        ],
+        "pr_auc": 0.8683
+      },
+      "3D_s1_ifp_only": {
+        "roc_auc": 0.7805,
+        "roc_auc_ci95": [
+          0.6889,
+          0.8629
+        ],
+        "pr_auc": 0.9125
+      },
+      "3D_physics_composite": {
+        "roc_auc": 0.6838,
+        "roc_auc_ci95": [
+          0.5839,
+          0.776
+        ],
+        "pr_auc": 0.8744
+      },
+      "2D_oof_logreg": {
+        "roc_auc": 0.8113,
+        "roc_auc_ci95": [
+          0.7159,
+          0.8933
+        ],
+        "pr_auc": 0.9248
+      },
+      "3D_oof_logreg": {
+        "roc_auc": 0.8042,
+        "roc_auc_ci95": [
+          0.7199,
+          0.8762
+        ],
+        "pr_auc": 0.923
+      },
+      "combined_2D_plus_3D_oof_logreg": {
+        "roc_auc": 0.8371,
+        "roc_auc_ci95": [
+          0.7528,
+          0.9042
+        ],
+        "pr_auc": 0.9367
+      }
+    },
+    "pose_cliff_roc_on_best_3d": {
+      "2D_mcs_only": {
+        "roc_auc": 0.7799,
+        "roc_auc_ci95": [
+          0.6968,
+          0.8554
+        ],
+        "pr_auc": 0.886
+      },
+      "2D_mcs_and_tan": {
+        "roc_auc": 0.8154,
+        "roc_auc_ci95": [
+          0.732,
+          0.8857
+        ],
+        "pr_auc": 0.9052
+      },
+      "3D_mmff_strain_only": {
+        "roc_auc": 0.5803,
+        "roc_auc_ci95": [
+          0.4815,
+          0.6774
+        ],
+        "pr_auc": 0.7925
+      },
+      "3D_min_vdw_only": {
+        "roc_auc": 0.6073,
+        "roc_auc_ci95": [
+          0.5099,
+          0.7061
+        ],
+        "pr_auc": 0.7945
+      },
+      "3D_s1_ifp_only": {
+        "roc_auc": 0.6968,
+        "roc_auc_ci95": [
+          0.5933,
+          0.7945
+        ],
+        "pr_auc": 0.8424
+      },
+      "3D_physics_composite": {
+        "roc_auc": 0.6163,
+        "roc_auc_ci95": [
+          0.5206,
+          0.7068
+        ],
+        "pr_auc": 0.8088
+      },
+      "combined_2D_plus_3D_oof_logreg": {
+        "roc_auc": 0.8312,
+        "roc_auc_ci95": [
+          0.7493,
+          0.9044
+        ],
+        "pr_auc": 0.912
+      }
+    },
+    "operational_3d_gate_prf": {
+      "tp": 17,
+      "fp": 4,
+      "tn": 37,
+      "fn": 84,
+      "precision": 0.8095,
+      "recall": 0.1683,
+      "specificity": 0.9024,
+      "f1": 0.2787
+    },
+    "full_stage1_unlock_prf": {
+      "tp": 97,
+      "fp": 25,
+      "tn": 16,
+      "fn": 4,
+      "precision": 0.7951,
+      "recall": 0.9604,
+      "specificity": 0.3902,
+      "f1": 0.87
+    },
+    "high_mcs_pose_cliff_subset": {
+      "n_high_mcs": 63,
+      "n_cliffs_top1_2d": 36,
+      "n_cliffs_best_3d": 32,
+      "roc_2D_mcs_only": {
+        "roc_auc": 0.6337,
+        "roc_auc_ci95": [
+          0.4934,
+          0.7597
+        ],
+        "pr_auc": 0.7204
+      },
+      "roc_3D_physics_composite": {
+        "roc_auc": 0.6842,
+        "roc_auc_ci95": [
+          0.5395,
+          0.8128
+        ],
+        "pr_auc": 0.7324
+      },
+      "roc_3D_mmff_strain_only": {
+        "roc_auc": 0.5,
+        "roc_auc_ci95": [
+          0.3503,
+          0.6398
+        ],
+        "pr_auc": 0.6353
+      },
+      "roc_3D_min_vdw_only": {
+        "roc_auc": 0.5062,
+        "roc_auc_ci95": [
+          0.3701,
+          0.6502
+        ],
+        "pr_auc": 0.6302
+      },
+      "roc_3D_s1_ifp_only": {
+        "roc_auc": 0.7953,
+        "roc_auc_ci95": [
+          0.6804,
+          0.8966
+        ],
+        "pr_auc": 0.8534
+      },
+      "operational_3d_flag_prf": {
+        "tp": 7,
+        "fp": 1,
+        "tn": 30,
+        "fn": 25,
+        "precision": 0.875,
+        "recall": 0.2188,
+        "specificity": 0.9677,
+        "f1": 0.35
+      }
+    },
+    "stratum_breakdown": {
+      "fragment": {
+        "n": 51,
+        "top1_2d_hit_lt15": 7,
+        "top1_2d_hit_rate": 0.1373,
+        "best_3d_hit_lt15": 13,
+        "best_3d_hit_rate": 0.2549,
+        "oracle_top5_hit_lt15": 16,
+        "oracle_top5_hit_rate": 0.3137,
+        "top1_2d_mean_rmsd": 4.2327,
+        "best_3d_mean_rmsd": 2.9883,
+        "n_pose_cliffs_best_3d": 38,
+        "cliff_roc_2D_mcs": 0.7055,
+        "cliff_roc_3D_composite": 0.6437,
+        "n_2frag_merge_candidates": 16
+      },
+      "lead": {
+        "n": 91,
+        "top1_2d_hit_lt15": 27,
+        "top1_2d_hit_rate": 0.2967,
+        "best_3d_hit_lt15": 28,
+        "best_3d_hit_rate": 0.3077,
+        "oracle_top5_hit_lt15": 50,
+        "oracle_top5_hit_rate": 0.5495,
+        "top1_2d_mean_rmsd": 3.4026,
+        "best_3d_mean_rmsd": 2.9516,
+        "n_pose_cliffs_best_3d": 63,
+        "cliff_roc_2D_mcs": 0.8316,
+        "cliff_roc_3D_composite": 0.6372,
+        "n_2frag_merge_candidates": 51
+      }
+    },
+    "tier_breakdown": {
+      "T1_high_cov_lead": {
+        "n": 28,
+        "top1_2d_hit_lt15": 18,
+        "best_3d_hit_lt15": 21,
+        "oracle_top5_hit_lt15": 26,
+        "best_3d_mean_rmsd": 1.0184,
+        "assigned_single_donor": 18,
+        "assigned_5state_ensemble": 10,
+        "n_2frag_merge_candidates": 9
+      },
+      "T2_mid_cov_lead": {
+        "n": 62,
+        "top1_2d_hit_lt15": 9,
+        "best_3d_hit_lt15": 7,
+        "oracle_top5_hit_lt15": 24,
+        "best_3d_mean_rmsd": 3.8119,
+        "assigned_single_donor": 0,
+        "assigned_5state_ensemble": 62,
+        "n_2frag_merge_candidates": 42
+      },
+      "T3_novel_lead": {
+        "n": 1,
+        "top1_2d_hit_lt15": 0,
+        "best_3d_hit_lt15": 0,
+        "oracle_top5_hit_lt15": 0,
+        "best_3d_mean_rmsd": 3.7479,
+        "assigned_single_donor": 0,
+        "assigned_5state_ensemble": 1,
+        "n_2frag_merge_candidates": 0
+      },
+      "F1_crystal_analog_frag": {
+        "n": 3,
+        "top1_2d_hit_lt15": 1,
+        "best_3d_hit_lt15": 2,
+        "oracle_top5_hit_lt15": 3,
+        "best_3d_mean_rmsd": 1.3426,
+        "assigned_single_donor": 2,
+        "assigned_5state_ensemble": 1,
+        "n_2frag_merge_candidates": 0
+      },
+      "F2a_frag_analog": {
+        "n": 5,
+        "top1_2d_hit_lt15": 0,
+        "best_3d_hit_lt15": 1,
+        "oracle_top5_hit_lt15": 1,
+        "best_3d_mean_rmsd": 2.5633,
+        "assigned_single_donor": 0,
+        "assigned_5state_ensemble": 5,
+        "n_2frag_merge_candidates": 0
+      },
+      "F2b_ambiguous_frag": {
+        "n": 43,
+        "top1_2d_hit_lt15": 6,
+        "best_3d_hit_lt15": 10,
+        "oracle_top5_hit_lt15": 12,
+        "best_3d_mean_rmsd": 3.1525,
+        "assigned_single_donor": 0,
+        "assigned_5state_ensemble": 43,
+        "n_2frag_merge_candidates": 16
+      }
+    },
+    "n_2frag_merge_candidates": 67
+  },
+  "blind400": {
+    "n_total": 400,
+    "assigned_single_p4322_donor": 122,
+    "assigned_5state_ensemble": 278,
+    "total_flagged_clash_or_strain": 49,
+    "total_flagged_non_s1_rim": 3,
+    "total_flagged_sym_wall_clash": 0,
+    "total_stereo_valid": 400,
+    "total_chiral_unpinned": 1,
+    "total_2frag_merge_candidates": 114,
+    "tier_table": {
+      "T1_high_cov_lead": {
+        "n": 222,
+        "assigned_single_p4322_donor": 104,
+        "assigned_5state_ensemble": 118,
+        "flagged_clash_or_strain": 27,
+        "flagged_clash_only": 15,
+        "flagged_strain_gt15": 14,
+        "flagged_non_s1_rim": 0,
+        "flagged_sym_wall_clash": 0,
+        "flagged_low_rscc": 45,
+        "is_2frag_merge_candidate": 48,
+        "mean_mcs_s1_cov": 0.8448,
+        "mean_mmff_strain": 5.425,
+        "mean_q154_min_vdw": 0.8711,
+        "mean_s1_ifp_count": 4.221
+      },
+      "T2_mid_cov_lead": {
+        "n": 95,
+        "assigned_single_p4322_donor": 0,
+        "assigned_5state_ensemble": 95,
+        "flagged_clash_or_strain": 18,
+        "flagged_clash_only": 16,
+        "flagged_strain_gt15": 2,
+        "flagged_non_s1_rim": 0,
+        "flagged_sym_wall_clash": 0,
+        "flagged_low_rscc": 28,
+        "is_2frag_merge_candidate": 48,
+        "mean_mcs_s1_cov": 0.6716,
+        "mean_mmff_strain": 4.767,
+        "mean_q154_min_vdw": 0.8447,
+        "mean_s1_ifp_count": 4.158
+      },
+      "T3_novel_lead": {
+        "n": 16,
+        "assigned_single_p4322_donor": 0,
+        "assigned_5state_ensemble": 16,
+        "flagged_clash_or_strain": 3,
+        "flagged_clash_only": 3,
+        "flagged_strain_gt15": 1,
+        "flagged_non_s1_rim": 0,
+        "flagged_sym_wall_clash": 0,
+        "flagged_low_rscc": 1,
+        "is_2frag_merge_candidate": 0,
+        "mean_mcs_s1_cov": 0.3577,
+        "mean_mmff_strain": 4.836,
+        "mean_q154_min_vdw": 0.8292,
+        "mean_s1_ifp_count": 3.625
+      },
+      "F1_crystal_analog_frag": {
+        "n": 16,
+        "assigned_single_p4322_donor": 12,
+        "assigned_5state_ensemble": 4,
+        "flagged_clash_or_strain": 0,
+        "flagged_clash_only": 0,
+        "flagged_strain_gt15": 0,
+        "flagged_non_s1_rim": 0,
+        "flagged_sym_wall_clash": 0,
+        "flagged_low_rscc": 3,
+        "is_2frag_merge_candidate": 1,
+        "mean_mcs_s1_cov": 0.9372,
+        "mean_mmff_strain": 1.453,
+        "mean_q154_min_vdw": 0.8931,
+        "mean_s1_ifp_count": 3.625
+      },
+      "F2a_frag_analog": {
+        "n": 11,
+        "assigned_single_p4322_donor": 6,
+        "assigned_5state_ensemble": 5,
+        "flagged_clash_or_strain": 0,
+        "flagged_clash_only": 0,
+        "flagged_strain_gt15": 0,
+        "flagged_non_s1_rim": 0,
+        "flagged_sym_wall_clash": 0,
+        "flagged_low_rscc": 4,
+        "is_2frag_merge_candidate": 0,
+        "mean_mcs_s1_cov": 0.8713,
+        "mean_mmff_strain": 1.181,
+        "mean_q154_min_vdw": 0.9194,
+        "mean_s1_ifp_count": 2.909
+      },
+      "F2b_ambiguous_frag": {
+        "n": 40,
+        "assigned_single_p4322_donor": 0,
+        "assigned_5state_ensemble": 40,
+        "flagged_clash_or_strain": 1,
+        "flagged_clash_only": 1,
+        "flagged_strain_gt15": 0,
+        "flagged_non_s1_rim": 3,
+        "flagged_sym_wall_clash": 0,
+        "flagged_low_rscc": 5,
+        "is_2frag_merge_candidate": 17,
+        "mean_mcs_s1_cov": 0.7258,
+        "mean_mmff_strain": 1.217,
+        "mean_q154_min_vdw": 0.8957,
+        "mean_s1_ifp_count": 3.35
+      }
+    },
+    "assigned_primary_receptor_counts": {
+      "7IAD": 51,
+      "7H22": 42,
+      "7H2O": 15,
+      "7I9J": 14,
+      "7I9M": 13,
+      "7I9V": 12,
+      "7I9W": 11,
+      "7IAA": 11,
+      "7H25": 11,
+      "7IA3": 8,
+      "7IAB": 8,
+      "9RM6": 8,
+      "7IA8": 7,
+      "7HOX": 7,
+      "7I9O": 7,
+      "7IAJ": 6,
+      "7H2A": 6,
+      "7HOP": 6,
+      "7IAN": 6,
+      "7IA2": 5,
+      "7H1I": 5,
+      "7HP9": 5,
+      "7H28": 5,
+      "7I9T": 5,
+      "7IA5": 5
+    },
+    "assigned_quadrant_counts": {
+      "expanded_t": 175,
+      "expanded_g-": 24,
+      "compact_t": 81,
+      "compact_g-": 120
+    },
+    "top_2frag_merge_candidates": [
+      {
+        "molecule_name": "blind_challenge_003",
+        "tier_v2": "T1_high_cov_lead",
+        "primary_template": "7IA8_A1B8V",
+        "single_cov": 0.8182,
+        "second_parent_pdb": "7HOS",
+        "second_parent_entry_id": "7HOS_A1BGY",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 4,
+        "bridge_dist_A": 1.94
+      },
+      {
+        "molecule_name": "blind_challenge_014",
+        "tier_v2": "F2b_ambiguous_frag",
+        "primary_template": "7HOM_A1BGH",
+        "single_cov": 0.6364,
+        "second_parent_pdb": "7IA9",
+        "second_parent_entry_id": "7IA9_A1B8U",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 4,
+        "bridge_dist_A": 0.51
+      },
+      {
+        "molecule_name": "blind_challenge_044",
+        "tier_v2": "F2b_ambiguous_frag",
+        "primary_template": "7HOR_A1BG0",
+        "single_cov": 0.6364,
+        "second_parent_pdb": "7H1X",
+        "second_parent_entry_id": "7H1X_T6R",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 4,
+        "bridge_dist_A": 2.544
+      },
+      {
+        "molecule_name": "blind_challenge_020",
+        "tier_v2": "F2b_ambiguous_frag",
+        "primary_template": "9RM4_A1JHM",
+        "single_cov": 0.6,
+        "second_parent_pdb": "5LC0",
+        "second_parent_entry_id": "5LC0_6T8",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 4,
+        "bridge_dist_A": 1.244
+      },
+      {
+        "molecule_name": "blind_challenge_031",
+        "tier_v2": "F1_crystal_analog_frag",
+        "primary_template": "7H1X_T6R",
+        "single_cov": 0.7857,
+        "second_parent_pdb": "7H26",
+        "second_parent_entry_id": "7H26_A1AJ0",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 3,
+        "bridge_dist_A": 2.638
+      },
+      {
+        "molecule_name": "blind_challenge_025",
+        "tier_v2": "F2b_ambiguous_frag",
+        "primary_template": "7HOM_A1BGH",
+        "single_cov": 0.7333,
+        "second_parent_pdb": "7IAC",
+        "second_parent_entry_id": "7IAC_A1B8R",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 4,
+        "bridge_dist_A": 1.89
+      },
+      {
+        "molecule_name": "blind_challenge_068",
+        "tier_v2": "T1_high_cov_lead",
+        "primary_template": "7IA5_A1B8M",
+        "single_cov": 0.7778,
+        "second_parent_pdb": "9QS2",
+        "second_parent_entry_id": "9QS2_A1I9X",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 6,
+        "bridge_dist_A": 4.816
+      },
+      {
+        "molecule_name": "blind_challenge_048",
+        "tier_v2": "F2b_ambiguous_frag",
+        "primary_template": "7H2A_Z2Z",
+        "single_cov": 0.6,
+        "second_parent_pdb": "7IA5",
+        "second_parent_entry_id": "7IA5_A1B8M",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 4,
+        "bridge_dist_A": 0.702
+      },
+      {
+        "molecule_name": "blind_challenge_050",
+        "tier_v2": "T2_mid_cov_lead",
+        "primary_template": "7I9T_A1B9D",
+        "single_cov": 0.5294,
+        "second_parent_pdb": "7HP6",
+        "second_parent_entry_id": "7HP6_A1BG5",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 8,
+        "bridge_dist_A": 2.2
+      },
+      {
+        "molecule_name": "blind_challenge_160",
+        "tier_v2": "T2_mid_cov_lead",
+        "primary_template": "7I9J_A1B89",
+        "single_cov": 0.7241,
+        "second_parent_pdb": "7ZLD",
+        "second_parent_entry_id": "7ZLD_IY3",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 8,
+        "bridge_dist_A": 3.505
+      },
+      {
+        "molecule_name": "blind_challenge_134",
+        "tier_v2": "T1_high_cov_lead",
+        "primary_template": "7I9J_A1B89",
+        "single_cov": 0.8438,
+        "second_parent_pdb": "7HP9",
+        "second_parent_entry_id": "7HP9_A1BGP",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 5,
+        "bridge_dist_A": 2.342
+      },
+      {
+        "molecule_name": "blind_challenge_242",
+        "tier_v2": "T1_high_cov_lead",
+        "primary_template": "7I9O_A1B9O",
+        "single_cov": 0.8095,
+        "second_parent_pdb": "7H1J",
+        "second_parent_entry_id": "7H1J_JOV",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 4,
+        "bridge_dist_A": 0.45
+      },
+      {
+        "molecule_name": "blind_challenge_202",
+        "tier_v2": "T1_high_cov_lead",
+        "primary_template": "7I9U_A1B9E",
+        "single_cov": 0.8333,
+        "second_parent_pdb": "7H2J",
+        "second_parent_entry_id": "7H2J_K07",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 5,
+        "bridge_dist_A": 1.649
+      },
+      {
+        "molecule_name": "blind_challenge_213",
+        "tier_v2": "T1_high_cov_lead",
+        "primary_template": "7IAB_A1B8S",
+        "single_cov": 0.8261,
+        "second_parent_pdb": "7H2P",
+        "second_parent_entry_id": "7H2P_A1AKA",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 4,
+        "bridge_dist_A": 2.199
+      },
+      {
+        "molecule_name": "blind_challenge_182",
+        "tier_v2": "T1_high_cov_lead",
+        "primary_template": "7I9P_A1B9N",
+        "single_cov": 0.7917,
+        "second_parent_pdb": "7HPH",
+        "second_parent_entry_id": "7HPH_A1BGS",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 5,
+        "bridge_dist_A": 2.808
+      },
+      {
+        "molecule_name": "blind_challenge_183",
+        "tier_v2": "T1_high_cov_lead",
+        "primary_template": "9RM6_A1JHN",
+        "single_cov": 0.7917,
+        "second_parent_pdb": "7HP9",
+        "second_parent_entry_id": "7HP9_A1BGP",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 5,
+        "bridge_dist_A": 1.049
+      },
+      {
+        "molecule_name": "blind_challenge_193",
+        "tier_v2": "T1_high_cov_lead",
+        "primary_template": "7IAB_A1B8S",
+        "single_cov": 0.8261,
+        "second_parent_pdb": "9QSP",
+        "second_parent_entry_id": "9QSP_A1JAB",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 4,
+        "bridge_dist_A": 1.641
+      },
+      {
+        "molecule_name": "blind_challenge_174",
+        "tier_v2": "T1_high_cov_lead",
+        "primary_template": "7I9L_A1B87",
+        "single_cov": 0.8438,
+        "second_parent_pdb": "7I9V",
+        "second_parent_entry_id": "7I9V_A1B9G",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 5,
+        "bridge_dist_A": 0.789
+      },
+      {
+        "molecule_name": "blind_challenge_288",
+        "tier_v2": "T1_high_cov_lead",
+        "primary_template": "7I9W_A1B9F",
+        "single_cov": 0.76,
+        "second_parent_pdb": "7HOM",
+        "second_parent_entry_id": "7HOM_A1BGH",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 6,
+        "bridge_dist_A": 0.417
+      },
+      {
+        "molecule_name": "blind_challenge_222",
+        "tier_v2": "T1_high_cov_lead",
+        "primary_template": "7IAM_A1B8Z",
+        "single_cov": 0.8261,
+        "second_parent_pdb": "7IAZ",
+        "second_parent_entry_id": "7IAZ_A1CDV",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 4,
+        "bridge_dist_A": 2.29
+      },
+      {
+        "molecule_name": "blind_challenge_254",
+        "tier_v2": "T1_high_cov_lead",
+        "primary_template": "7IA5_A1B8M",
+        "single_cov": 0.8182,
+        "second_parent_pdb": "5H6V",
+        "second_parent_entry_id": "5H6V_7HS",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 4,
+        "bridge_dist_A": 2.432
+      },
+      {
+        "molecule_name": "blind_challenge_284",
+        "tier_v2": "T1_high_cov_lead",
+        "primary_template": "7IA7_A1B8W",
+        "single_cov": 0.8462,
+        "second_parent_pdb": "9QSP",
+        "second_parent_entry_id": "9QSP_A1JAB",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 4,
+        "bridge_dist_A": 2.821
+      },
+      {
+        "molecule_name": "blind_challenge_311",
+        "tier_v2": "T1_high_cov_lead",
+        "primary_template": "9RM7_A1JHL",
+        "single_cov": 0.84,
+        "second_parent_pdb": "7I9S",
+        "second_parent_entry_id": "7I9S_A1B9C",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 4,
+        "bridge_dist_A": 1.058
+      },
+      {
+        "molecule_name": "blind_challenge_294",
+        "tier_v2": "T1_high_cov_lead",
+        "primary_template": "7IA1_A1B8K",
+        "single_cov": 0.75,
+        "second_parent_pdb": "7HOK",
+        "second_parent_entry_id": "7HOK_O2J",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 6,
+        "bridge_dist_A": 0.208
+      },
+      {
+        "molecule_name": "blind_challenge_300",
+        "tier_v2": "T1_high_cov_lead",
+        "primary_template": "7I9S_A1B9C",
+        "single_cov": 0.8261,
+        "second_parent_pdb": "5H6V",
+        "second_parent_entry_id": "5H6V_7HS",
+        "combined_2hit_cov": 1.0,
+        "newly_covered_atoms": 4,
+        "bridge_dist_A": 2.108
+      }
+    ]
+  },
+  "inputs_sha256": {
+    "s1_holo_catalog.json": "4dd3a83ee9eab2bf68cdfb295ec9c95b4800311404f00748ff6fdae0f85525fd",
+    "p4322_154_lddt_lp_rank.csv": "573c822d1fd0dab4898f6e003a6997a4377ddc66e8e6ecdb314021e15dcf24d1",
+    "p4322_symmetry_wall_trimmed80.pdb": "9c849172f998e1ac0ddeb51deb035499c1d2b72b05797597251a8ac18555f097",
+    "benchmark_splits.json": "e78406c8704aa391b1e8f823b0379f7912237e21631730dc7884d6769e6f8156",
+    "blind400_triage.json": "a838d1baf2a1def408de4cb2daa13b25416d7dad622e2ffd6c8b76b9019d23af",
+    "ligand_density_quality.parquet": "2816685d07c2d04cf212177137d0cbdc702fbe91f4224407c79b2edfcb93f938"
+  },
+  "outputs_sha256": {
+    "bench142_compatibility.csv": "2618899ed259ef5034cfe865eadaa6d70fe198a0a397b93a34d154570c71df2c",
+    "blind400_starting_structure_map.csv": "2ae5fb15e34d9c0b3af4b35f65baca9c5c9ff489048156df11b9d64bfc7cd736",
+    "compatibility_pair_telemetry.csv.gz": "f0b8b61f008b659922b94da35c401d366a95e243dee276f5c2f2425057a1a331"
+  },
+  "elapsed_seconds": 79.39
+}

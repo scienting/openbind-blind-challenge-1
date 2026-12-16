@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Scienting
+# SPDX-License-Identifier: Apache-2.0
+FROM ghcr.io/prefix-dev/pixi:0.87.0-jammy
+
+LABEL org.opencontainers.image.authors="Alex Maldonado <alex@scient.ing>" \
+      org.opencontainers.image.title="openbind-bc1-physics-soak" \
+      org.opencontainers.image.version="1.0.0"
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONHASHSEED=0 \
+    OMP_NUM_THREADS=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    OPENMM_CPU_THREADS=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      ca-certificates curl git libgomp1 xz-utils \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY pixi.toml pixi.lock pyproject.toml LICENSE README.md /app/
+COPY src /app/src
+COPY resources/openbind_tutorial /app/resources/openbind_tutorial
+COPY scripts /app/scripts
+
+RUN PIXI_CACHE_DIR=/tmp/pixi-cache pixi install --locked -e physics \
+    && rm -rf /tmp/pixi-cache
+
+ENV PATH="/app/.pixi/envs/physics/bin:${PATH}"
+
+WORKDIR /work
+CMD ["/app/.pixi/envs/physics/bin/python", "--version"]

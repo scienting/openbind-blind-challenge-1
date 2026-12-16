@@ -1,0 +1,204 @@
+{
+    "model_ligands": [
+        "data/holo_library/aligned_s1_ligands/5H4I_7HQ.sdf"
+    ],
+    "reference_ligands": [
+        "C.1.",
+        "D.1."
+    ],
+    "lddt_pli": {
+        "assigned_scores": [
+            {
+                "score": 1.0,
+                "coverage": 1.0,
+                "lddt_pli_n_contacts": 342,
+                "model_ligand": "data/holo_library/aligned_s1_ligands/5H4I_7HQ.sdf",
+                "reference_ligand": "C.1."
+            }
+        ],
+        "model_ligand_unassigned_reason": {},
+        "reference_ligand_unassigned_reason": {
+            "D.1.": [
+                "identity",
+                "Ligands could not be matched (by full graph isomorphism)"
+            ]
+        }
+    },
+    "rmsd": {
+        "assigned_scores": [
+            {
+                "score": 0.07644625753164291,
+                "coverage": 1.0,
+                "lddt_lp": 0.9917582417582418,
+                "bb_rmsd": 0.1232556402683258,
+                "model_ligand": "data/holo_library/aligned_s1_ligands/5H4I_7HQ.sdf",
+                "reference_ligand": "C.1.",
+                "chain_mapping": {
+                    "B": "B"
+                },
+                "bs_ref_res": [
+                    "B.130.",
+                    "B.131.",
+                    "B.136.",
+                    "B.151.",
+                    "B.152.",
+                    "B.162."
+                ],
+                "bs_ref_res_mapped": [
+                    "B.130.",
+                    "B.131.",
+                    "B.136.",
+                    "B.151.",
+                    "B.152.",
+                    "B.162."
+                ],
+                "bs_mdl_res_mapped": [
+                    "B.129.",
+                    "B.130.",
+                    "B.135.",
+                    "B.150.",
+                    "B.151.",
+                    "B.161."
+                ],
+                "inconsistent_residues": [],
+                "transform": [
+                    [
+                        0.9999160170555115,
+                        0.010831627994775772,
+                        -0.007098734378814697,
+                        0.11365795135498047
+                    ],
+                    [
+                        -0.01091812551021576,
+                        0.9998653531074524,
+                        -0.012246675789356232,
+                        -0.8233742713928223
+                    ],
+                    [
+                        0.0069651007652282715,
+                        0.012322988361120224,
+                        0.9998995065689087,
+                        0.2237110137939453
+                    ],
+                    [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ]
+                ]
+            }
+        ],
+        "model_ligand_unassigned_reason": {},
+        "reference_ligand_unassigned_reason": {
+            "D.1.": [
+                "identity",
+                "Ligands could not be matched (by full graph isomorphism)"
+            ]
+        }
+    },
+    "chem_groups": [
+        [
+            "A"
+        ],
+        [
+            "B"
+        ]
+    ],
+    "chem_mapping": [
+        [
+            "A"
+        ],
+        [
+            "B"
+        ]
+    ],
+    "mdl_chains_without_chem_mapping": [],
+    "model_cleanup_log": {
+        "cleaned_residues": {
+            "no_clib": [],
+            "not_linking": []
+        },
+        "cleaned_atoms": {
+            "unknown_atoms": []
+        }
+    },
+    "reference_cleanup_log": {
+        "cleaned_residues": {
+            "no_clib": [],
+            "not_linking": []
+        },
+        "cleaned_atoms": {
+            "unknown_atoms": []
+        }
+    },
+    "arguments": {
+        "model": "data/holo_library/receptors_154/7H2O.pdb",
+        "model_ligands": [
+            "data/holo_library/aligned_s1_ligands/5H4I_7HQ.sdf"
+        ],
+        "reference": "/content/ob1_phase_b/e4_ost_parity/5H4I_7HQ_ref.cif",
+        "reference_ligands": null,
+        "output": "/content/ob1_phase_b/e4_ost_parity/5H4I_7HQ_ost.json",
+        "model_format": null,
+        "reference_format": null,
+        "output_format": "json",
+        "output_by_model_ligand": false,
+        "csv_extra_header": null,
+        "csv_extra_data": null,
+        "model_biounit": null,
+        "reference_biounit": null,
+        "fault_tolerant": true,
+        "residue_number_alignment": false,
+        "substructure_match": false,
+        "coverage_delta": 0.2,
+        "verbosity": 2,
+        "full_results": false,
+        "lddt_pli": true,
+        "lddt_pli_radius": 6.0,
+        "lddt_pli_add_mdl_contacts": true,
+        "rmsd": true,
+        "radius": 4.0,
+        "lddt_lp_radius": 15.0,
+        "full_bs_search": false,
+        "max_symmetries": 10000.0,
+        "min_pep_length": 6,
+        "min_nuc_length": 4,
+        "chem_group_seqid_thresh": 95.0,
+        "chem_map_seqid_thresh": 70.0,
+        "seqres": null,
+        "trg_seqres_mapping": null
+    },
+    "log": [
+        {
+            "message": "Loading data",
+            "level": "Script"
+        },
+        {
+            "message": "Computing LDDT-PLI scores",
+            "level": "Script"
+        },
+        {
+            "message": "Computing pairwise scores for all 2 x 1 ligands",
+            "level": "Script"
+        },
+        {
+            "message": "Computing ligand assignment",
+            "level": "Script"
+        },
+        {
+            "message": "Computing BiSyRMSD scores",
+            "level": "Script"
+        },
+        {
+            "message": "Computing pairwise scores for all 2 x 1 ligands",
+            "level": "Script"
+        },
+        {
+            "message": "Computing ligand assignment",
+            "level": "Script"
+        }
+    ],
+    "ost_version": "2.12.0",
+    "status": "SUCCESS"
+}

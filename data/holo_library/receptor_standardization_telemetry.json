@@ -1,0 +1,1717 @@
+{
+  "experiment": "M3_standardize_154_and_wall",
+  "receptors_154_summary": {
+    "n_receptors": 154,
+    "all_exact_195_res": true,
+    "all_exact_1476_heavy_atoms": true,
+    "all_zero_hydrogens": true,
+    "all_exact_2_ter_records": true,
+    "n_internal_clashes_lt_1p2": 0,
+    "global_min_internal_nonbonded_dist_a": 1.5308,
+    "n_receptors_with_grafted_atoms": 30,
+    "total_grafted_atoms_across_154": 1359,
+    "n_mutated_residues_reverted_to_wt": 4,
+    "mutated_residues_reverted": [
+      {
+        "pdb_id": "5H6V",
+        "chain": "B",
+        "resseq": 29,
+        "crystal_resname": "LYS",
+        "wt_resname": "ARG"
+      },
+      {
+        "pdb_id": "5YOF",
+        "chain": "B",
+        "resseq": 143,
+        "crystal_resname": "SER",
+        "wt_resname": "CYS"
+      },
+      {
+        "pdb_id": "9QS2",
+        "chain": "B",
+        "resseq": 143,
+        "crystal_resname": "SER",
+        "wt_resname": "CYS"
+      },
+      {
+        "pdb_id": "9QSP",
+        "chain": "B",
+        "resseq": 143,
+        "crystal_resname": "SER",
+        "wt_resname": "CYS"
+      }
+    ],
+    "top1_medoid": "7H2O",
+    "top5_medoids": [
+      {
+        "rank": 1,
+        "pdb_id": "7H2O",
+        "loo_lddt_lp": 0.974065
+      },
+      {
+        "rank": 2,
+        "pdb_id": "7H28",
+        "loo_lddt_lp": 0.973968
+      },
+      {
+        "rank": 3,
+        "pdb_id": "7H2A",
+        "loo_lddt_lp": 0.973901
+      },
+      {
+        "rank": 4,
+        "pdb_id": "7H1T",
+        "loo_lddt_lp": 0.973534
+      },
+      {
+        "rank": 5,
+        "pdb_id": "7I9P",
+        "loo_lddt_lp": 0.97301
+      }
+    ],
+    "quadrant_counts_154": {
+      "compact_t": 79,
+      "compact_g-": 31,
+      "expanded_t": 37,
+      "expanded_g-": 7
+    },
+    "tyr161_state_counts_154": {
+      "compact": 110,
+      "expanded": 44
+    },
+    "asp129_rotamer_counts_154": {
+      "t": 116,
+      "g-": 37,
+      "g+": 1
+    },
+    "quadrant_definition": {
+      "tyr161_expanded_rule": "tyr161_oh_shift_a >= 1.0 A from 7H2O (clean bimodal gap 0.947 -> 1.297 A)",
+      "asp129_rotamer_rule": "t: |chi1| >= 120 deg; g-: -120 < chi1 < 0 deg; g+: 0 <= chi1 < 120 deg (7I9Z grouped into compact_g- quadrant)"
+    },
+    "loo_lddt_lp_ceilings": {
+      "k1_7H2O_p2p": 0.974065,
+      "k2_7H2O_7IA8_p2p": 0.986197,
+      "k5_ensemble_p2p": 0.990688,
+      "k154_oracle_p2p": 0.997494,
+      "k1_7H2O_p2a": 0.980964,
+      "k2_7H2O_7IA8_p2a": 0.987118,
+      "k5_ensemble_p2a": 0.988644,
+      "k154_oracle_p2a": 0.994465
+    },
+    "key_receptors": {
+      "7H2O": {
+        "rank": 1,
+        "loo_lddt_lp": 0.974065,
+        "loo_lddt_lp_p2a": 0.980964,
+        "quadrant": "compact_t",
+        "tyr161_chi1_deg": -177.19,
+        "tyr161_oh_shift_a": 0.0,
+        "asp129_chi1_deg": -155.55,
+        "asp129_rotamer": "t",
+        "n_grafted_atoms": 0,
+        "min_internal_dist_a": 2.1567
+      },
+      "7H1T": {
+        "rank": 4,
+        "loo_lddt_lp": 0.973534,
+        "loo_lddt_lp_p2a": 0.981578,
+        "quadrant": "compact_t",
+        "tyr161_chi1_deg": -174.91,
+        "tyr161_oh_shift_a": 0.1748,
+        "asp129_chi1_deg": -155.1,
+        "asp129_rotamer": "t",
+        "n_grafted_atoms": 0,
+        "min_internal_dist_a": 2.1631
+      },
+      "7H26": {
+        "rank": 70,
+        "loo_lddt_lp": 0.959972,
+        "loo_lddt_lp_p2a": 0.97347,
+        "quadrant": "compact_g-",
+        "tyr161_chi1_deg": -177.2,
+        "tyr161_oh_shift_a": 0.3302,
+        "asp129_chi1_deg": -37.77,
+        "asp129_rotamer": "g-",
+        "n_grafted_atoms": 29,
+        "min_internal_dist_a": 2.1586
+      },
+      "7ZLC": {
+        "rank": 88,
+        "loo_lddt_lp": 0.954493,
+        "loo_lddt_lp_p2a": 0.966872,
+        "quadrant": "compact_t",
+        "tyr161_chi1_deg": -175.45,
+        "tyr161_oh_shift_a": 0.4422,
+        "asp129_chi1_deg": -158.65,
+        "asp129_rotamer": "t",
+        "n_grafted_atoms": 90,
+        "min_internal_dist_a": 1.5308
+      },
+      "7I9N": {
+        "rank": 96,
+        "loo_lddt_lp": 0.951427,
+        "loo_lddt_lp_p2a": 0.969173,
+        "quadrant": "expanded_t",
+        "tyr161_chi1_deg": -152.82,
+        "tyr161_oh_shift_a": 1.8232,
+        "asp129_chi1_deg": -154.51,
+        "asp129_rotamer": "t",
+        "n_grafted_atoms": 0,
+        "min_internal_dist_a": 2.1613
+      },
+      "7I9Z": {
+        "rank": 100,
+        "loo_lddt_lp": 0.947069,
+        "loo_lddt_lp_p2a": 0.972291,
+        "quadrant": "compact_g-",
+        "tyr161_chi1_deg": -179.5,
+        "tyr161_oh_shift_a": 0.52,
+        "asp129_chi1_deg": 36.18,
+        "asp129_rotamer": "g+",
+        "n_grafted_atoms": 0,
+        "min_internal_dist_a": 2.1551
+      },
+      "7IA8": {
+        "rank": 106,
+        "loo_lddt_lp": 0.945076,
+        "loo_lddt_lp_p2a": 0.96581,
+        "quadrant": "expanded_t",
+        "tyr161_chi1_deg": -156.08,
+        "tyr161_oh_shift_a": 2.0626,
+        "asp129_chi1_deg": -143.96,
+        "asp129_rotamer": "t",
+        "n_grafted_atoms": 0,
+        "min_internal_dist_a": 2.158
+      },
+      "7I9O": {
+        "rank": 132,
+        "loo_lddt_lp": 0.933556,
+        "loo_lddt_lp_p2a": 0.95934,
+        "quadrant": "expanded_g-",
+        "tyr161_chi1_deg": -153.45,
+        "tyr161_oh_shift_a": 1.9216,
+        "asp129_chi1_deg": -44.53,
+        "asp129_rotamer": "g-",
+        "n_grafted_atoms": 0,
+        "min_internal_dist_a": 2.1529
+      }
+    },
+    "rank_csv_path": "data/holo_library/p4322_154_lddt_lp_rank.csv",
+    "rank_csv_sha256": "573c822d1fd0dab4898f6e003a6997a4377ddc66e8e6ecdb314021e15dcf24d1"
+  },
+  "ref_29hn_parity_and_quadrant": {
+    "pdb_id": "29HN",
+    "role": "official_closed_cZiPro_apo_reference",
+    "n_modeled_residues_29hn": 194,
+    "n_modeled_residues_chain_A_29hn": 38,
+    "n_modeled_residues_chain_B_29hn": 156,
+    "n_standardized_residues_7h2o_pool": 195,
+    "n_shared_exact_chain_resseq_resname": 193,
+    "n_sequence_mismatches_on_shared": 0,
+    "only_in_7h2o_154_pool": [
+      {
+        "chain": "A",
+        "resseq": 88,
+        "resname": "GLU"
+      },
+      {
+        "chain": "B",
+        "resseq": 16,
+        "resname": "GLY"
+      }
+    ],
+    "only_in_29hn": [
+      {
+        "chain": "B",
+        "resseq": 172,
+        "resname": "GLU"
+      }
+    ],
+    "semiglobal_align_matched_pairs": 193,
+    "semiglobal_align_exact_1to1_numbering": 193,
+    "superpose_to_7h2o_ca_rmsd_a": 0.1619,
+    "superpose_to_7h2o_n_ca": 192,
+    "mean_lddt_lp_vs_154_p2p": 0.971536,
+    "mean_lddt_lp_vs_154_p2a": 0.97939,
+    "tyr161_chi1_deg": -178.57,
+    "tyr161_chi1_wrapped_deg": -178.57,
+    "tyr161_oh_shift_a": 0.081,
+    "tyr161_state": "compact",
+    "asp129_chi1_deg": -159.74,
+    "asp129_rotamer": "t",
+    "quadrant": "compact_t"
+  },
+  "symmetry_wall_trimmed80_summary": {
+    "pdb_path": "data/holo_library/p4322_symmetry_wall_trimmed80.pdb",
+    "pdb_sha256": "9c849172f998e1ac0ddeb51deb035499c1d2b72b05797597251a8ac18555f097",
+    "json_path": "data/holo_library/p4322_symmetry_wall_trimmed80.json",
+    "json_sha256": "6f9226523f94488b4806f4115fd50941a187c9c82f01dbbf21a644bc3644955f",
+    "n_heavy_atoms": 80,
+    "stripped_atoms": [
+      {
+        "wall_chain_id": "D",
+        "res_name": "GLU",
+        "res_seq": 66,
+        "atom_name": "CG",
+        "b_iso": 77.51
+      },
+      {
+        "wall_chain_id": "D",
+        "res_name": "GLU",
+        "res_seq": 66,
+        "atom_name": "CD",
+        "b_iso": 86.88
+      },
+      {
+        "wall_chain_id": "D",
+        "res_name": "GLU",
+        "res_seq": 66,
+        "atom_name": "OE1",
+        "b_iso": 89.51
+      },
+      {
+        "wall_chain_id": "D",
+        "res_name": "GLU",
+        "res_seq": 66,
+        "atom_name": "OE2",
+        "b_iso": 88.87
+      }
+    ],
+    "p4322_154_clash_audit": {
+      "clash_cutoff_angstrom": 2.2,
+      "n_p4322_crystals_tested": 154,
+      "untrimmed84_n_clashes_lt_2p2": 3,
+      "untrimmed84_clashes": [
+        {
+          "entry_id": "6KK3_DUU",
+          "pdb_id": "6KK3",
+          "comp_id": "DUU",
+          "min_dist_wall84_a": 1.8724,
+          "nearest_atom_wall84": "D:GLU66.OE2",
+          "min_dist_wall80_a": 3.8003,
+          "nearest_atom_wall80": "D:THR68.OG1"
+        },
+        {
+          "entry_id": "6KPQ_DT0",
+          "pdb_id": "6KPQ",
+          "comp_id": "DT0",
+          "min_dist_wall84_a": 2.0129,
+          "nearest_atom_wall84": "D:GLU66.OE2",
+          "min_dist_wall80_a": 3.9479,
+          "nearest_atom_wall80": "D:THR68.OG1"
+        },
+        {
+          "entry_id": "7I9K_A1B88",
+          "pdb_id": "7I9K",
+          "comp_id": "A1B88",
+          "min_dist_wall84_a": 1.6327,
+          "nearest_atom_wall84": "D:GLU66.OE2",
+          "min_dist_wall80_a": 3.8004,
+          "nearest_atom_wall80": "D:THR68.CG2"
+        }
+      ],
+      "untrimmed84_global_min_dist_a": 1.6327,
+      "trimmed80_n_clashes_lt_2p2": 0,
+      "trimmed80_global_min_dist_a": 2.8295,
+      "trimmed80_global_min_entry": "7I9M_A1B86",
+      "trimmed80_global_min_atom": "D:THR68.OG1",
+      "trimmed80_n_contacts_lt_4p0": 7
+    }
+  },
+  "scoring_py_sync_verification": {
+    "n_bench_targets": 142,
+    "n_exact_pass": 142,
+    "max_bisy_rmsd": 0.0,
+    "min_lddt_pli": 1.0,
+    "min_lddt_lp": 1.0,
+    "tautomer_check_7h2h_passed": true
+  },
+  "per_crystal_wall_distances": [
+    {
+      "entry_id": "5H4I_7HQ",
+      "pdb_id": "5H4I",
+      "comp_id": "7HQ",
+      "min_dist_wall84_a": 7.4488,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.3672,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "5H6V_7HS",
+      "pdb_id": "5H6V",
+      "comp_id": "7HS",
+      "min_dist_wall84_a": 7.3488,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.8254,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "5YOF_7HS",
+      "pdb_id": "5YOF",
+      "comp_id": "7HS",
+      "min_dist_wall84_a": 7.3648,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.6565,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "6KK2_D9U",
+      "pdb_id": "6KK2",
+      "comp_id": "D9U",
+      "min_dist_wall84_a": 2.5491,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 3.6552,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "6KK3_DUU",
+      "pdb_id": "6KK3",
+      "comp_id": "DUU",
+      "min_dist_wall84_a": 1.8724,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 3.8003,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "6KK5_DE6",
+      "pdb_id": "6KK5",
+      "comp_id": "DE6",
+      "min_dist_wall84_a": 2.7448,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 4.5906,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "6KPQ_DT0",
+      "pdb_id": "6KPQ",
+      "comp_id": "DT0",
+      "min_dist_wall84_a": 2.0129,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 3.9479,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H1H_NZ1",
+      "pdb_id": "7H1H",
+      "comp_id": "NZ1",
+      "min_dist_wall84_a": 6.0732,
+      "nearest_atom_wall84": "D:THR68.OG1",
+      "min_dist_wall80_a": 6.0732,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H1I_VWJ",
+      "pdb_id": "7H1I",
+      "comp_id": "VWJ",
+      "min_dist_wall84_a": 4.8004,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 5.6071,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H1J_JOV",
+      "pdb_id": "7H1J",
+      "comp_id": "JOV",
+      "min_dist_wall84_a": 5.7776,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.0253,
+      "nearest_atom_wall80": "E:ASP129.O"
+    },
+    {
+      "entry_id": "7H1L_A1AJM",
+      "pdb_id": "7H1L",
+      "comp_id": "A1AJM",
+      "min_dist_wall84_a": 5.9742,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.7495,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H1M_A1AJN",
+      "pdb_id": "7H1M",
+      "comp_id": "A1AJN",
+      "min_dist_wall84_a": 7.1531,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.3901,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H1N_U4C",
+      "pdb_id": "7H1N",
+      "comp_id": "U4C",
+      "min_dist_wall84_a": 5.5748,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.5071,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H1O_9OI",
+      "pdb_id": "7H1O",
+      "comp_id": "9OI",
+      "min_dist_wall84_a": 8.4103,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 9.0208,
+      "nearest_atom_wall80": "E:ASP129.O"
+    },
+    {
+      "entry_id": "7H1Q_A1AJO",
+      "pdb_id": "7H1Q",
+      "comp_id": "A1AJO",
+      "min_dist_wall84_a": 6.4909,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.6586,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H1R_A1AJP",
+      "pdb_id": "7H1R",
+      "comp_id": "A1AJP",
+      "min_dist_wall84_a": 6.9137,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.1894,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H1S_A1AJQ",
+      "pdb_id": "7H1S",
+      "comp_id": "A1AJQ",
+      "min_dist_wall84_a": 7.173,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.2223,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H1T_W3S",
+      "pdb_id": "7H1T",
+      "comp_id": "W3S",
+      "min_dist_wall84_a": 7.787,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.5946,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H1U_A1AJR",
+      "pdb_id": "7H1U",
+      "comp_id": "A1AJR",
+      "min_dist_wall84_a": 8.4825,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 9.7373,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H1V_A1AJS",
+      "pdb_id": "7H1V",
+      "comp_id": "A1AJS",
+      "min_dist_wall84_a": 6.924,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.0119,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H1W_A1AJT",
+      "pdb_id": "7H1W",
+      "comp_id": "A1AJT",
+      "min_dist_wall84_a": 5.7845,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.4371,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H1X_T6R",
+      "pdb_id": "7H1X",
+      "comp_id": "T6R",
+      "min_dist_wall84_a": 7.4382,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.8197,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H1Y_NNK",
+      "pdb_id": "7H1Y",
+      "comp_id": "NNK",
+      "min_dist_wall84_a": 8.507,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 9.6521,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H1Z_A1AJU",
+      "pdb_id": "7H1Z",
+      "comp_id": "A1AJU",
+      "min_dist_wall84_a": 8.4786,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 9.5082,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H20_A1AJV",
+      "pdb_id": "7H20",
+      "comp_id": "A1AJV",
+      "min_dist_wall84_a": 8.116,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 9.2066,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H21_A1AJY",
+      "pdb_id": "7H21",
+      "comp_id": "A1AJY",
+      "min_dist_wall84_a": 8.6091,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 9.6308,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H22_YX6",
+      "pdb_id": "7H22",
+      "comp_id": "YX6",
+      "min_dist_wall84_a": 5.968,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.0321,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H23_WKY",
+      "pdb_id": "7H23",
+      "comp_id": "WKY",
+      "min_dist_wall84_a": 7.4692,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.2547,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H24_A1AJZ",
+      "pdb_id": "7H24",
+      "comp_id": "A1AJZ",
+      "min_dist_wall84_a": 8.4235,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.7908,
+      "nearest_atom_wall80": "E:ASP129.O"
+    },
+    {
+      "entry_id": "7H25_K4R",
+      "pdb_id": "7H25",
+      "comp_id": "K4R",
+      "min_dist_wall84_a": 7.6027,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.5065,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H26_A1AJ0",
+      "pdb_id": "7H26",
+      "comp_id": "A1AJ0",
+      "min_dist_wall84_a": 6.7576,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.8869,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H27_A1AJ1",
+      "pdb_id": "7H27",
+      "comp_id": "A1AJ1",
+      "min_dist_wall84_a": 9.6881,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 10.9407,
+      "nearest_atom_wall80": "E:LYS107.NZ"
+    },
+    {
+      "entry_id": "7H28_A1AJ2",
+      "pdb_id": "7H28",
+      "comp_id": "A1AJ2",
+      "min_dist_wall84_a": 7.3614,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.2288,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H29_Z2F",
+      "pdb_id": "7H29",
+      "comp_id": "Z2F",
+      "min_dist_wall84_a": 8.869,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 10.2762,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H2A_Z2Z",
+      "pdb_id": "7H2A",
+      "comp_id": "Z2Z",
+      "min_dist_wall84_a": 7.1467,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.1479,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H2C_J4Q",
+      "pdb_id": "7H2C",
+      "comp_id": "J4Q",
+      "min_dist_wall84_a": 5.4291,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.7631,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H2D_GWP",
+      "pdb_id": "7H2D",
+      "comp_id": "GWP",
+      "min_dist_wall84_a": 6.6658,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.853,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H2F_A1AJ6",
+      "pdb_id": "7H2F",
+      "comp_id": "A1AJ6",
+      "min_dist_wall84_a": 5.9438,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.1988,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H2G_ZA9",
+      "pdb_id": "7H2G",
+      "comp_id": "ZA9",
+      "min_dist_wall84_a": 7.4891,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.7529,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H2H_A1AJ4",
+      "pdb_id": "7H2H",
+      "comp_id": "A1AJ4",
+      "min_dist_wall84_a": 6.4713,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.3777,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H2J_K07",
+      "pdb_id": "7H2J",
+      "comp_id": "K07",
+      "min_dist_wall84_a": 7.2021,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.9413,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H2K_A1AJ7",
+      "pdb_id": "7H2K",
+      "comp_id": "A1AJ7",
+      "min_dist_wall84_a": 7.0628,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.8281,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H2L_TT3",
+      "pdb_id": "7H2L",
+      "comp_id": "TT3",
+      "min_dist_wall84_a": 5.055,
+      "nearest_atom_wall84": "D:THR68.OG1",
+      "min_dist_wall80_a": 5.055,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H2N_A1AJ9",
+      "pdb_id": "7H2N",
+      "comp_id": "A1AJ9",
+      "min_dist_wall84_a": 5.5127,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.8701,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H2O_UWD",
+      "pdb_id": "7H2O",
+      "comp_id": "UWD",
+      "min_dist_wall84_a": 8.7543,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 10.1555,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H2P_A1AKA",
+      "pdb_id": "7H2P",
+      "comp_id": "A1AKA",
+      "min_dist_wall84_a": 7.3432,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.3054,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H2Q_A1AKB",
+      "pdb_id": "7H2Q",
+      "comp_id": "A1AKB",
+      "min_dist_wall84_a": 6.0216,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.2009,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7H2R_GWA",
+      "pdb_id": "7H2R",
+      "comp_id": "GWA",
+      "min_dist_wall84_a": 4.2388,
+      "nearest_atom_wall84": "E:TYR130.OH",
+      "min_dist_wall80_a": 4.2388,
+      "nearest_atom_wall80": "E:TYR130.OH"
+    },
+    {
+      "entry_id": "7H2S_A1AKC",
+      "pdb_id": "7H2S",
+      "comp_id": "A1AKC",
+      "min_dist_wall84_a": 7.7747,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.7235,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HOJ_A1BG6",
+      "pdb_id": "7HOJ",
+      "comp_id": "A1BG6",
+      "min_dist_wall84_a": 8.9604,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 10.1063,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HOK_O2J",
+      "pdb_id": "7HOK",
+      "comp_id": "O2J",
+      "min_dist_wall84_a": 4.2908,
+      "nearest_atom_wall84": "D:THR68.OG1",
+      "min_dist_wall80_a": 4.2908,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HOL_ZUC",
+      "pdb_id": "7HOL",
+      "comp_id": "ZUC",
+      "min_dist_wall84_a": 5.3937,
+      "nearest_atom_wall84": "D:THR68.OG1",
+      "min_dist_wall80_a": 5.3937,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HOM_A1BGH",
+      "pdb_id": "7HOM",
+      "comp_id": "A1BGH",
+      "min_dist_wall84_a": 5.7511,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.6499,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HOO_A1BGX",
+      "pdb_id": "7HOO",
+      "comp_id": "A1BGX",
+      "min_dist_wall84_a": 4.7943,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.8202,
+      "nearest_atom_wall80": "D:GLU66.CB"
+    },
+    {
+      "entry_id": "7HOP_A1BGY",
+      "pdb_id": "7HOP",
+      "comp_id": "A1BGY",
+      "min_dist_wall84_a": 8.1596,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 9.3181,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HOQ_A1BGZ",
+      "pdb_id": "7HOQ",
+      "comp_id": "A1BGZ",
+      "min_dist_wall84_a": 4.8317,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.136,
+      "nearest_atom_wall80": "D:GLU66.CB"
+    },
+    {
+      "entry_id": "7HOR_A1BG0",
+      "pdb_id": "7HOR",
+      "comp_id": "A1BG0",
+      "min_dist_wall84_a": 5.9132,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.2857,
+      "nearest_atom_wall80": "C:THR18.OG1"
+    },
+    {
+      "entry_id": "7HOS_A1BGY",
+      "pdb_id": "7HOS",
+      "comp_id": "A1BGY",
+      "min_dist_wall84_a": 7.9123,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 9.2236,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HOT_A1BG2",
+      "pdb_id": "7HOT",
+      "comp_id": "A1BG2",
+      "min_dist_wall84_a": 6.4565,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.6183,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HOU_A1BG3",
+      "pdb_id": "7HOU",
+      "comp_id": "A1BG3",
+      "min_dist_wall84_a": 4.6478,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.051,
+      "nearest_atom_wall80": "D:GLU66.CB"
+    },
+    {
+      "entry_id": "7HOV_A1BGM",
+      "pdb_id": "7HOV",
+      "comp_id": "A1BGM",
+      "min_dist_wall84_a": 5.6144,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.5173,
+      "nearest_atom_wall80": "E:ASP129.O"
+    },
+    {
+      "entry_id": "7HOW_A1BGL",
+      "pdb_id": "7HOW",
+      "comp_id": "A1BGL",
+      "min_dist_wall84_a": 7.6715,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.2664,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HOX_A1BGK",
+      "pdb_id": "7HOX",
+      "comp_id": "A1BGK",
+      "min_dist_wall84_a": 5.9157,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.4465,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HOY_A1BGJ",
+      "pdb_id": "7HOY",
+      "comp_id": "A1BGJ",
+      "min_dist_wall84_a": 4.7057,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.3275,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HOZ_A1BGI",
+      "pdb_id": "7HOZ",
+      "comp_id": "A1BGI",
+      "min_dist_wall84_a": 7.572,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.4763,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HP0_A1BGL",
+      "pdb_id": "7HP0",
+      "comp_id": "A1BGL",
+      "min_dist_wall84_a": 7.7063,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.1318,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HP1_A1BG8",
+      "pdb_id": "7HP1",
+      "comp_id": "A1BG8",
+      "min_dist_wall84_a": 5.9315,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.3059,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HP2_A1BHC",
+      "pdb_id": "7HP2",
+      "comp_id": "A1BHC",
+      "min_dist_wall84_a": 5.3705,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.4564,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HP3_A1BHB",
+      "pdb_id": "7HP3",
+      "comp_id": "A1BHB",
+      "min_dist_wall84_a": 8.2538,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 9.631,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HP4_A1BG4",
+      "pdb_id": "7HP4",
+      "comp_id": "A1BG4",
+      "min_dist_wall84_a": 4.3344,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.3705,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HP5_A1BHA",
+      "pdb_id": "7HP5",
+      "comp_id": "A1BHA",
+      "min_dist_wall84_a": 6.3386,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.3617,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HP6_A1BG5",
+      "pdb_id": "7HP6",
+      "comp_id": "A1BG5",
+      "min_dist_wall84_a": 7.8359,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.9526,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HP7_A1BGN",
+      "pdb_id": "7HP7",
+      "comp_id": "A1BGN",
+      "min_dist_wall84_a": 5.3967,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.2485,
+      "nearest_atom_wall80": "C:THR18.OG1"
+    },
+    {
+      "entry_id": "7HP8_A1BGO",
+      "pdb_id": "7HP8",
+      "comp_id": "A1BGO",
+      "min_dist_wall84_a": 6.2183,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.02,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HP9_A1BGP",
+      "pdb_id": "7HP9",
+      "comp_id": "A1BGP",
+      "min_dist_wall84_a": 5.772,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.8916,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HPA_A1BGQ",
+      "pdb_id": "7HPA",
+      "comp_id": "A1BGQ",
+      "min_dist_wall84_a": 8.5688,
+      "nearest_atom_wall84": "C:THR18.OG1",
+      "min_dist_wall80_a": 8.5688,
+      "nearest_atom_wall80": "C:THR18.OG1"
+    },
+    {
+      "entry_id": "7HPB_A1BGR",
+      "pdb_id": "7HPB",
+      "comp_id": "A1BGR",
+      "min_dist_wall84_a": 4.9551,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.2271,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HPC_A1BGW",
+      "pdb_id": "7HPC",
+      "comp_id": "A1BGW",
+      "min_dist_wall84_a": 7.7009,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.5159,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HPD_A1BGV",
+      "pdb_id": "7HPD",
+      "comp_id": "A1BGV",
+      "min_dist_wall84_a": 4.6049,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 5.2044,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HPE_A1BGU",
+      "pdb_id": "7HPE",
+      "comp_id": "A1BGU",
+      "min_dist_wall84_a": 5.1915,
+      "nearest_atom_wall84": "D:THR68.OG1",
+      "min_dist_wall80_a": 5.1915,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HPF_A1BG9",
+      "pdb_id": "7HPF",
+      "comp_id": "A1BG9",
+      "min_dist_wall84_a": 10.0988,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 10.975,
+      "nearest_atom_wall80": "E:LYS107.NZ"
+    },
+    {
+      "entry_id": "7HPG_A1BGT",
+      "pdb_id": "7HPG",
+      "comp_id": "A1BGT",
+      "min_dist_wall84_a": 8.2833,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 9.2206,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7HPH_A1BGS",
+      "pdb_id": "7HPH",
+      "comp_id": "A1BGS",
+      "min_dist_wall84_a": 7.3195,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.5188,
+      "nearest_atom_wall80": "C:THR18.OG1"
+    },
+    {
+      "entry_id": "7I1K_A1BXC",
+      "pdb_id": "7I1K",
+      "comp_id": "A1BXC",
+      "min_dist_wall84_a": 6.1745,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.6976,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I1L_A1BXE",
+      "pdb_id": "7I1L",
+      "comp_id": "A1BXE",
+      "min_dist_wall84_a": 7.554,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.7079,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I1M_A1BXF",
+      "pdb_id": "7I1M",
+      "comp_id": "A1BXF",
+      "min_dist_wall84_a": 6.0804,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.6946,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I1N_A1BXG",
+      "pdb_id": "7I1N",
+      "comp_id": "A1BXG",
+      "min_dist_wall84_a": 7.359,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.5165,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I1O_A1BXH",
+      "pdb_id": "7I1O",
+      "comp_id": "A1BXH",
+      "min_dist_wall84_a": 6.916,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.173,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I1P_A1BXI",
+      "pdb_id": "7I1P",
+      "comp_id": "A1BXI",
+      "min_dist_wall84_a": 6.6366,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.4567,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I1Q_A1BXJ",
+      "pdb_id": "7I1Q",
+      "comp_id": "A1BXJ",
+      "min_dist_wall84_a": 8.1777,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.7523,
+      "nearest_atom_wall80": "E:ASP129.O"
+    },
+    {
+      "entry_id": "7I1S_A1BXL",
+      "pdb_id": "7I1S",
+      "comp_id": "A1BXL",
+      "min_dist_wall84_a": 7.5247,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.4793,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I1T_A1BXM",
+      "pdb_id": "7I1T",
+      "comp_id": "A1BXM",
+      "min_dist_wall84_a": 7.0821,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.643,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I1V_A1BXN",
+      "pdb_id": "7I1V",
+      "comp_id": "A1BXN",
+      "min_dist_wall84_a": 7.1113,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.0501,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I1W_A1BXO",
+      "pdb_id": "7I1W",
+      "comp_id": "A1BXO",
+      "min_dist_wall84_a": 7.0867,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.6682,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I1Y_A1BXP",
+      "pdb_id": "7I1Y",
+      "comp_id": "A1BXP",
+      "min_dist_wall84_a": 6.8564,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.5452,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I1Z_A1BXQ",
+      "pdb_id": "7I1Z",
+      "comp_id": "A1BXQ",
+      "min_dist_wall84_a": 6.804,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.8716,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I20_A1BXR",
+      "pdb_id": "7I20",
+      "comp_id": "A1BXR",
+      "min_dist_wall84_a": 7.2804,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.5612,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I21_A1BXS",
+      "pdb_id": "7I21",
+      "comp_id": "A1BXS",
+      "min_dist_wall84_a": 6.9466,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.453,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I22_A1BXV",
+      "pdb_id": "7I22",
+      "comp_id": "A1BXV",
+      "min_dist_wall84_a": 6.9226,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.4577,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I9J_A1B89",
+      "pdb_id": "7I9J",
+      "comp_id": "A1B89",
+      "min_dist_wall84_a": 2.5353,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 4.0843,
+      "nearest_atom_wall80": "D:THR68.CG2"
+    },
+    {
+      "entry_id": "7I9K_A1B88",
+      "pdb_id": "7I9K",
+      "comp_id": "A1B88",
+      "min_dist_wall84_a": 1.6327,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 3.8004,
+      "nearest_atom_wall80": "D:THR68.CG2"
+    },
+    {
+      "entry_id": "7I9L_A1B87",
+      "pdb_id": "7I9L",
+      "comp_id": "A1B87",
+      "min_dist_wall84_a": 2.2988,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 3.4514,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I9M_A1B86",
+      "pdb_id": "7I9M",
+      "comp_id": "A1B86",
+      "min_dist_wall84_a": 2.8295,
+      "nearest_atom_wall84": "D:THR68.OG1",
+      "min_dist_wall80_a": 2.8295,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I9N_A1B85",
+      "pdb_id": "7I9N",
+      "comp_id": "A1B85",
+      "min_dist_wall84_a": 3.8073,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 5.866,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I9O_A1B9O",
+      "pdb_id": "7I9O",
+      "comp_id": "A1B9O",
+      "min_dist_wall84_a": 5.6997,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.6874,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I9P_A1B9N",
+      "pdb_id": "7I9P",
+      "comp_id": "A1B9N",
+      "min_dist_wall84_a": 7.5704,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.8001,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I9Q_A1B9L",
+      "pdb_id": "7I9Q",
+      "comp_id": "A1B9L",
+      "min_dist_wall84_a": 8.2318,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 9.3686,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I9R_A1B9M",
+      "pdb_id": "7I9R",
+      "comp_id": "A1B9M",
+      "min_dist_wall84_a": 7.4329,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.5567,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I9S_A1B9C",
+      "pdb_id": "7I9S",
+      "comp_id": "A1B9C",
+      "min_dist_wall84_a": 7.7395,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.7172,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I9T_A1B9D",
+      "pdb_id": "7I9T",
+      "comp_id": "A1B9D",
+      "min_dist_wall84_a": 6.8495,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.8419,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I9U_A1B9E",
+      "pdb_id": "7I9U",
+      "comp_id": "A1B9E",
+      "min_dist_wall84_a": 6.6441,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.9219,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I9V_A1B9G",
+      "pdb_id": "7I9V",
+      "comp_id": "A1B9G",
+      "min_dist_wall84_a": 7.5923,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.5826,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I9W_A1B9F",
+      "pdb_id": "7I9W",
+      "comp_id": "A1B9F",
+      "min_dist_wall84_a": 7.6359,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.7693,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I9X_A1B8Q",
+      "pdb_id": "7I9X",
+      "comp_id": "A1B8Q",
+      "min_dist_wall84_a": 7.7297,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.8803,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7I9Y_A1B8P",
+      "pdb_id": "7I9Y",
+      "comp_id": "A1B8P",
+      "min_dist_wall84_a": 6.7665,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.3107,
+      "nearest_atom_wall80": "C:THR18.OG1"
+    },
+    {
+      "entry_id": "7I9Z_A1B8O",
+      "pdb_id": "7I9Z",
+      "comp_id": "A1B8O",
+      "min_dist_wall84_a": 7.5437,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.5366,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7IA0_A1B8N",
+      "pdb_id": "7IA0",
+      "comp_id": "A1B8N",
+      "min_dist_wall84_a": 8.9633,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 10.2765,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7IA1_A1B8K",
+      "pdb_id": "7IA1",
+      "comp_id": "A1B8K",
+      "min_dist_wall84_a": 7.7834,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.8197,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7IA2_A1B8J",
+      "pdb_id": "7IA2",
+      "comp_id": "A1B8J",
+      "min_dist_wall84_a": 8.0234,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 9.025,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7IA3_A1B8I",
+      "pdb_id": "7IA3",
+      "comp_id": "A1B8I",
+      "min_dist_wall84_a": 9.0684,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 9.2685,
+      "nearest_atom_wall80": "E:ASP129.O"
+    },
+    {
+      "entry_id": "7IA4_A1B8H",
+      "pdb_id": "7IA4",
+      "comp_id": "A1B8H",
+      "min_dist_wall84_a": 7.9586,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 9.0346,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7IA5_A1B8M",
+      "pdb_id": "7IA5",
+      "comp_id": "A1B8M",
+      "min_dist_wall84_a": 7.2381,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.3746,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7IA6_A1B8L",
+      "pdb_id": "7IA6",
+      "comp_id": "A1B8L",
+      "min_dist_wall84_a": 6.3139,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.1022,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7IA7_A1B8W",
+      "pdb_id": "7IA7",
+      "comp_id": "A1B8W",
+      "min_dist_wall84_a": 6.8643,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.7017,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7IA8_A1B8V",
+      "pdb_id": "7IA8",
+      "comp_id": "A1B8V",
+      "min_dist_wall84_a": 6.8129,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.4748,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7IA9_A1B8U",
+      "pdb_id": "7IA9",
+      "comp_id": "A1B8U",
+      "min_dist_wall84_a": 7.812,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.8217,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7IAA_A1B8T",
+      "pdb_id": "7IAA",
+      "comp_id": "A1B8T",
+      "min_dist_wall84_a": 7.7679,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.7007,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7IAB_A1B8S",
+      "pdb_id": "7IAB",
+      "comp_id": "A1B8S",
+      "min_dist_wall84_a": 7.6463,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.835,
+      "nearest_atom_wall80": "C:THR18.OG1"
+    },
+    {
+      "entry_id": "7IAC_A1B8R",
+      "pdb_id": "7IAC",
+      "comp_id": "A1B8R",
+      "min_dist_wall84_a": 5.4929,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.8534,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7IAD_A1B9I",
+      "pdb_id": "7IAD",
+      "comp_id": "A1B9I",
+      "min_dist_wall84_a": 6.5454,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.3588,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7IAE_A1B9J",
+      "pdb_id": "7IAE",
+      "comp_id": "A1B9J",
+      "min_dist_wall84_a": 6.949,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 7.8459,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7IAF_A1B9K",
+      "pdb_id": "7IAF",
+      "comp_id": "A1B9K",
+      "min_dist_wall84_a": 7.2941,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.7561,
+      "nearest_atom_wall80": "C:THR18.OG1"
+    },
+    {
+      "entry_id": "7IAG_A1B9B",
+      "pdb_id": "7IAG",
+      "comp_id": "A1B9B",
+      "min_dist_wall84_a": 7.088,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.5305,
+      "nearest_atom_wall80": "C:THR18.OG1"
+    },
+    {
+      "entry_id": "7IAH_A1B84",
+      "pdb_id": "7IAH",
+      "comp_id": "A1B84",
+      "min_dist_wall84_a": 8.3688,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 9.5755,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7IAI_A1B83",
+      "pdb_id": "7IAI",
+      "comp_id": "A1B83",
+      "min_dist_wall84_a": 8.663,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 9.6338,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7IAJ_A1B82",
+      "pdb_id": "7IAJ",
+      "comp_id": "A1B82",
+      "min_dist_wall84_a": 7.4522,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.5613,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7IAK_A1B81",
+      "pdb_id": "7IAK",
+      "comp_id": "A1B81",
+      "min_dist_wall84_a": 9.183,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 10.4136,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7IAL_A1B80",
+      "pdb_id": "7IAL",
+      "comp_id": "A1B80",
+      "min_dist_wall84_a": 6.4574,
+      "nearest_atom_wall84": "C:THR18.OG1",
+      "min_dist_wall80_a": 6.4574,
+      "nearest_atom_wall80": "C:THR18.OG1"
+    },
+    {
+      "entry_id": "7IAM_A1B8Z",
+      "pdb_id": "7IAM",
+      "comp_id": "A1B8Z",
+      "min_dist_wall84_a": 7.3117,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.7365,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7IAN_A1B8Y",
+      "pdb_id": "7IAN",
+      "comp_id": "A1B8Y",
+      "min_dist_wall84_a": 8.6687,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 9.9394,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7IAO_A1B8X",
+      "pdb_id": "7IAO",
+      "comp_id": "A1B8X",
+      "min_dist_wall84_a": 7.346,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.8187,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7IAP_A1B9A",
+      "pdb_id": "7IAP",
+      "comp_id": "A1B9A",
+      "min_dist_wall84_a": 7.1926,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.0793,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7O2M_UZZ",
+      "pdb_id": "7O2M",
+      "comp_id": "UZZ",
+      "min_dist_wall84_a": 3.1357,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 5.4637,
+      "nearest_atom_wall80": "D:GLU66.CB"
+    },
+    {
+      "entry_id": "7VLH_7Q3",
+      "pdb_id": "7VLH",
+      "comp_id": "7Q3",
+      "min_dist_wall84_a": 3.2697,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 5.4836,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7VLI_7QG",
+      "pdb_id": "7VLI",
+      "comp_id": "7QG",
+      "min_dist_wall84_a": 3.2006,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 4.9934,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7ZLC_IXU",
+      "pdb_id": "7ZLC",
+      "comp_id": "IXU",
+      "min_dist_wall84_a": 5.6423,
+      "nearest_atom_wall84": "D:THR68.OG1",
+      "min_dist_wall80_a": 5.6423,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7ZLD_IY3",
+      "pdb_id": "7ZLD",
+      "comp_id": "IY3",
+      "min_dist_wall84_a": 2.377,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 4.1565,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "7ZMI_IXJ",
+      "pdb_id": "7ZMI",
+      "comp_id": "IXJ",
+      "min_dist_wall84_a": 4.6467,
+      "nearest_atom_wall84": "C:THR18.OG1",
+      "min_dist_wall80_a": 4.6467,
+      "nearest_atom_wall80": "C:THR18.OG1"
+    },
+    {
+      "entry_id": "7ZNO_JQI",
+      "pdb_id": "7ZNO",
+      "comp_id": "JQI",
+      "min_dist_wall84_a": 7.1381,
+      "nearest_atom_wall84": "C:THR18.OG1",
+      "min_dist_wall80_a": 7.1381,
+      "nearest_atom_wall80": "C:THR18.OG1"
+    },
+    {
+      "entry_id": "9QS2_A1I9X",
+      "pdb_id": "9QS2",
+      "comp_id": "A1I9X",
+      "min_dist_wall84_a": 2.7954,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 3.9743,
+      "nearest_atom_wall80": "D:THR68.CG2"
+    },
+    {
+      "entry_id": "9QSP_A1JAB",
+      "pdb_id": "9QSP",
+      "comp_id": "A1JAB",
+      "min_dist_wall84_a": 5.941,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.8557,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "9RM4_A1JHM",
+      "pdb_id": "9RM4",
+      "comp_id": "A1JHM",
+      "min_dist_wall84_a": 5.5084,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 6.3129,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "9RM6_A1JHN",
+      "pdb_id": "9RM6",
+      "comp_id": "A1JHN",
+      "min_dist_wall84_a": 7.7573,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.7921,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    },
+    {
+      "entry_id": "9RM7_A1JHL",
+      "pdb_id": "9RM7",
+      "comp_id": "A1JHL",
+      "min_dist_wall84_a": 6.8658,
+      "nearest_atom_wall84": "D:GLU66.OE2",
+      "min_dist_wall80_a": 8.2725,
+      "nearest_atom_wall80": "D:THR68.OG1"
+    }
+  ]
+}

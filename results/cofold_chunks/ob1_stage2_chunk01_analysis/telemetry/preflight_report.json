@@ -1,0 +1,56 @@
+{
+  "layernorm_type": "torch",
+  "of3_precision": "bf16-mixed",
+  "cuda_arch": "sm_89",
+  "protenix_pred_help_rc": 0,
+  "of3_predict_help_rc": 0,
+  "protenix_venv_cuda": {
+    "torch": "2.7.1+cu126",
+    "cuda": "12.6",
+    "cuda_available": true,
+    "device": "NVIDIA L4"
+  },
+  "of3_venv_cuda": {
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "cuda_available": true,
+    "device": "NVIDIA L4"
+  },
+  "of3_checkpoint_tensor_audit": {
+    "n_total_tensors": 4890,
+    "n_pocket_tensors": 0,
+    "pocket_keys": []
+  },
+  "msa_cache_195aa": {
+    "chain_A": {
+      "paired_rows": 141,
+      "unpaired_rows": 123,
+      "symlinks_ok": true
+    },
+    "chain_B": {
+      "paired_rows": 141,
+      "unpaired_rows": 233,
+      "symlinks_ok": true
+    }
+  },
+  "of3_schema_validation": {
+    "valid_sample": true,
+    "query_id": "blind_challenge_002_195aa",
+    "msa_shape": [
+      237,
+      216
+    ],
+    "precision": "bf16-mixed",
+    "n_seeds": 5
+  },
+  "n_unlocked_targets": 278,
+  "chunk_sizes": [
+    47,
+    47,
+    47,
+    47,
+    47,
+    43
+  ],
+  "elapsed_s": 46.65
+}

@@ -1,0 +1,106 @@
+version = 1
+SPDX-PackageName = "openbind-blind-challenge-1"
+SPDX-PackageSupplier = "Alex Maldonado (Scienting)"
+SPDX-PackageDownloadLocation = "https://github.com/scienting/openbind-blind-challenge-1"
+
+[[annotations]]
+path = [
+  "src/**",
+  "scripts/**",
+  "tests/**",
+  "workflow/**",
+  "containers/**",
+  "config/**",
+  ".github/**",
+  "data/manifests/**",
+  "data/raw/.gitkeep",
+  "LICENSE",
+  "NOTICE",
+  "pyproject.toml",
+  "pixi.toml",
+  "pixi.lock",
+  ".gitignore",
+  ".gitattributes",
+  ".editorconfig",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Scienting"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = [
+  "README.md",
+  "WALKTHROUGH.md",
+  "CHECKPOINTS.md",
+  "data/README.md",
+  "stages/**",
+  "references.bib",
+  "CITATION.cff",
+  "LICENSE-DATA",
+  "data/processed/**",
+  "data/benchmark_142/**",
+  "data/holo_library/*.csv",
+  "data/holo_library/*.json",
+  "data/holo_library/mmcif_categorized/CATALOG.csv",
+  "data/triage/blind400_*",
+  "data/triage/bench142_*",
+  "data/triage/compatibility_*",
+  "data/triage/ligand_prep_*",
+  "data/triage/protomer_*",
+  "data/triage/ring_nh_*",
+  "results/**",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Scienting"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "stages/07_cofolding/cofold_colab.ipynb"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Scienting"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = [
+  "resources/openbind_tutorial/**",
+  "data/triage/openbind-blind-challenge-1-TEST-BLINDED.csv",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "OpenADMET / OpenBind Consortium"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = [
+  "src/README.md",
+  "scripts/README.md",
+  "containers/README.md",
+  "resources/openbind_tutorial/README.md",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Scienting"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "data/msa/195aa/**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "UniProt Consortium (UniRef30) / ColabFoldDB (Steinegger Lab, CC-BY-4.0) / Scienting"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = [
+  "data/holo_library/receptors/**",
+  "data/holo_library/receptors_154/**",
+  "data/holo_library/receptors_soak_ph48/**",
+  "data/holo_library/aligned_s1_ligands/**",
+  "data/holo_library/*.pdb",
+  "data/holo_library/pdb_000029hn.cif.gz",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "RCSB PDB Contributors / Worldwide Protein Data Bank (wwPDB)"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = "LICENSES/**"
+precedence = "override"
+SPDX-FileCopyrightText = "SPDX License List"
+SPDX-License-Identifier = "CC0-1.0"

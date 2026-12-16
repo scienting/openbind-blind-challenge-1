@@ -1,0 +1,486 @@
+{
+  "lock_version": 1,
+  "snapshot_id": "sha256:10e4274f4a381e20b5ee67ed894132e8e71626b13f93529aa6a221adc9626950",
+  "licensing_id": "sha256:0a7374bcc89bcca767f989afe56306573d78c6e4992f71d5372be04a1f987ecd",
+  "content": {
+    "name": "zikv-ns2b-ns3-ccd-ligands",
+    "version": "0.1.0",
+    "parents": [],
+    "sources": [
+      {
+        "id": "rcsb",
+        "pin": {
+          "kind": "as_of",
+          "as_of": "2026-12-09",
+          "release": "2026_50"
+        },
+        "select": {
+          "ids": [
+            "pdb_000029hn",
+            "pdb_00005gj4",
+            "pdb_00005gpi",
+            "pdb_00005gxj",
+            "pdb_00005h4i",
+            "pdb_00005h6v",
+            "pdb_00005lc0",
+            "pdb_00005t1v",
+            "pdb_00005tfn",
+            "pdb_00005tfo",
+            "pdb_00005yod",
+            "pdb_00005yof",
+            "pdb_00005zmq",
+            "pdb_00005zms",
+            "pdb_00005zob",
+            "pdb_00006jpw",
+            "pdb_00006kk2",
+            "pdb_00006kk3",
+            "pdb_00006kk4",
+            "pdb_00006kk5",
+            "pdb_00006kk6",
+            "pdb_00006kpq",
+            "pdb_00006l4z",
+            "pdb_00006l50",
+            "pdb_00006um3",
+            "pdb_00006y3b",
+            "pdb_00007doc",
+            "pdb_00007h1h",
+            "pdb_00007h1i",
+            "pdb_00007h1j",
+            "pdb_00007h1k",
+            "pdb_00007h1l",
+            "pdb_00007h1m",
+            "pdb_00007h1n",
+            "pdb_00007h1o",
+            "pdb_00007h1p",
+            "pdb_00007h1q",
+            "pdb_00007h1r",
+            "pdb_00007h1s",
+            "pdb_00007h1t",
+            "pdb_00007h1u",
+            "pdb_00007h1v",
+            "pdb_00007h1w",
+            "pdb_00007h1x",
+            "pdb_00007h1y",
+            "pdb_00007h1z",
+            "pdb_00007h20",
+            "pdb_00007h21",
+            "pdb_00007h22",
+            "pdb_00007h23",
+            "pdb_00007h24",
+            "pdb_00007h25",
+            "pdb_00007h26",
+            "pdb_00007h27",
+            "pdb_00007h28",
+            "pdb_00007h29",
+            "pdb_00007h2a",
+            "pdb_00007h2b",
+            "pdb_00007h2c",
+            "pdb_00007h2d",
+            "pdb_00007h2e",
+            "pdb_00007h2f",
+            "pdb_00007h2g",
+            "pdb_00007h2h",
+            "pdb_00007h2i",
+            "pdb_00007h2j",
+            "pdb_00007h2k",
+            "pdb_00007h2l",
+            "pdb_00007h2m",
+            "pdb_00007h2n",
+            "pdb_00007h2o",
+            "pdb_00007h2p",
+            "pdb_00007h2q",
+            "pdb_00007h2r",
+            "pdb_00007h2s",
+            "pdb_00007hoj",
+            "pdb_00007hok",
+            "pdb_00007hol",
+            "pdb_00007hom",
+            "pdb_00007hoo",
+            "pdb_00007hop",
+            "pdb_00007hoq",
+            "pdb_00007hor",
+            "pdb_00007hos",
+            "pdb_00007hot",
+            "pdb_00007hou",
+            "pdb_00007hov",
+            "pdb_00007how",
+            "pdb_00007hox",
+            "pdb_00007hoy",
+            "pdb_00007hoz",
+            "pdb_00007hp0",
+            "pdb_00007hp1",
+            "pdb_00007hp2",
+            "pdb_00007hp3",
+            "pdb_00007hp4",
+            "pdb_00007hp5",
+            "pdb_00007hp6",
+            "pdb_00007hp7",
+            "pdb_00007hp8",
+            "pdb_00007hp9",
+            "pdb_00007hpa",
+            "pdb_00007hpb",
+            "pdb_00007hpc",
+            "pdb_00007hpd",
+            "pdb_00007hpe",
+            "pdb_00007hpf",
+            "pdb_00007hpg",
+            "pdb_00007hph",
+            "pdb_00007i1k",
+            "pdb_00007i1l",
+            "pdb_00007i1m",
+            "pdb_00007i1n",
+            "pdb_00007i1o",
+            "pdb_00007i1p",
+            "pdb_00007i1q",
+            "pdb_00007i1s",
+            "pdb_00007i1t",
+            "pdb_00007i1v",
+            "pdb_00007i1w",
+            "pdb_00007i1y",
+            "pdb_00007i1z",
+            "pdb_00007i20",
+            "pdb_00007i21",
+            "pdb_00007i22",
+            "pdb_00007i9j",
+            "pdb_00007i9k",
+            "pdb_00007i9l",
+            "pdb_00007i9m",
+            "pdb_00007i9n",
+            "pdb_00007i9o",
+            "pdb_00007i9p",
+            "pdb_00007i9q",
+            "pdb_00007i9r",
+            "pdb_00007i9s",
+            "pdb_00007i9t",
+            "pdb_00007i9u",
+            "pdb_00007i9v",
+            "pdb_00007i9w",
+            "pdb_00007i9x",
+            "pdb_00007i9y",
+            "pdb_00007i9z",
+            "pdb_00007ia0",
+            "pdb_00007ia1",
+            "pdb_00007ia2",
+            "pdb_00007ia3",
+            "pdb_00007ia4",
+            "pdb_00007ia5",
+            "pdb_00007ia6",
+            "pdb_00007ia7",
+            "pdb_00007ia8",
+            "pdb_00007ia9",
+            "pdb_00007iaa",
+            "pdb_00007iab",
+            "pdb_00007iac",
+            "pdb_00007iad",
+            "pdb_00007iae",
+            "pdb_00007iaf",
+            "pdb_00007iag",
+            "pdb_00007iah",
+            "pdb_00007iai",
+            "pdb_00007iaj",
+            "pdb_00007iak",
+            "pdb_00007ial",
+            "pdb_00007iam",
+            "pdb_00007ian",
+            "pdb_00007iao",
+            "pdb_00007iap",
+            "pdb_00007iaq",
+            "pdb_00007iar",
+            "pdb_00007ias",
+            "pdb_00007iat",
+            "pdb_00007iau",
+            "pdb_00007iav",
+            "pdb_00007iaw",
+            "pdb_00007iax",
+            "pdb_00007iay",
+            "pdb_00007iaz",
+            "pdb_00007ib0",
+            "pdb_00007ib1",
+            "pdb_00007ib2",
+            "pdb_00007ib3",
+            "pdb_00007ib4",
+            "pdb_00007ib5",
+            "pdb_00007ib6",
+            "pdb_00007ib7",
+            "pdb_00007m1v",
+            "pdb_00007o2m",
+            "pdb_00007o55",
+            "pdb_00007obv",
+            "pdb_00007oc2",
+            "pdb_00007pfq",
+            "pdb_00007pfy",
+            "pdb_00007pfz",
+            "pdb_00007pg1",
+            "pdb_00007pgc",
+            "pdb_00007vlg",
+            "pdb_00007vlh",
+            "pdb_00007vli",
+            "pdb_00007vxx",
+            "pdb_00007vxy",
+            "pdb_00007zlc",
+            "pdb_00007zld",
+            "pdb_00007zmi",
+            "pdb_00007zno",
+            "pdb_00007zpd",
+            "pdb_00007zq1",
+            "pdb_00007zqf",
+            "pdb_00007ztm",
+            "pdb_00007zum",
+            "pdb_00007zv4",
+            "pdb_00007zvv",
+            "pdb_00007zw5",
+            "pdb_00007zwk",
+            "pdb_00007zys",
+            "pdb_00008a15",
+            "pdb_00008aqa",
+            "pdb_00008aqb",
+            "pdb_00008aqk",
+            "pdb_00008cxg",
+            "pdb_00008cxh",
+            "pdb_00008cxi",
+            "pdb_00008pn6",
+            "pdb_00008rs6",
+            "pdb_00008rs7",
+            "pdb_00008y9v",
+            "pdb_00009iby",
+            "pdb_00009qs2",
+            "pdb_00009qsp",
+            "pdb_00009rga",
+            "pdb_00009rgf",
+            "pdb_00009rgg",
+            "pdb_00009rm4",
+            "pdb_00009rm6",
+            "pdb_00009rm7",
+            "pdb_00009tpg",
+            "pdb_00009wa5"
+          ],
+          "missing": [
+            {
+              "id": "pdb_000029hn",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00005gpi",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00005gxj",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00005t1v",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00005tfn",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00005tfo",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00005yof",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00005zmq",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00005zms",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00005zob",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00006jpw",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00007doc",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00007hos",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00007hp0",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00007o55",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00007obv",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00007oc2",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00007pfq",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00007pfy",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00007pfz",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00007pg1",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00007pgc",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00007vxy",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00007zwk",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00008aqa",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00008aqb",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00008aqk",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00008cxg",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00008cxh",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00008cxi",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00008pn6",
+              "reason": "not_found"
+            },
+            {
+              "id": "pdb_00008y9v",
+              "reason": "not_found"
+            }
+          ],
+          "record_sets": [
+            "files"
+          ],
+          "window": null,
+          "options": {
+            "files": [
+              "ccd_cif"
+            ],
+            "return_type": "entry",
+            "results_content_type": [
+              "experimental"
+            ],
+            "sources": {
+              "exclude": null,
+              "include": null
+            },
+            "filters": null,
+            "similarity": null,
+            "query": null
+          }
+        }
+      }
+    ],
+    "artifacts": [],
+    "record_sets": [
+      {
+        "name": "rcsb.files",
+        "tier": "membership",
+        "records": 216,
+        "schema_sha256": "sha256:8be8f7339ef46627f072b7f34e2037d2859f71c0dd8488886d7813bf7bc191f7",
+        "root_sha256": "sha256:d3930ff92a3fc7d107a89c2ecf5a9cff3c71a0cdd667d73aa3ea9b7c035770f2",
+        "inputs": "observed",
+        "derived_from": [],
+        "transform": {
+          "id": "rcsb.normalize",
+          "version": 2,
+          "params": {},
+          "seed": null,
+          "tools": []
+        },
+        "recompute": "exact",
+        "excluded": null
+      }
+    ]
+  },
+  "licensing": {
+    "registry": {
+      "version": "2026-12-09",
+      "sha256": "sha256:fb917040048d0763327905fbae0b99b15a405b2f544617593efdf7326deeda1d"
+    },
+    "record_sets": [
+      {
+        "name": "rcsb.files",
+        "license_root_sha256": "sha256:07d25aabfa251ec2336450b3d35a3526bc802ccbdf595daa908fe7b5d3c42de4",
+        "licenses": {
+          "CC0-1.0": 216
+        }
+      }
+    ],
+    "verdict": {
+      "verdict": "ok",
+      "commercial_use": "allowed",
+      "share_alike": "not_required",
+      "reason_codes": []
+    }
+  },
+  "context": {
+    "created_at": "2026-12-16T03:54:40Z",
+    "tool": {
+      "name": "provsnap",
+      "version": "0.1.dev3+gdbb94adcd"
+    },
+    "adapters": [
+      {
+        "id": "rcsb",
+        "distribution": "provsnap",
+        "version": "0.1.dev3+gdbb94adcd"
+      }
+    ],
+    "environment": {
+      "python": "3.13.18",
+      "pyarrow": "26.0.1",
+      "sqlite": "3.54.1",
+      "platform": "linux-64"
+    },
+    "retrieval_manifest": {
+      "name": "retrieval-20261216T035353Z-10cd463c.jsonl",
+      "rows": 218,
+      "sha256": "sha256:4955298a2e3486cd4719332ffd9173475c09b2378c8a43957168d6f6b95efb42"
+    },
+    "retrievals": [
+      {
+        "source": "rcsb",
+        "started_at": "2026-12-16T03:53:53Z",
+        "finished_at": "2026-12-16T03:54:40Z",
+        "upstream_state": "2026_50"
+      }
+    ]
+  }
+}

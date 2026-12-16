@@ -1,0 +1,3083 @@
+{
+  "protocol": "PLAN v3.1 Local S3 (RQ-1)",
+  "source_csv": "data/triage/ligand_prep_telemetry.csv",
+  "source_csv_sha256": "58b8be02ce93918df86012c7a0de6e5c9c8a8fcb66a36a96a013b12da5e302c1",
+  "excluded_aprotic_tetrazoles": [
+    "blind_challenge_228",
+    "blind_challenge_253"
+  ],
+  "n_targets": 175,
+  "stratum_counts": {
+    "acid_neutral_pair_(-1,0)": 5,
+    "zwitterion_cation_pair_(0_zwit,+1)": 5,
+    "monobase_pair_(0,+1)": 50,
+    "polybase_pair_(+1,+2)_or_(+2,+3)": 115
+  },
+  "charge_pair_counts": {
+    "(+0,+1)": 55,
+    "(+1,+2)": 114,
+    "(+2,+3)": 1,
+    "(-1,+0)": 5
+  },
+  "ranking_policy": "Cross-charge (Q_deprot vs Q_prot) selection MUST use charge-invariant consensus (SuCOS + S1-IFP + Gnina CNNscore + PB-27); NEVER raw cross-charge OrbMol-v2 energies.",
+  "protomer_pairs": {
+    "blind_challenge_004": {
+      "ligand_id": "blind_challenge_004",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 13,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1nccc2cc[nH]c12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1nccc2cc[nH]c12",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1[nH+]ccc2cc[nH]c12"
+    },
+    "blind_challenge_008": {
+      "ligand_id": "blind_challenge_008",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 9,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)NCC2)c1cccc2cc[nH]c12",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)NCC2)c1cccc2cc[nH]c12",
+      "q_prot": 1,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)[NH2+]CC2)c1cccc2cc[nH]c12"
+    },
+    "blind_challenge_011": {
+      "ligand_id": "blind_challenge_011",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 11,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)CCN2)c1cccc2cc[nH]c12",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)CCN2)c1cccc2cc[nH]c12",
+      "q_prot": 1,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)CC[NH2+]2)c1cccc2cc[nH]c12"
+    },
+    "blind_challenge_013": {
+      "ligand_id": "blind_challenge_013",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 15,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1ccnc2cc[nH]c12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1ccnc2cc[nH]c12",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc[nH+]c2cc[nH]c12"
+    },
+    "blind_challenge_015": {
+      "ligand_id": "blind_challenge_015",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 2,
+      "canonical_ph48_smiles": "c1cncc([C@@H]2C[NH2+]CCN2)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "c1cncc([C@@H]2C[NH2+]CCN2)c1",
+      "q_prot": 2,
+      "smiles_prot": "c1c[nH+]cc([C@@H]2C[NH2+]CCN2)c1"
+    },
+    "blind_challenge_016": {
+      "ligand_id": "blind_challenge_016",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline",
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 21,
+      "canonical_ph48_smiles": "c1ccc(-c2nc(NCc3ccco3)c3ccccc3n2)nc1",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "c1ccc(-c2nc(NCc3ccco3)c3ccccc3n2)nc1",
+      "q_prot": 1,
+      "smiles_prot": "c1ccc(-c2nc(NCc3ccco3)c3ccccc3n2)[nH+]c1"
+    },
+    "blind_challenge_017": {
+      "ligand_id": "blind_challenge_017",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 11,
+      "canonical_ph48_smiles": "c1ccc2[nH]c([C@@H]3CC[NH2+]C3)nc2c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "c1ccc2[nH]c([C@@H]3CC[NH2+]C3)nc2c1",
+      "q_prot": 2,
+      "smiles_prot": "c1ccc2[nH+]c([C@@H]3CC[NH2+]C3)[nH]c2c1"
+    },
+    "blind_challenge_018": {
+      "ligand_id": "blind_challenge_018",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 4,
+      "canonical_ph48_smiles": "c1cnc(N2CC[NH2+]CC2)nc1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "c1cnc(N2CC[NH2+]CC2)nc1",
+      "q_prot": 2,
+      "smiles_prot": "c1cnc([NH+]2CC[NH2+]CC2)nc1"
+    },
+    "blind_challenge_019": {
+      "ligand_id": "blind_challenge_019",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "benzimidazole",
+        "imidazole",
+        "pyridine"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 24,
+      "canonical_ph48_smiles": "CC(C)C[C@H](NC(=O)[C@@H](C)c1ccccn1)c1[nH]c2ccccc2[nH+]1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "CC(C)C[C@H](NC(=O)[C@@H](C)c1ccccn1)c1nc2ccccc2[nH]1",
+      "q_prot": 1,
+      "smiles_prot": "CC(C)C[C@H](NC(=O)[C@@H](C)c1ccccn1)c1[nH]c2ccccc2[nH+]1"
+    },
+    "blind_challenge_021": {
+      "ligand_id": "blind_challenge_021",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 18,
+      "canonical_ph48_smiles": "O=C(NCCc1[nH]cc[nH+]1)c1cc(Br)cc2[nH]cnc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(NCCc1[nH]cc[nH+]1)c1cc(Br)cc2[nH]cnc12",
+      "q_prot": 2,
+      "smiles_prot": "O=C(NCCc1[nH]cc[nH+]1)c1cc(Br)cc2[nH]c[nH+]c12"
+    },
+    "blind_challenge_023": {
+      "ligand_id": "blind_challenge_023",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline",
+        "pyridine"
+      ],
+      "toggled_site_class": "aminopyridine",
+      "toggled_atom_idx": 23,
+      "canonical_ph48_smiles": "O=C(Cc1c[nH]c2ccccc12)NCc1ccc(N2CCCC2)[nH+]c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "O=C(Cc1c[nH]c2ccccc12)NCc1ccc(N2CCCC2)nc1",
+      "q_prot": 1,
+      "smiles_prot": "O=C(Cc1c[nH]c2ccccc12)NCc1ccc(N2CCCC2)[nH+]c1"
+    },
+    "blind_challenge_024": {
+      "ligand_id": "blind_challenge_024",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "imidazole",
+        "pyridine",
+        "quinoline_isoquinoline"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 19,
+      "canonical_ph48_smiles": "O=C(NCCc1c[nH]c[nH+]1)c1cc(-c2ccccc2)nc2ccccc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(NCCc1c[nH]c[nH+]1)c1cc(-c2ccccc2)nc2ccccc12",
+      "q_prot": 2,
+      "smiles_prot": "O=C(NCCc1c[nH]c[nH+]1)c1cc(-c2ccccc2)[nH+]c2ccccc12"
+    },
+    "blind_challenge_025": {
+      "ligand_id": "blind_challenge_025",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "imidazole"
+      ],
+      "toggled_site_class": "imidazole",
+      "toggled_atom_idx": 1,
+      "canonical_ph48_smiles": "c1nc([C@@H]2CCC[NH2+]C2)n2c1CCCC2",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "c1nc([C@@H]2CCC[NH2+]C2)n2c1CCCC2",
+      "q_prot": 2,
+      "smiles_prot": "c1[nH+]c([C@@H]2CCC[NH2+]C2)n2c1CCCC2"
+    },
+    "blind_challenge_026": {
+      "ligand_id": "blind_challenge_026",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 7,
+      "canonical_ph48_smiles": "Cc1ncc(C)c(N)n1",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "Cc1ncc(C)c(N)n1",
+      "q_prot": 1,
+      "smiles_prot": "Cc1ncc(C)c([NH3+])n1"
+    },
+    "blind_challenge_028": {
+      "ligand_id": "blind_challenge_028",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aminothiazole",
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aminothiazole",
+      "toggled_atom_idx": 2,
+      "canonical_ph48_smiles": "Nc1nc2ccc(Cl)cc2s1",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "Nc1nc2ccc(Cl)cc2s1",
+      "q_prot": 1,
+      "smiles_prot": "Nc1[nH+]c2ccc(Cl)cc2s1"
+    },
+    "blind_challenge_029": {
+      "ligand_id": "blind_challenge_029",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aminothiazole",
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aminothiazole",
+      "toggled_atom_idx": 2,
+      "canonical_ph48_smiles": "Nc1nc2ccccc2s1",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "Nc1nc2ccccc2s1",
+      "q_prot": 1,
+      "smiles_prot": "Nc1[nH+]c2ccccc2s1"
+    },
+    "blind_challenge_030": {
+      "ligand_id": "blind_challenge_030",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "imidazole"
+      ],
+      "toggled_site_class": "imidazole",
+      "toggled_atom_idx": 7,
+      "canonical_ph48_smiles": "c1ccc(-n2cc[nH+]c2)cc1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "c1ccc(-n2ccnc2)cc1",
+      "q_prot": 1,
+      "smiles_prot": "c1ccc(-n2cc[nH+]c2)cc1"
+    },
+    "blind_challenge_031": {
+      "ligand_id": "blind_challenge_031",
+      "category": "zwitterion_cation_pair",
+      "is_zwitterion_deprot": true,
+      "pka4_6_ambiguous_classes": [
+        "benzimidazole",
+        "carboxylic_acid",
+        "imidazole"
+      ],
+      "toggled_site_class": "carboxylic_acid",
+      "toggled_atom_idx": 2,
+      "canonical_ph48_smiles": "O=C(O)CCn1c[nH+]c2ccccc21",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "O=C([O-])CCn1c[nH+]c2ccccc21",
+      "q_prot": 1,
+      "smiles_prot": "O=C(O)CCn1c[nH+]c2ccccc21"
+    },
+    "blind_challenge_034": {
+      "ligand_id": "blind_challenge_034",
+      "category": "acid_neutral_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "carboxylic_acid"
+      ],
+      "toggled_site_class": "carboxylic_acid",
+      "toggled_atom_idx": 2,
+      "canonical_ph48_smiles": "O=C(O)Cc1ccccc1O",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": true,
+      "q_deprot": -1,
+      "smiles_deprot": "O=C([O-])Cc1ccccc1O",
+      "q_prot": 0,
+      "smiles_prot": "O=C(O)Cc1ccccc1O"
+    },
+    "blind_challenge_035": {
+      "ligand_id": "blind_challenge_035",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aminopyridine",
+        "aniline_indoline",
+        "pyridine",
+        "quinoline_isoquinoline"
+      ],
+      "toggled_site_class": "aminopyridine",
+      "toggled_atom_idx": 10,
+      "canonical_ph48_smiles": "Nc1ccc2ccccc2[nH+]1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "Nc1ccc2ccccc2n1",
+      "q_prot": 1,
+      "smiles_prot": "Nc1ccc2ccccc2[nH+]1"
+    },
+    "blind_challenge_036": {
+      "ligand_id": "blind_challenge_036",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline",
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 9,
+      "canonical_ph48_smiles": "Nc1[nH]c2ccccc2[nH+]1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "Nc1nc2ccccc2[nH]1",
+      "q_prot": 1,
+      "smiles_prot": "Nc1[nH]c2ccccc2[nH+]1"
+    },
+    "blind_challenge_039": {
+      "ligand_id": "blind_challenge_039",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 10,
+      "canonical_ph48_smiles": "NC(=O)c1cc(Cl)ccc1N",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "NC(=O)c1cc(Cl)ccc1N",
+      "q_prot": 1,
+      "smiles_prot": "NC(=O)c1cc(Cl)ccc1[NH3+]"
+    },
+    "blind_challenge_040": {
+      "ligand_id": "blind_challenge_040",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "imidazole"
+      ],
+      "toggled_site_class": "imidazole",
+      "toggled_atom_idx": 8,
+      "canonical_ph48_smiles": "Oc1ccc(-n2cc[nH+]c2)cc1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "Oc1ccc(-n2ccnc2)cc1",
+      "q_prot": 1,
+      "smiles_prot": "Oc1ccc(-n2cc[nH+]c2)cc1"
+    },
+    "blind_challenge_041": {
+      "ligand_id": "blind_challenge_041",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 6,
+      "canonical_ph48_smiles": "Cc1cc2[nH]c[nH+]c2cc1C",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "Cc1cc2nc[nH]c2cc1C",
+      "q_prot": 1,
+      "smiles_prot": "Cc1cc2[nH]c[nH+]c2cc1C"
+    },
+    "blind_challenge_042": {
+      "ligand_id": "blind_challenge_042",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline",
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 10,
+      "canonical_ph48_smiles": "CNc1[nH]c2ccccc2[nH+]1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "CNc1nc2ccccc2[nH]1",
+      "q_prot": 1,
+      "smiles_prot": "CNc1[nH]c2ccccc2[nH+]1"
+    },
+    "blind_challenge_043": {
+      "ligand_id": "blind_challenge_043",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aminothiazole",
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aminothiazole",
+      "toggled_atom_idx": 2,
+      "canonical_ph48_smiles": "Nc1nc2ccc(F)cc2s1",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "Nc1nc2ccc(F)cc2s1",
+      "q_prot": 1,
+      "smiles_prot": "Nc1[nH+]c2ccc(F)cc2s1"
+    },
+    "blind_challenge_044": {
+      "ligand_id": "blind_challenge_044",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "imidazole",
+        "pyridine"
+      ],
+      "toggled_site_class": "imidazole",
+      "toggled_atom_idx": 7,
+      "canonical_ph48_smiles": "c1cc(-c2[nH]cc[nH+]2)ccn1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "c1cc(-c2ncc[nH]2)ccn1",
+      "q_prot": 1,
+      "smiles_prot": "c1cc(-c2[nH]cc[nH+]2)ccn1"
+    },
+    "blind_challenge_045": {
+      "ligand_id": "blind_challenge_045",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aminopyridine",
+        "aniline_indoline",
+        "pyridine",
+        "quinoline_isoquinoline"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 3,
+      "canonical_ph48_smiles": "Nc1cnc2ccccc2c1",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "Nc1cnc2ccccc2c1",
+      "q_prot": 1,
+      "smiles_prot": "Nc1c[nH+]c2ccccc2c1"
+    },
+    "blind_challenge_046": {
+      "ligand_id": "blind_challenge_046",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 9,
+      "canonical_ph48_smiles": "Cc1[nH]c2ccccc2[nH+]1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "Cc1nc2ccccc2[nH]1",
+      "q_prot": 1,
+      "smiles_prot": "Cc1[nH]c2ccccc2[nH+]1"
+    },
+    "blind_challenge_048": {
+      "ligand_id": "blind_challenge_048",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 8,
+      "canonical_ph48_smiles": "Cc1c[nH]c2cccnc12",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "Cc1c[nH]c2cccnc12",
+      "q_prot": 1,
+      "smiles_prot": "Cc1c[nH]c2ccc[nH+]c12"
+    },
+    "blind_challenge_049": {
+      "ligand_id": "blind_challenge_049",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 10,
+      "canonical_ph48_smiles": "Fc1ccc(-c2cc[nH]n2)nc1",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "Fc1ccc(-c2cc[nH]n2)nc1",
+      "q_prot": 1,
+      "smiles_prot": "Fc1ccc(-c2cc[nH]n2)[nH+]c1"
+    },
+    "blind_challenge_050": {
+      "ligand_id": "blind_challenge_050",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aminopyridine",
+        "aniline_indoline",
+        "pyridine"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 5,
+      "canonical_ph48_smiles": "c1ccc(CNc2ccc3c(n2)C[NH2+]C3)cc1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "c1ccc(CNc2ccc3c(n2)C[NH2+]C3)cc1",
+      "q_prot": 2,
+      "smiles_prot": "c1ccc(C[NH2+]c2ccc3c(n2)C[NH2+]C3)cc1"
+    },
+    "blind_challenge_051": {
+      "ligand_id": "blind_challenge_051",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 8,
+      "canonical_ph48_smiles": "Cc1ccccc1CNc1ccc2c(c1)C[NH2+]C2",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "Cc1ccccc1CNc1ccc2c(c1)C[NH2+]C2",
+      "q_prot": 2,
+      "smiles_prot": "Cc1ccccc1C[NH2+]c1ccc2c(c1)C[NH2+]C2"
+    },
+    "blind_challenge_052": {
+      "ligand_id": "blind_challenge_052",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 10,
+      "canonical_ph48_smiles": "NS(=O)(=O)c1cccc(CNc2ccc3c(c2)C[NH2+]C3)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "NS(=O)(=O)c1cccc(CNc2ccc3c(c2)C[NH2+]C3)c1",
+      "q_prot": 2,
+      "smiles_prot": "NS(=O)(=O)c1cccc(C[NH2+]c2ccc3c(c2)C[NH2+]C3)c1"
+    },
+    "blind_challenge_053": {
+      "ligand_id": "blind_challenge_053",
+      "category": "zwitterion_cation_pair",
+      "is_zwitterion_deprot": true,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline",
+        "carboxylic_acid"
+      ],
+      "toggled_site_class": "carboxylic_acid",
+      "toggled_atom_idx": 2,
+      "canonical_ph48_smiles": "O=C(O)c1cccc(CNc2ccc3c(c2)C[NH2+]C3)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "O=C([O-])c1cccc(CNc2ccc3c(c2)C[NH2+]C3)c1",
+      "q_prot": 1,
+      "smiles_prot": "O=C(O)c1cccc(CNc2ccc3c(c2)C[NH2+]C3)c1"
+    },
+    "blind_challenge_055": {
+      "ligand_id": "blind_challenge_055",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 5,
+      "canonical_ph48_smiles": "c1ccc(CNc2ccc3c(c2)C[NH2+]C3)cc1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "c1ccc(CNc2ccc3c(c2)C[NH2+]C3)cc1",
+      "q_prot": 2,
+      "smiles_prot": "c1ccc(C[NH2+]c2ccc3c(c2)C[NH2+]C3)cc1"
+    },
+    "blind_challenge_059": {
+      "ligand_id": "blind_challenge_059",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 18,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1ccc2[nH]cnc2c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1ccc2[nH]cnc2c1",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1ccc2[nH]c[nH+]c2c1"
+    },
+    "blind_challenge_060": {
+      "ligand_id": "blind_challenge_060",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 15,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1ccnc2[nH]c(O)cc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1ccnc2[nH]c(O)cc12",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc[nH+]c2[nH]c(O)cc12"
+    },
+    "blind_challenge_061": {
+      "ligand_id": "blind_challenge_061",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 0,
+      "canonical_ph48_smiles": "Nc1cccc(NC(=O)c2cccc3[nH]ncc23)c1",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "Nc1cccc(NC(=O)c2cccc3[nH]ncc23)c1",
+      "q_prot": 1,
+      "smiles_prot": "[NH3+]c1cccc(NC(=O)c2cccc3[nH]ncc23)c1"
+    },
+    "blind_challenge_063": {
+      "ligand_id": "blind_challenge_063",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 14,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cnc2[nH]ccc2c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cnc2[nH]ccc2c1",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1c[nH+]c2[nH]ccc2c1"
+    },
+    "blind_challenge_064": {
+      "ligand_id": "blind_challenge_064",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 8,
+      "canonical_ph48_smiles": "Clc1ccccc1CNc1ccc2c(c1)C[NH2+]C2",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "Clc1ccccc1CNc1ccc2c(c1)C[NH2+]C2",
+      "q_prot": 2,
+      "smiles_prot": "Clc1ccccc1C[NH2+]c1ccc2c(c1)C[NH2+]C2"
+    },
+    "blind_challenge_066": {
+      "ligand_id": "blind_challenge_066",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 7,
+      "canonical_ph48_smiles": "C[NH+]1Cc2ccc(NCc3ccccc3)cc2C1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "C[NH+]1Cc2ccc(NCc3ccccc3)cc2C1",
+      "q_prot": 2,
+      "smiles_prot": "C[NH+]1Cc2ccc([NH2+]Cc3ccccc3)cc2C1"
+    },
+    "blind_challenge_073": {
+      "ligand_id": "blind_challenge_073",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 20,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1ccc2[nH]ccc2n1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1ccc2[nH]ccc2n1",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1ccc2[nH]ccc2[nH+]1"
+    },
+    "blind_challenge_074": {
+      "ligand_id": "blind_challenge_074",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 7,
+      "canonical_ph48_smiles": "Brc1cccc(CNc2ccc3c(c2)C[NH2+]C3)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "Brc1cccc(CNc2ccc3c(c2)C[NH2+]C3)c1",
+      "q_prot": 2,
+      "smiles_prot": "Brc1cccc(C[NH2+]c2ccc3c(c2)C[NH2+]C3)c1"
+    },
+    "blind_challenge_076": {
+      "ligand_id": "blind_challenge_076",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 9,
+      "canonical_ph48_smiles": "COc1ccccc1CNc1ccc2c(c1)C[NH2+]C2",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "COc1ccccc1CNc1ccc2c(c1)C[NH2+]C2",
+      "q_prot": 2,
+      "smiles_prot": "COc1ccccc1C[NH2+]c1ccc2c(c1)C[NH2+]C2"
+    },
+    "blind_challenge_078": {
+      "ligand_id": "blind_challenge_078",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 7,
+      "canonical_ph48_smiles": "Clc1cccc(CNc2ccc3c(c2)C[NH2+]C3)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "Clc1cccc(CNc2ccc3c(c2)C[NH2+]C3)c1",
+      "q_prot": 2,
+      "smiles_prot": "Clc1cccc(C[NH2+]c2ccc3c(c2)C[NH2+]C3)c1"
+    },
+    "blind_challenge_079": {
+      "ligand_id": "blind_challenge_079",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 8,
+      "canonical_ph48_smiles": "COc1cccc(CNc2ccc3c(c2)C[NH2+]C3)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "COc1cccc(CNc2ccc3c(c2)C[NH2+]C3)c1",
+      "q_prot": 2,
+      "smiles_prot": "COc1cccc(C[NH2+]c2ccc3c(c2)C[NH2+]C3)c1"
+    },
+    "blind_challenge_080": {
+      "ligand_id": "blind_challenge_080",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 7,
+      "canonical_ph48_smiles": "Cc1cccc(CNc2ccc3c(c2)C[NH2+]C3)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "Cc1cccc(CNc2ccc3c(c2)C[NH2+]C3)c1",
+      "q_prot": 2,
+      "smiles_prot": "Cc1cccc(C[NH2+]c2ccc3c(c2)C[NH2+]C3)c1"
+    },
+    "blind_challenge_081": {
+      "ligand_id": "blind_challenge_081",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 8,
+      "canonical_ph48_smiles": "Brc1ccccc1CNc1ccc2c(c1)C[NH2+]C2",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "Brc1ccccc1CNc1ccc2c(c1)C[NH2+]C2",
+      "q_prot": 2,
+      "smiles_prot": "Brc1ccccc1C[NH2+]c1ccc2c(c1)C[NH2+]C2"
+    },
+    "blind_challenge_083": {
+      "ligand_id": "blind_challenge_083",
+      "category": "acid_neutral_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "carboxylic_acid"
+      ],
+      "toggled_site_class": "carboxylic_acid",
+      "toggled_atom_idx": 2,
+      "canonical_ph48_smiles": "O=C(O)c1cccc(NC(=O)c2cccc3[nH]ncc23)c1",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": true,
+      "q_deprot": -1,
+      "smiles_deprot": "O=C([O-])c1cccc(NC(=O)c2cccc3[nH]ncc23)c1",
+      "q_prot": 0,
+      "smiles_prot": "O=C(O)c1cccc(NC(=O)c2cccc3[nH]ncc23)c1"
+    },
+    "blind_challenge_086": {
+      "ligand_id": "blind_challenge_086",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 19,
+      "canonical_ph48_smiles": "COc1cc(CC(=O)N2CCN(C(C)=O)CC2)nc(N2CC[NH2+]CC2)n1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "COc1cc(CC(=O)N2CCN(C(C)=O)CC2)nc(N2CC[NH2+]CC2)n1",
+      "q_prot": 2,
+      "smiles_prot": "COc1cc(CC(=O)N2CCN(C(C)=O)CC2)nc([NH+]2CC[NH2+]CC2)n1"
+    },
+    "blind_challenge_087": {
+      "ligand_id": "blind_challenge_087",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline",
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 2,
+      "canonical_ph48_smiles": "Fc1ncccc1OCc1cc(Cl)nc(N2CC[NH2+]CC2)n1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "Fc1ncccc1OCc1cc(Cl)nc(N2CC[NH2+]CC2)n1",
+      "q_prot": 2,
+      "smiles_prot": "Fc1[nH+]cccc1OCc1cc(Cl)nc(N2CC[NH2+]CC2)n1"
+    },
+    "blind_challenge_088": {
+      "ligand_id": "blind_challenge_088",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 21,
+      "canonical_ph48_smiles": "CNC(=O)c1cc(Cl)ccc1NS(=O)(=O)Cc1ccccn1",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "CNC(=O)c1cc(Cl)ccc1NS(=O)(=O)Cc1ccccn1",
+      "q_prot": 1,
+      "smiles_prot": "CNC(=O)c1cc(Cl)ccc1NS(=O)(=O)Cc1cccc[nH+]1"
+    },
+    "blind_challenge_089": {
+      "ligand_id": "blind_challenge_089",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline",
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 12,
+      "canonical_ph48_smiles": "CCOc1cc(COc2cccnc2F)nc(N2CC[NH2+]CC2)n1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "CCOc1cc(COc2cccnc2F)nc(N2CC[NH2+]CC2)n1",
+      "q_prot": 2,
+      "smiles_prot": "CCOc1cc(COc2ccc[nH+]c2F)nc(N2CC[NH2+]CC2)n1"
+    },
+    "blind_challenge_090": {
+      "ligand_id": "blind_challenge_090",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline",
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 13,
+      "canonical_ph48_smiles": "OCCOc1cc(COc2cccnc2F)nc(N2CC[NH2+]CC2)n1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "OCCOc1cc(COc2cccnc2F)nc(N2CC[NH2+]CC2)n1",
+      "q_prot": 2,
+      "smiles_prot": "OCCOc1cc(COc2ccc[nH+]c2F)nc(N2CC[NH2+]CC2)n1"
+    },
+    "blind_challenge_091": {
+      "ligand_id": "blind_challenge_091",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline",
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 11,
+      "canonical_ph48_smiles": "CNc1cc(COc2cccnc2F)nc(N2CC[NH2+]CC2)n1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "CNc1cc(COc2cccnc2F)nc(N2CC[NH2+]CC2)n1",
+      "q_prot": 2,
+      "smiles_prot": "CNc1cc(COc2ccc[nH+]c2F)nc(N2CC[NH2+]CC2)n1"
+    },
+    "blind_challenge_092": {
+      "ligand_id": "blind_challenge_092",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 18,
+      "canonical_ph48_smiles": "Cn1cccc(C[NH+]2CCC(c3c[nH]c4cccnc34)CC2)c1=O",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "Cn1cccc(C[NH+]2CCC(c3c[nH]c4cccnc34)CC2)c1=O",
+      "q_prot": 2,
+      "smiles_prot": "Cn1cccc(C[NH+]2CCC(c3c[nH]c4ccc[nH+]c34)CC2)c1=O"
+    },
+    "blind_challenge_093": {
+      "ligand_id": "blind_challenge_093",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 17,
+      "canonical_ph48_smiles": "c1cncc(C[NH+]2CCC(c3c[nH]c4cccnc34)CC2)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "c1cncc(C[NH+]2CCC(c3c[nH]c4cccnc34)CC2)c1",
+      "q_prot": 2,
+      "smiles_prot": "c1cncc(C[NH+]2CCC(c3c[nH]c4ccc[nH+]c34)CC2)c1"
+    },
+    "blind_challenge_094": {
+      "ligand_id": "blind_challenge_094",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 15,
+      "canonical_ph48_smiles": "c1cc(C[NH+]2CCC(c3c[nH]c4cccnc34)CC2)c2[nH]ncc2c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "c1cc(C[NH+]2CCC(c3c[nH]c4cccnc34)CC2)c2[nH]ncc2c1",
+      "q_prot": 2,
+      "smiles_prot": "c1cc(C[NH+]2CCC(c3c[nH]c4ccc[nH+]c34)CC2)c2[nH]ncc2c1"
+    },
+    "blind_challenge_095": {
+      "ligand_id": "blind_challenge_095",
+      "category": "acid_neutral_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "carboxylic_acid"
+      ],
+      "toggled_site_class": "carboxylic_acid",
+      "toggled_atom_idx": 2,
+      "canonical_ph48_smiles": "O=C(O)c1cccc(NC(=O)c2ccc3[nH]ccc3c2)c1",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": true,
+      "q_deprot": -1,
+      "smiles_deprot": "O=C([O-])c1cccc(NC(=O)c2ccc3[nH]ccc3c2)c1",
+      "q_prot": 0,
+      "smiles_prot": "O=C(O)c1cccc(NC(=O)c2ccc3[nH]ccc3c2)c1"
+    },
+    "blind_challenge_096": {
+      "ligand_id": "blind_challenge_096",
+      "category": "acid_neutral_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "carboxylic_acid"
+      ],
+      "toggled_site_class": "carboxylic_acid",
+      "toggled_atom_idx": 2,
+      "canonical_ph48_smiles": "O=C(O)c1cccc(NC(=O)c2cccs2)c1",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": true,
+      "q_deprot": -1,
+      "smiles_deprot": "O=C([O-])c1cccc(NC(=O)c2cccs2)c1",
+      "q_prot": 0,
+      "smiles_prot": "O=C(O)c1cccc(NC(=O)c2cccs2)c1"
+    },
+    "blind_challenge_097": {
+      "ligand_id": "blind_challenge_097",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 20,
+      "canonical_ph48_smiles": "CNC(=O)c1cc(Cl)ccc1NS(=O)(=O)Cc1cccnc1",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "CNC(=O)c1cc(Cl)ccc1NS(=O)(=O)Cc1cccnc1",
+      "q_prot": 1,
+      "smiles_prot": "CNC(=O)c1cc(Cl)ccc1NS(=O)(=O)Cc1ccc[nH+]c1"
+    },
+    "blind_challenge_099": {
+      "ligand_id": "blind_challenge_099",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 21,
+      "canonical_ph48_smiles": "CC(C)(CO)NC(=O)c1cc(Cl)cc(OCc2ccccn2)c1",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "CC(C)(CO)NC(=O)c1cc(Cl)cc(OCc2ccccn2)c1",
+      "q_prot": 1,
+      "smiles_prot": "CC(C)(CO)NC(=O)c1cc(Cl)cc(OCc2cccc[nH+]2)c1"
+    },
+    "blind_challenge_100": {
+      "ligand_id": "blind_challenge_100",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline",
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 13,
+      "canonical_ph48_smiles": "CC(C)Oc1cc(COc2cccnc2F)nc(N2CC[NH2+]CC2)n1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "CC(C)Oc1cc(COc2cccnc2F)nc(N2CC[NH2+]CC2)n1",
+      "q_prot": 2,
+      "smiles_prot": "CC(C)Oc1cc(COc2ccc[nH+]c2F)nc(N2CC[NH2+]CC2)n1"
+    },
+    "blind_challenge_101": {
+      "ligand_id": "blind_challenge_101",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 21,
+      "canonical_ph48_smiles": "O=C1COc2cccc(C[NH+]3CCC(c4c[nH]c5cccnc45)CC3)c2N1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C1COc2cccc(C[NH+]3CCC(c4c[nH]c5cccnc45)CC3)c2N1",
+      "q_prot": 2,
+      "smiles_prot": "O=C1COc2cccc(C[NH+]3CCC(c4c[nH]c5ccc[nH+]c45)CC3)c2N1"
+    },
+    "blind_challenge_102": {
+      "ligand_id": "blind_challenge_102",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 15,
+      "canonical_ph48_smiles": "c1cc(C[NH+]2CCC(c3c[nH]c4cccnc34)CC2)c2cn[nH]c2c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "c1cc(C[NH+]2CCC(c3c[nH]c4cccnc34)CC2)c2cn[nH]c2c1",
+      "q_prot": 2,
+      "smiles_prot": "c1cc(C[NH+]2CCC(c3c[nH]c4ccc[nH+]c34)CC2)c2cn[nH]c2c1"
+    },
+    "blind_challenge_103": {
+      "ligand_id": "blind_challenge_103",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 2,
+      "canonical_ph48_smiles": "c1cnc2c(C3CC[NH+](Cc4csc5ccccc45)CC3)c[nH]c2c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "c1cnc2c(C3CC[NH+](Cc4csc5ccccc45)CC3)c[nH]c2c1",
+      "q_prot": 2,
+      "smiles_prot": "c1c[nH+]c2c(C3CC[NH+](Cc4csc5ccccc45)CC3)c[nH]c2c1"
+    },
+    "blind_challenge_113": {
+      "ligand_id": "blind_challenge_113",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "imidazole"
+      ],
+      "toggled_site_class": "imidazole",
+      "toggled_atom_idx": 3,
+      "canonical_ph48_smiles": "Cn1cnc2c1C[NH+](Cc1ccc3c(c1)CC[NH2+]CC3)CC2",
+      "canonical_ph48_charge": 2,
+      "canonical_is_prot": false,
+      "q_deprot": 2,
+      "smiles_deprot": "Cn1cnc2c1C[NH+](Cc1ccc3c(c1)CC[NH2+]CC3)CC2",
+      "q_prot": 3,
+      "smiles_prot": "Cn1c[nH+]c2c1C[NH+](Cc1ccc3c(c1)CC[NH2+]CC3)CC2"
+    },
+    "blind_challenge_118": {
+      "ligand_id": "blind_challenge_118",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aminothiazole"
+      ],
+      "toggled_site_class": "aminothiazole",
+      "toggled_atom_idx": 13,
+      "canonical_ph48_smiles": "O=C(Nc1cc(Cl)cc(C(=O)Nc2nc3c(s2)CC[NH2+]C3)c1)OCc1ccccc1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1cc(Cl)cc(C(=O)Nc2nc3c(s2)CC[NH2+]C3)c1)OCc1ccccc1",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1cc(Cl)cc(C(=O)Nc2[nH+]c3c(s2)CC[NH2+]C3)c1)OCc1ccccc1"
+    },
+    "blind_challenge_126": {
+      "ligand_id": "blind_challenge_126",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aminopyridine",
+        "pyridine"
+      ],
+      "toggled_site_class": "aminopyridine",
+      "toggled_atom_idx": 30,
+      "canonical_ph48_smiles": "[NH3+]CCCc1cccc(NC(=O)c2cc(Cl)cc(NC(=O)OCc3ccccc3)c2)n1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "[NH3+]CCCc1cccc(NC(=O)c2cc(Cl)cc(NC(=O)OCc3ccccc3)c2)n1",
+      "q_prot": 2,
+      "smiles_prot": "[NH3+]CCCc1cccc(NC(=O)c2cc(Cl)cc(NC(=O)OCc3ccccc3)c2)[nH+]1"
+    },
+    "blind_challenge_139": {
+      "ligand_id": "blind_challenge_139",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aminothiazole"
+      ],
+      "toggled_site_class": "aminothiazole",
+      "toggled_atom_idx": 5,
+      "canonical_ph48_smiles": "C[NH+]1CCc2nc(NC(=O)c3cc(Cl)cc(NC(=O)OCc4ccccc4)c3)sc2C1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "C[NH+]1CCc2nc(NC(=O)c3cc(Cl)cc(NC(=O)OCc4ccccc4)c3)sc2C1",
+      "q_prot": 2,
+      "smiles_prot": "C[NH+]1CCc2[nH+]c(NC(=O)c3cc(Cl)cc(NC(=O)OCc4ccccc4)c3)sc2C1"
+    },
+    "blind_challenge_140": {
+      "ligand_id": "blind_challenge_140",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aminopyridine",
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 7,
+      "canonical_ph48_smiles": "O=C(Nc1cccnc1)C1CC[NH+](Cc2c[nH]c3ccccc23)CC1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1cccnc1)C1CC[NH+](Cc2c[nH]c3ccccc23)CC1",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc[nH+]c1)C1CC[NH+](Cc2c[nH]c3ccccc23)CC1"
+    },
+    "blind_challenge_148": {
+      "ligand_id": "blind_challenge_148",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 17,
+      "canonical_ph48_smiles": "[NH3+]Cc1cccc(NC(=O)c2cc(Cl)cc3c2NCCC3)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "[NH3+]Cc1cccc(NC(=O)c2cc(Cl)cc3c2NCCC3)c1",
+      "q_prot": 2,
+      "smiles_prot": "[NH3+]Cc1cccc(NC(=O)c2cc(Cl)cc3c2[NH2+]CCC3)c1"
+    },
+    "blind_challenge_155": {
+      "ligand_id": "blind_challenge_155",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "imidazole"
+      ],
+      "toggled_site_class": "imidazole",
+      "toggled_atom_idx": 2,
+      "canonical_ph48_smiles": "Cc1[nH+]ccn1-c1ccc(Cl)cc1C(=O)Nc1cccc(C[NH3+])c1",
+      "canonical_ph48_charge": 2,
+      "canonical_is_prot": true,
+      "q_deprot": 1,
+      "smiles_deprot": "Cc1nccn1-c1ccc(Cl)cc1C(=O)Nc1cccc(C[NH3+])c1",
+      "q_prot": 2,
+      "smiles_prot": "Cc1[nH+]ccn1-c1ccc(Cl)cc1C(=O)Nc1cccc(C[NH3+])c1"
+    },
+    "blind_challenge_158": {
+      "ligand_id": "blind_challenge_158",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 7,
+      "canonical_ph48_smiles": "C[C@H]1CC[C@@](Cc2nc3ccccc3[nH]2)(C(=O)Nc2cccc(C[NH3+])c2)CC1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "C[C@H]1CC[C@@](Cc2nc3ccccc3[nH]2)(C(=O)Nc2cccc(C[NH3+])c2)CC1",
+      "q_prot": 2,
+      "smiles_prot": "C[C@H]1CC[C@@](Cc2[nH]c3ccccc3[nH+]2)(C(=O)Nc2cccc(C[NH3+])c2)CC1"
+    },
+    "blind_challenge_161": {
+      "ligand_id": "blind_challenge_161",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "imidazole"
+      ],
+      "toggled_site_class": "imidazole",
+      "toggled_atom_idx": 15,
+      "canonical_ph48_smiles": "[NH3+]Cc1cccc(NC(=O)c2c(C(F)F)nc3cnccn23)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "[NH3+]Cc1cccc(NC(=O)c2c(C(F)F)nc3cnccn23)c1",
+      "q_prot": 2,
+      "smiles_prot": "[NH3+]Cc1cccc(NC(=O)c2c(C(F)F)[nH+]c3cnccn23)c1"
+    },
+    "blind_challenge_165": {
+      "ligand_id": "blind_challenge_165",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine",
+        "quinoline_isoquinoline"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 19,
+      "canonical_ph48_smiles": "[NH3+]Cc1cccc(NC(=O)c2cc(C3CCCCC3)nc3ccc(F)cc23)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "[NH3+]Cc1cccc(NC(=O)c2cc(C3CCCCC3)nc3ccc(F)cc23)c1",
+      "q_prot": 2,
+      "smiles_prot": "[NH3+]Cc1cccc(NC(=O)c2cc(C3CCCCC3)[nH+]c3ccc(F)cc23)c1"
+    },
+    "blind_challenge_173": {
+      "ligand_id": "blind_challenge_173",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline",
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 26,
+      "canonical_ph48_smiles": "Cc1cccc(CNc2ccc(Cl)cc2C(=O)Nc2cccc(C[NH3+])c2)n1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "Cc1cccc(CNc2ccc(Cl)cc2C(=O)Nc2cccc(C[NH3+])c2)n1",
+      "q_prot": 2,
+      "smiles_prot": "Cc1cccc(CNc2ccc(Cl)cc2C(=O)Nc2cccc(C[NH3+])c2)[nH+]1"
+    },
+    "blind_challenge_180": {
+      "ligand_id": "blind_challenge_180",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 0,
+      "canonical_ph48_smiles": "Nc1cc(Cl)cc(C(=O)Nc2cccc(C[NH3+])c2)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "Nc1cc(Cl)cc(C(=O)Nc2cccc(C[NH3+])c2)c1",
+      "q_prot": 2,
+      "smiles_prot": "[NH3+]Cc1cccc(NC(=O)c2cc([NH3+])cc(Cl)c2)c1"
+    },
+    "blind_challenge_186": {
+      "ligand_id": "blind_challenge_186",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 5,
+      "canonical_ph48_smiles": "CNC(=O)[C@]1(Nc2ccc3c(c2)C[NH2+]C3)CCc2ccc(Cl)cc21",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "CNC(=O)[C@]1(Nc2ccc3c(c2)C[NH2+]C3)CCc2ccc(Cl)cc21",
+      "q_prot": 2,
+      "smiles_prot": "CNC(=O)[C@]1([NH2+]c2ccc3c(c2)C[NH2+]C3)CCc2ccc(Cl)cc21"
+    },
+    "blind_challenge_188": {
+      "ligand_id": "blind_challenge_188",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 0,
+      "canonical_ph48_smiles": "Nc1cc(Cl)cc(C(=O)Nc2ccc3c(c2)C[NH2+]C3)c1N",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "Nc1cc(Cl)cc(C(=O)Nc2ccc3c(c2)C[NH2+]C3)c1N",
+      "q_prot": 2,
+      "smiles_prot": "Nc1c([NH3+])cc(Cl)cc1C(=O)Nc1ccc2c(c1)C[NH2+]C2"
+    },
+    "blind_challenge_190": {
+      "ligand_id": "blind_challenge_190",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 8,
+      "canonical_ph48_smiles": "COCCNC(=O)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "COCCNC(=O)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1",
+      "q_prot": 2,
+      "smiles_prot": "COCCNC(=O)[C@@H]([NH2+]c1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1"
+    },
+    "blind_challenge_192": {
+      "ligand_id": "blind_challenge_192",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 12,
+      "canonical_ph48_smiles": "O=C(NCc1ccc(F)cc1)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(NCc1ccc(F)cc1)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+      "q_prot": 2,
+      "smiles_prot": "O=C(NCc1ccc(F)cc1)[C@@H]([NH2+]c1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12"
+    },
+    "blind_challenge_194": {
+      "ligand_id": "blind_challenge_194",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 9,
+      "canonical_ph48_smiles": "COC(=O)CNC(=O)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "COC(=O)CNC(=O)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1",
+      "q_prot": 2,
+      "smiles_prot": "COC(=O)CNC(=O)[C@@H]([NH2+]c1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1"
+    },
+    "blind_challenge_196": {
+      "ligand_id": "blind_challenge_196",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 13,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1nccc2[nH]ncc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1nccc2[nH]ncc12",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1[nH+]ccc2[nH]ncc12"
+    },
+    "blind_challenge_197": {
+      "ligand_id": "blind_challenge_197",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 3,
+      "canonical_ph48_smiles": "N#C[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2[nH]ncc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "N#C[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2[nH]ncc12",
+      "q_prot": 2,
+      "smiles_prot": "N#C[C@H]([NH2+]c1ccc2c(c1)C[NH2+]C2)c1cccc2[nH]ncc12"
+    },
+    "blind_challenge_198": {
+      "ligand_id": "blind_challenge_198",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "imidazole",
+        "pyridine"
+      ],
+      "toggled_site_class": "imidazole",
+      "toggled_atom_idx": 3,
+      "canonical_ph48_smiles": "Cn1cnc2nc(Cl)cc(C(=O)Nc3ccc4c(c3)C[NH2+]C4)c21",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "Cn1cnc2nc(Cl)cc(C(=O)Nc3ccc4c(c3)C[NH2+]C4)c21",
+      "q_prot": 2,
+      "smiles_prot": "Cn1c[nH+]c2nc(Cl)cc(C(=O)Nc3ccc4c(c3)C[NH2+]C4)c21"
+    },
+    "blind_challenge_199": {
+      "ligand_id": "blind_challenge_199",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 3,
+      "canonical_ph48_smiles": "N#C[C@]1(Nc2ccc3c(c2)C[NH2+]C3)C(=O)Nc2ccc(Cl)cc21",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "N#C[C@]1(Nc2ccc3c(c2)C[NH2+]C3)C(=O)Nc2ccc(Cl)cc21",
+      "q_prot": 2,
+      "smiles_prot": "N#C[C@]1([NH2+]c2ccc3c(c2)C[NH2+]C3)C(=O)Nc2ccc(Cl)cc21"
+    },
+    "blind_challenge_201": {
+      "ligand_id": "blind_challenge_201",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 9,
+      "canonical_ph48_smiles": "Cn1cc(CNC(=O)[C@@H](Nc2ccc3c(c2)C[NH2+]C3)c2cc(Cl)cc(C3CC3)c2)cn1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "Cn1cc(CNC(=O)[C@@H](Nc2ccc3c(c2)C[NH2+]C3)c2cc(Cl)cc(C3CC3)c2)cn1",
+      "q_prot": 2,
+      "smiles_prot": "Cn1cc(CNC(=O)[C@@H]([NH2+]c2ccc3c(c2)C[NH2+]C3)c2cc(Cl)cc(C3CC3)c2)cn1"
+    },
+    "blind_challenge_202": {
+      "ligand_id": "blind_challenge_202",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 10,
+      "canonical_ph48_smiles": "O=C(NC[C@H]1CCCO1)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(NC[C@H]1CCCO1)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1",
+      "q_prot": 2,
+      "smiles_prot": "O=C(NC[C@H]1CCCO1)[C@@H]([NH2+]c1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1"
+    },
+    "blind_challenge_203": {
+      "ligand_id": "blind_challenge_203",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 5,
+      "canonical_ph48_smiles": "Cc1n[nH]c2nc(Cl)cc(C(=O)Nc3ccc4c(c3)C[NH2+]C4)c12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "Cc1n[nH]c2nc(Cl)cc(C(=O)Nc3ccc4c(c3)C[NH2+]C4)c12",
+      "q_prot": 2,
+      "smiles_prot": "Cc1n[nH]c2[nH+]c(Cl)cc(C(=O)Nc3ccc4c(c3)C[NH2+]C4)c12"
+    },
+    "blind_challenge_206": {
+      "ligand_id": "blind_challenge_206",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 11,
+      "canonical_ph48_smiles": "N#Cc1cc(Cl)cc([C@@H](C#N)Nc2ccc3c(c2)C[NH2+]C3)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "N#Cc1cc(Cl)cc([C@@H](C#N)Nc2ccc3c(c2)C[NH2+]C3)c1",
+      "q_prot": 2,
+      "smiles_prot": "N#Cc1cc(Cl)cc([C@@H](C#N)[NH2+]c2ccc3c(c2)C[NH2+]C3)c1"
+    },
+    "blind_challenge_208": {
+      "ligand_id": "blind_challenge_208",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 3,
+      "canonical_ph48_smiles": "CCc1ncc(Cl)cc1C(=O)Nc1ccc2c(c1)C[NH2+]C2",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "CCc1ncc(Cl)cc1C(=O)Nc1ccc2c(c1)C[NH2+]C2",
+      "q_prot": 2,
+      "smiles_prot": "CCc1[nH+]cc(Cl)cc1C(=O)Nc1ccc2c(c1)C[NH2+]C2"
+    },
+    "blind_challenge_209": {
+      "ligand_id": "blind_challenge_209",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 16,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)nc2[nH]ncc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)nc2[nH]ncc12",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)[nH+]c2[nH]ncc12"
+    },
+    "blind_challenge_210": {
+      "ligand_id": "blind_challenge_210",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 25,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Br)cc2[nH]c([C@H]3CCOC3)nc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Br)cc2[nH]c([C@H]3CCOC3)nc12",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Br)cc2[nH]c([C@H]3CCOC3)[nH+]c12"
+    },
+    "blind_challenge_211": {
+      "ligand_id": "blind_challenge_211",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 13,
+      "canonical_ph48_smiles": "COc1cc(Br)cc2c1NC(=O)[C@@]2(Nc1ccc2c(c1)C[NH2+]C2)C(N)=O",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "COc1cc(Br)cc2c1NC(=O)[C@@]2(Nc1ccc2c(c1)C[NH2+]C2)C(N)=O",
+      "q_prot": 2,
+      "smiles_prot": "COc1cc(Br)cc2c1NC(=O)[C@@]2([NH2+]c1ccc2c(c1)C[NH2+]C2)C(N)=O"
+    },
+    "blind_challenge_215": {
+      "ligand_id": "blind_challenge_215",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 3,
+      "canonical_ph48_smiles": "N#C[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2c1CCNC2=O",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "N#C[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2c1CCNC2=O",
+      "q_prot": 2,
+      "smiles_prot": "N#C[C@@H]([NH2+]c1ccc2c(c1)C[NH2+]C2)c1cccc2c1CCNC2=O"
+    },
+    "blind_challenge_219": {
+      "ligand_id": "blind_challenge_219",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 5,
+      "canonical_ph48_smiles": "CNC(=O)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "CNC(=O)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1",
+      "q_prot": 2,
+      "smiles_prot": "CNC(=O)[C@@H]([NH2+]c1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1"
+    },
+    "blind_challenge_222": {
+      "ligand_id": "blind_challenge_222",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine",
+        "quinoline_isoquinoline"
+      ],
+      "toggled_site_class": "quinoline_isoquinoline",
+      "toggled_atom_idx": 20,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2ccncc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2ccncc12",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2cc[nH+]cc12"
+    },
+    "blind_challenge_249": {
+      "ligand_id": "blind_challenge_249",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 16,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(O)nc(C2CC2)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(O)nc(C2CC2)c1",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(O)[nH+]c(C2CC2)c1"
+    },
+    "blind_challenge_250": {
+      "ligand_id": "blind_challenge_250",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 18,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(N2CCCC2)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(N2CCCC2)c1",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc([NH+]2CCCC2)c1"
+    },
+    "blind_challenge_255": {
+      "ligand_id": "blind_challenge_255",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 7,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2[nH+]c[nH]c2c1)c1cc(F)cc2[nH]ncc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "O=C(Nc1ccc2nc[nH]c2c1)c1cc(F)cc2[nH]ncc12",
+      "q_prot": 1,
+      "smiles_prot": "O=C(Nc1ccc2[nH+]c[nH]c2c1)c1cc(F)cc2[nH]ncc12"
+    },
+    "blind_challenge_259": {
+      "ligand_id": "blind_challenge_259",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline",
+        "pyridine",
+        "quinoline_isoquinoline"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 18,
+      "canonical_ph48_smiles": "N#C[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2ncccc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "N#C[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2ncccc12",
+      "q_prot": 2,
+      "smiles_prot": "N#C[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2[nH+]cccc12"
+    },
+    "blind_challenge_260": {
+      "ligand_id": "blind_challenge_260",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 19,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2c1NCCC2",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2c1NCCC2",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2c1[NH2+]CCC2"
+    },
+    "blind_challenge_262": {
+      "ligand_id": "blind_challenge_262",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 21,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cccc2c1OCCN2",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cccc2c1OCCN2",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cccc2c1OCC[NH2+]2"
+    },
+    "blind_challenge_264": {
+      "ligand_id": "blind_challenge_264",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 3,
+      "canonical_ph48_smiles": "COc1ncc(Cl)cc1C(=O)Nc1ccc2c(c1)C[NH2+]C2",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "COc1ncc(Cl)cc1C(=O)Nc1ccc2c(c1)C[NH2+]C2",
+      "q_prot": 2,
+      "smiles_prot": "COc1[nH+]cc(Cl)cc1C(=O)Nc1ccc2c(c1)C[NH2+]C2"
+    },
+    "blind_challenge_267": {
+      "ligand_id": "blind_challenge_267",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 25,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Br)cc2[nH]c([C@H]3CCCO3)nc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Br)cc2[nH]c([C@H]3CCCO3)nc12",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Br)cc2[nH]c([C@H]3CCCO3)[nH+]c12"
+    },
+    "blind_challenge_273": {
+      "ligand_id": "blind_challenge_273",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 6,
+      "canonical_ph48_smiles": "CCOCC1(c2nc3c(C(=O)Nc4ccc5c(c4)C[NH2+]C5)cc(Cl)cc3[nH]2)CC1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "CCOCC1(c2nc3c(C(=O)Nc4ccc5c(c4)C[NH2+]C5)cc(Cl)cc3[nH]2)CC1",
+      "q_prot": 2,
+      "smiles_prot": "CCOCC1(c2[nH]c3cc(Cl)cc(C(=O)Nc4ccc5c(c4)C[NH2+]C5)c3[nH+]2)CC1"
+    },
+    "blind_challenge_274": {
+      "ligand_id": "blind_challenge_274",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 15,
+      "canonical_ph48_smiles": "Clc1cccc([C@@H](C#Cc2ccccc2)Nc2ccc3c(c2)C[NH2+]C3)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "Clc1cccc([C@@H](C#Cc2ccccc2)Nc2ccc3c(c2)C[NH2+]C3)c1",
+      "q_prot": 2,
+      "smiles_prot": "Clc1cccc([C@@H](C#Cc2ccccc2)[NH2+]c2ccc3c(c2)C[NH2+]C3)c1"
+    },
+    "blind_challenge_275": {
+      "ligand_id": "blind_challenge_275",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "benzimidazole",
+        "imidazole",
+        "pyridine"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 28,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]c(COc3ccccn3)nc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]c(COc3ccccn3)nc12",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]c(COc3ccccn3)[nH+]c12"
+    },
+    "blind_challenge_276": {
+      "ligand_id": "blind_challenge_276",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "benzimidazole",
+        "imidazole",
+        "pyridine"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 27,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]c(-c3cnccc3O)nc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]c(-c3cnccc3O)nc12",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]c(-c3cnccc3O)[nH+]c12"
+    },
+    "blind_challenge_281": {
+      "ligand_id": "blind_challenge_281",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 5,
+      "canonical_ph48_smiles": "Fc1cc(CNc2ccc3c(c2)C[NH2+]C3)c2cn[nH]c2c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "Fc1cc(CNc2ccc3c(c2)C[NH2+]C3)c2cn[nH]c2c1",
+      "q_prot": 2,
+      "smiles_prot": "Fc1cc(C[NH2+]c2ccc3c(c2)C[NH2+]C3)c2cn[nH]c2c1"
+    },
+    "blind_challenge_282": {
+      "ligand_id": "blind_challenge_282",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 5,
+      "canonical_ph48_smiles": "CNC(=O)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2c1OCC2",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "CNC(=O)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2c1OCC2",
+      "q_prot": 2,
+      "smiles_prot": "CNC(=O)[C@@H]([NH2+]c1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2c1OCC2"
+    },
+    "blind_challenge_283": {
+      "ligand_id": "blind_challenge_283",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 8,
+      "canonical_ph48_smiles": "O=C(NCC(F)F)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(F)cc2[nH]ccc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(NCC(F)F)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(F)cc2[nH]ccc12",
+      "q_prot": 2,
+      "smiles_prot": "O=C(NCC(F)F)[C@H]([NH2+]c1ccc2c(c1)C[NH2+]C2)c1cc(F)cc2[nH]ccc12"
+    },
+    "blind_challenge_284": {
+      "ligand_id": "blind_challenge_284",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 19,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Br)cc2c1nc1n2CCCC1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Br)cc2c1nc1n2CCCC1",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Br)cc2c1[nH+]c1n2CCCC1"
+    },
+    "blind_challenge_285": {
+      "ligand_id": "blind_challenge_285",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 7,
+      "canonical_ph48_smiles": "CC(C)NC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(F)cc2[nH]ccc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "CC(C)NC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(F)cc2[nH]ccc12",
+      "q_prot": 2,
+      "smiles_prot": "CC(C)NC(=O)[C@H]([NH2+]c1ccc2c(c1)C[NH2+]C2)c1cc(F)cc2[nH]ccc12"
+    },
+    "blind_challenge_287": {
+      "ligand_id": "blind_challenge_287",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 9,
+      "canonical_ph48_smiles": "C=CC[C@H]1[NH2+]Cc2cc(N[C@H](C(=O)NC(C)C)c3cc(Cl)cc4[nH]ncc34)ccc21",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "C=CC[C@H]1[NH2+]Cc2cc(N[C@H](C(=O)NC(C)C)c3cc(Cl)cc4[nH]ncc34)ccc21",
+      "q_prot": 2,
+      "smiles_prot": "C=CC[C@H]1[NH2+]Cc2cc([NH2+][C@H](C(=O)NC(C)C)c3cc(Cl)cc4[nH]ncc34)ccc21"
+    },
+    "blind_challenge_288": {
+      "ligand_id": "blind_challenge_288",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 22,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(F)cc(-c2cccnc2)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(F)cc(-c2cccnc2)c1",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(F)cc(-c2ccc[nH+]c2)c1"
+    },
+    "blind_challenge_289": {
+      "ligand_id": "blind_challenge_289",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 7,
+      "canonical_ph48_smiles": "CC(C)NC(=O)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2cn[nH]c12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "CC(C)NC(=O)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2cn[nH]c12",
+      "q_prot": 2,
+      "smiles_prot": "CC(C)NC(=O)[C@@H]([NH2+]c1ccc2c(c1)C[NH2+]C2)c1cccc2cn[nH]c12"
+    },
+    "blind_challenge_292": {
+      "ligand_id": "blind_challenge_292",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 2,
+      "canonical_ph48_smiles": "Cc1ncc(Br)cc1C(=O)Nc1ccc2c(c1)C[NH2+]C2",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "Cc1ncc(Br)cc1C(=O)Nc1ccc2c(c1)C[NH2+]C2",
+      "q_prot": 2,
+      "smiles_prot": "Cc1[nH+]cc(Br)cc1C(=O)Nc1ccc2c(c1)C[NH2+]C2"
+    },
+    "blind_challenge_294": {
+      "ligand_id": "blind_challenge_294",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline",
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 14,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cncc(N2CCOCC2)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cncc(N2CCOCC2)c1",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1c[nH+]cc(N2CCOCC2)c1"
+    },
+    "blind_challenge_302": {
+      "ligand_id": "blind_challenge_302",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 5,
+      "canonical_ph48_smiles": "CNC(=O)[C@]1(Nc2ccc3c(c2)C[NH2+]C3)C(=O)Nc2c(OC)cc(Br)cc21",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "CNC(=O)[C@]1(Nc2ccc3c(c2)C[NH2+]C3)C(=O)Nc2c(OC)cc(Br)cc21",
+      "q_prot": 2,
+      "smiles_prot": "CNC(=O)[C@]1([NH2+]c2ccc3c(c2)C[NH2+]C3)C(=O)Nc2c(OC)cc(Br)cc21"
+    },
+    "blind_challenge_307": {
+      "ligand_id": "blind_challenge_307",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 5,
+      "canonical_ph48_smiles": "CNC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2[nH]ncc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "CNC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2[nH]ncc12",
+      "q_prot": 2,
+      "smiles_prot": "CNC(=O)[C@H]([NH2+]c1ccc2c(c1)C[NH2+]C2)c1cccc2[nH]ncc12"
+    },
+    "blind_challenge_310": {
+      "ligand_id": "blind_challenge_310",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 5,
+      "canonical_ph48_smiles": "CNC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "CNC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+      "q_prot": 2,
+      "smiles_prot": "CNC(=O)[C@H]([NH2+]c1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12"
+    },
+    "blind_challenge_318": {
+      "ligand_id": "blind_challenge_318",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 11,
+      "canonical_ph48_smiles": "COc1cc(C(N)=O)ccc1N",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "COc1cc(C(N)=O)ccc1N",
+      "q_prot": 1,
+      "smiles_prot": "COc1cc(C(N)=O)ccc1[NH3+]"
+    },
+    "blind_challenge_319": {
+      "ligand_id": "blind_challenge_319",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "imidazole",
+        "pyridine"
+      ],
+      "toggled_site_class": "imidazole",
+      "toggled_atom_idx": 3,
+      "canonical_ph48_smiles": "Cn1cnc2cnccc21",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "Cn1cnc2cnccc21",
+      "q_prot": 1,
+      "smiles_prot": "Cn1c[nH+]c2cnccc21"
+    },
+    "blind_challenge_320": {
+      "ligand_id": "blind_challenge_320",
+      "category": "acid_neutral_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "carboxylic_acid"
+      ],
+      "toggled_site_class": "carboxylic_acid",
+      "toggled_atom_idx": 11,
+      "canonical_ph48_smiles": "Cc1cccc(N2C[C@H](C(=O)O)CC2=O)c1",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": true,
+      "q_deprot": -1,
+      "smiles_deprot": "Cc1cccc(N2C[C@H](C(=O)[O-])CC2=O)c1",
+      "q_prot": 0,
+      "smiles_prot": "Cc1cccc(N2C[C@H](C(=O)O)CC2=O)c1"
+    },
+    "blind_challenge_321": {
+      "ligand_id": "blind_challenge_321",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "imidazole"
+      ],
+      "toggled_site_class": "imidazole",
+      "toggled_atom_idx": 8,
+      "canonical_ph48_smiles": "C#Cc1ccn2ccnc2c1",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "C#Cc1ccn2ccnc2c1",
+      "q_prot": 1,
+      "smiles_prot": "C#Cc1ccn2cc[nH+]c2c1"
+    },
+    "blind_challenge_322": {
+      "ligand_id": "blind_challenge_322",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 13,
+      "canonical_ph48_smiles": "Cc1cc(C(=O)NC(C)C)ccc1N",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "Cc1cc(C(=O)NC(C)C)ccc1N",
+      "q_prot": 1,
+      "smiles_prot": "Cc1cc(C(=O)NC(C)C)ccc1[NH3+]"
+    },
+    "blind_challenge_323": {
+      "ligand_id": "blind_challenge_323",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 5,
+      "canonical_ph48_smiles": "Cc1ccc(N)cc1NC(=O)c1ccccc1I",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "Cc1ccc(N)cc1NC(=O)c1ccccc1I",
+      "q_prot": 1,
+      "smiles_prot": "Cc1ccc([NH3+])cc1NC(=O)c1ccccc1I"
+    },
+    "blind_challenge_324": {
+      "ligand_id": "blind_challenge_324",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 12,
+      "canonical_ph48_smiles": "NC(=O)CNC(=O)c1cccc(N)c1",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "NC(=O)CNC(=O)c1cccc(N)c1",
+      "q_prot": 1,
+      "smiles_prot": "NC(=O)CNC(=O)c1cccc([NH3+])c1"
+    },
+    "blind_challenge_325": {
+      "ligand_id": "blind_challenge_325",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline",
+        "pyridine",
+        "quinoline_isoquinoline"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 6,
+      "canonical_ph48_smiles": "Nc1cccc2ncc(Cl)cc12",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "Nc1cccc2ncc(Cl)cc12",
+      "q_prot": 1,
+      "smiles_prot": "Nc1cccc2[nH+]cc(Cl)cc12"
+    },
+    "blind_challenge_326": {
+      "ligand_id": "blind_challenge_326",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 16,
+      "canonical_ph48_smiles": "Cc1ccc(NC(=O)c2ccccc2)cc1N",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "Cc1ccc(NC(=O)c2ccccc2)cc1N",
+      "q_prot": 1,
+      "smiles_prot": "Cc1ccc(NC(=O)c2ccccc2)cc1[NH3+]"
+    },
+    "blind_challenge_327": {
+      "ligand_id": "blind_challenge_327",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aminopyridine",
+        "aniline_indoline",
+        "imidazole",
+        "pyridine"
+      ],
+      "toggled_site_class": "imidazole",
+      "toggled_atom_idx": 10,
+      "canonical_ph48_smiles": "Nc1cnccc1-n1cc[nH+]c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "Nc1cnccc1-n1ccnc1",
+      "q_prot": 1,
+      "smiles_prot": "Nc1cnccc1-n1cc[nH+]c1"
+    },
+    "blind_challenge_328": {
+      "ligand_id": "blind_challenge_328",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aminothiazole",
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aminothiazole",
+      "toggled_atom_idx": 2,
+      "canonical_ph48_smiles": "Nc1nc2cccc(O)c2s1",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "Nc1nc2cccc(O)c2s1",
+      "q_prot": 1,
+      "smiles_prot": "Nc1[nH+]c2cccc(O)c2s1"
+    },
+    "blind_challenge_329": {
+      "ligand_id": "blind_challenge_329",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 2,
+      "canonical_ph48_smiles": "Cc1[nH+]c2ccccc2n1CC#N",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "Cc1nc2ccccc2n1CC#N",
+      "q_prot": 1,
+      "smiles_prot": "Cc1[nH+]c2ccccc2n1CC#N"
+    },
+    "blind_challenge_330": {
+      "ligand_id": "blind_challenge_330",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 8,
+      "canonical_ph48_smiles": "NS(=O)(=O)c1ccc(N2CC[NH2+]CC2)cc1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "NS(=O)(=O)c1ccc(N2CC[NH2+]CC2)cc1",
+      "q_prot": 2,
+      "smiles_prot": "NS(=O)(=O)c1ccc([NH+]2CC[NH2+]CC2)cc1"
+    },
+    "blind_challenge_331": {
+      "ligand_id": "blind_challenge_331",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 2,
+      "canonical_ph48_smiles": "Cc1[nH+]c2ccccc2n1CC(=O)NN",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "Cc1nc2ccccc2n1CC(=O)NN",
+      "q_prot": 1,
+      "smiles_prot": "Cc1[nH+]c2ccccc2n1CC(=O)NN"
+    },
+    "blind_challenge_332": {
+      "ligand_id": "blind_challenge_332",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 12,
+      "canonical_ph48_smiles": "NC(=O)Cc1[nH]c2ccccc2[nH+]1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "NC(=O)Cc1nc2ccccc2[nH]1",
+      "q_prot": 1,
+      "smiles_prot": "NC(=O)Cc1[nH]c2ccccc2[nH+]1"
+    },
+    "blind_challenge_333": {
+      "ligand_id": "blind_challenge_333",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 13,
+      "canonical_ph48_smiles": "NC(=O)CNC(=O)Nc1cccc(N)c1",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "NC(=O)CNC(=O)Nc1cccc(N)c1",
+      "q_prot": 1,
+      "smiles_prot": "NC(=O)CNC(=O)Nc1cccc([NH3+])c1"
+    },
+    "blind_challenge_335": {
+      "ligand_id": "blind_challenge_335",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 2,
+      "canonical_ph48_smiles": "Cc1[nH+]c2ccccc2n1CCO",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "Cc1nc2ccccc2n1CCO",
+      "q_prot": 1,
+      "smiles_prot": "Cc1[nH+]c2ccccc2n1CCO"
+    },
+    "blind_challenge_336": {
+      "ligand_id": "blind_challenge_336",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 3,
+      "canonical_ph48_smiles": "CCc1[nH+]c2ccccc2n1CC",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "CCc1nc2ccccc2n1CC",
+      "q_prot": 1,
+      "smiles_prot": "CCc1[nH+]c2ccccc2n1CC"
+    },
+    "blind_challenge_339": {
+      "ligand_id": "blind_challenge_339",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 3,
+      "canonical_ph48_smiles": "Cc1cnccc1-c1cc(NC(=O)c2cc(F)cc3[nH]ncc23)cc2c1C[NH2+]C2",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "Cc1cnccc1-c1cc(NC(=O)c2cc(F)cc3[nH]ncc23)cc2c1C[NH2+]C2",
+      "q_prot": 2,
+      "smiles_prot": "Cc1c[nH+]ccc1-c1cc(NC(=O)c2cc(F)cc3[nH]ncc23)cc2c1C[NH2+]C2"
+    },
+    "blind_challenge_341": {
+      "ligand_id": "blind_challenge_341",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 11,
+      "canonical_ph48_smiles": "O=C(NCCOCC1CC1)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(NCCOCC1CC1)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1",
+      "q_prot": 2,
+      "smiles_prot": "O=C(NCCOCC1CC1)[C@@H]([NH2+]c1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1"
+    },
+    "blind_challenge_342": {
+      "ligand_id": "blind_challenge_342",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 21,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(F)cc(-c2ccnc3c2CCO3)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(F)cc(-c2ccnc3c2CCO3)c1",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(F)cc(-c2cc[nH+]c3c2CCO3)c1"
+    },
+    "blind_challenge_345": {
+      "ligand_id": "blind_challenge_345",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 5,
+      "canonical_ph48_smiles": "CCCn1c[nH+]c2ccccc21",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "CCCn1cnc2ccccc21",
+      "q_prot": 1,
+      "smiles_prot": "CCCn1c[nH+]c2ccccc21"
+    },
+    "blind_challenge_346": {
+      "ligand_id": "blind_challenge_346",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "imidazole"
+      ],
+      "toggled_site_class": "imidazole",
+      "toggled_atom_idx": 9,
+      "canonical_ph48_smiles": "Cc1cn2ccncc2n1",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "Cc1cn2ccncc2n1",
+      "q_prot": 1,
+      "smiles_prot": "Cc1cn2ccncc2[nH+]1"
+    },
+    "blind_challenge_347": {
+      "ligand_id": "blind_challenge_347",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "imidazole"
+      ],
+      "toggled_site_class": "imidazole",
+      "toggled_atom_idx": 8,
+      "canonical_ph48_smiles": "N#Cc1ccn2ccnc2c1",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "N#Cc1ccn2ccnc2c1",
+      "q_prot": 1,
+      "smiles_prot": "N#Cc1ccn2cc[nH+]c2c1"
+    },
+    "blind_challenge_348": {
+      "ligand_id": "blind_challenge_348",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 8,
+      "canonical_ph48_smiles": "CC(C)n1c(CC[NH3+])nc2ccccc21",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "CC(C)n1c(CC[NH3+])nc2ccccc21",
+      "q_prot": 2,
+      "smiles_prot": "CC(C)n1c(CC[NH3+])[nH+]c2ccccc21"
+    },
+    "blind_challenge_349": {
+      "ligand_id": "blind_challenge_349",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 6,
+      "canonical_ph48_smiles": "Cn1c(CC[NH3+])nc2ccccc21",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "Cn1c(CC[NH3+])nc2ccccc21",
+      "q_prot": 2,
+      "smiles_prot": "Cn1c(CC[NH3+])[nH+]c2ccccc21"
+    },
+    "blind_challenge_351": {
+      "ligand_id": "blind_challenge_351",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline",
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 12,
+      "canonical_ph48_smiles": "CCCNc1[nH]c2ccccc2[nH+]1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "CCCNc1nc2ccccc2[nH]1",
+      "q_prot": 1,
+      "smiles_prot": "CCCNc1[nH]c2ccccc2[nH+]1"
+    },
+    "blind_challenge_353": {
+      "ligand_id": "blind_challenge_353",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "imidazole"
+      ],
+      "toggled_site_class": "imidazole",
+      "toggled_atom_idx": 8,
+      "canonical_ph48_smiles": "OCc1ccn2ccnc2c1",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "OCc1ccn2ccnc2c1",
+      "q_prot": 1,
+      "smiles_prot": "OCc1ccn2cc[nH+]c2c1"
+    },
+    "blind_challenge_356": {
+      "ligand_id": "blind_challenge_356",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline",
+        "pyridine",
+        "quinoline_isoquinoline"
+      ],
+      "toggled_site_class": "aminopyridine",
+      "toggled_atom_idx": 14,
+      "canonical_ph48_smiles": "Clc1ccc2c(N3CC[NH2+]CC3)cc[nH+]c2c1",
+      "canonical_ph48_charge": 2,
+      "canonical_is_prot": true,
+      "q_deprot": 1,
+      "smiles_deprot": "Clc1ccc2c(N3CC[NH2+]CC3)ccnc2c1",
+      "q_prot": 2,
+      "smiles_prot": "Clc1ccc2c(N3CC[NH2+]CC3)cc[nH+]c2c1"
+    },
+    "blind_challenge_358": {
+      "ligand_id": "blind_challenge_358",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aminothiazole",
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aminothiazole",
+      "toggled_atom_idx": 2,
+      "canonical_ph48_smiles": "Nc1nc2ccc(O)cc2s1",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "Nc1nc2ccc(O)cc2s1",
+      "q_prot": 1,
+      "smiles_prot": "Nc1[nH+]c2ccc(O)cc2s1"
+    },
+    "blind_challenge_359": {
+      "ligand_id": "blind_challenge_359",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline",
+        "pyridine"
+      ],
+      "toggled_site_class": "aminopyridine",
+      "toggled_atom_idx": 10,
+      "canonical_ph48_smiles": "OC1CCN(c2cccc[nH+]2)CC1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "OC1CCN(c2ccccn2)CC1",
+      "q_prot": 1,
+      "smiles_prot": "OC1CCN(c2cccc[nH+]2)CC1"
+    },
+    "blind_challenge_362": {
+      "ligand_id": "blind_challenge_362",
+      "category": "monobase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aminopyridine",
+        "aniline_indoline",
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 7,
+      "canonical_ph48_smiles": "CC(=O)Nc1ccncc1N",
+      "canonical_ph48_charge": 0,
+      "canonical_is_prot": false,
+      "q_deprot": 0,
+      "smiles_deprot": "CC(=O)Nc1ccncc1N",
+      "q_prot": 1,
+      "smiles_prot": "CC(=O)Nc1cc[nH+]cc1N"
+    },
+    "blind_challenge_363": {
+      "ligand_id": "blind_challenge_363",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "aminopyridine",
+      "toggled_atom_idx": 19,
+      "canonical_ph48_smiles": "O=C1Cc2c(C(=O)Nc3ccc4c(c3)C[NH2+]C4)ccnc2N1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C1Cc2c(C(=O)Nc3ccc4c(c3)C[NH2+]C4)ccnc2N1",
+      "q_prot": 2,
+      "smiles_prot": "O=C1Cc2c(C(=O)Nc3ccc4c(c3)C[NH2+]C4)cc[nH+]c2N1"
+    },
+    "blind_challenge_365": {
+      "ligand_id": "blind_challenge_365",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 8,
+      "canonical_ph48_smiles": "O=C(NCC(F)F)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(F)cc2[nH]ncc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(NCC(F)F)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(F)cc2[nH]ncc12",
+      "q_prot": 2,
+      "smiles_prot": "O=C(NCC(F)F)[C@H]([NH2+]c1ccc2c(c1)C[NH2+]C2)c1cc(F)cc2[nH]ncc12"
+    },
+    "blind_challenge_367": {
+      "ligand_id": "blind_challenge_367",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline",
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 26,
+      "canonical_ph48_smiles": "CNC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2[nH]c(C(F)(F)F)nc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "CNC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2[nH]c(C(F)(F)F)nc12",
+      "q_prot": 2,
+      "smiles_prot": "CNC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2[nH]c(C(F)(F)F)[nH+]c12"
+    },
+    "blind_challenge_369": {
+      "ligand_id": "blind_challenge_369",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 5,
+      "canonical_ph48_smiles": "CNC(=O)[C@H](Nc1cc(Cl)cc2[nH]ncc12)c1ccc2c(c1)C[NH2+]C2",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "CNC(=O)[C@H](Nc1cc(Cl)cc2[nH]ncc12)c1ccc2c(c1)C[NH2+]C2",
+      "q_prot": 2,
+      "smiles_prot": "CNC(=O)[C@H]([NH2+]c1cc(Cl)cc2[nH]ncc12)c1ccc2c(c1)C[NH2+]C2"
+    },
+    "blind_challenge_370": {
+      "ligand_id": "blind_challenge_370",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 1,
+      "canonical_ph48_smiles": "CN(C)c1nc(-c2cc(F)cc(C(=O)Nc3ccc4c(c3)C[NH2+]C4)c2)cs1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "CN(C)c1nc(-c2cc(F)cc(C(=O)Nc3ccc4c(c3)C[NH2+]C4)c2)cs1",
+      "q_prot": 2,
+      "smiles_prot": "C[NH+](C)c1nc(-c2cc(F)cc(C(=O)Nc3ccc4c(c3)C[NH2+]C4)c2)cs1"
+    },
+    "blind_challenge_371": {
+      "ligand_id": "blind_challenge_371",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 8,
+      "canonical_ph48_smiles": "CSCCNC(=O)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "CSCCNC(=O)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1",
+      "q_prot": 2,
+      "smiles_prot": "CSCCNC(=O)[C@@H]([NH2+]c1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1"
+    },
+    "blind_challenge_372": {
+      "ligand_id": "blind_challenge_372",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 8,
+      "canonical_ph48_smiles": "O=C(NCC(F)F)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(NCC(F)F)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+      "q_prot": 2,
+      "smiles_prot": "O=C(NCC(F)F)[C@@H]([NH2+]c1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12"
+    },
+    "blind_challenge_373": {
+      "ligand_id": "blind_challenge_373",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 9,
+      "canonical_ph48_smiles": "COCCCNC(=O)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "COCCCNC(=O)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1",
+      "q_prot": 2,
+      "smiles_prot": "COCCCNC(=O)[C@@H]([NH2+]c1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1"
+    },
+    "blind_challenge_374": {
+      "ligand_id": "blind_challenge_374",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine",
+        "quinoline_isoquinoline"
+      ],
+      "toggled_site_class": "quinoline_isoquinoline",
+      "toggled_atom_idx": 18,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1ccc2ccncc2c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1ccc2ccncc2c1",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1ccc2cc[nH+]cc2c1"
+    },
+    "blind_challenge_375": {
+      "ligand_id": "blind_challenge_375",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 7,
+      "canonical_ph48_smiles": "CC(C)NC(=O)[C@H](Nc1ccc2c(c1)C[NH+](C)C2(C)C)c1cc(Cl)cc2[nH]ncc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "CC(C)NC(=O)[C@H](Nc1ccc2c(c1)C[NH+](C)C2(C)C)c1cc(Cl)cc2[nH]ncc12",
+      "q_prot": 2,
+      "smiles_prot": "CC(C)NC(=O)[C@H]([NH2+]c1ccc2c(c1)C[NH+](C)C2(C)C)c1cc(Cl)cc2[nH]ncc12"
+    },
+    "blind_challenge_386": {
+      "ligand_id": "blind_challenge_386",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 8,
+      "canonical_ph48_smiles": "O=C(NCC(F)F)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Br)cc2[nH]ccc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(NCC(F)F)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Br)cc2[nH]ccc12",
+      "q_prot": 2,
+      "smiles_prot": "O=C(NCC(F)F)[C@@H]([NH2+]c1ccc2c(c1)C[NH2+]C2)c1cc(Br)cc2[nH]ccc12"
+    },
+    "blind_challenge_387": {
+      "ligand_id": "blind_challenge_387",
+      "category": "zwitterion_cation_pair",
+      "is_zwitterion_deprot": true,
+      "pka4_6_ambiguous_classes": [
+        "carboxylic_acid"
+      ],
+      "toggled_site_class": "carboxylic_acid",
+      "toggled_atom_idx": 2,
+      "canonical_ph48_smiles": "O=C(O)CCCc1cc(NC(=O)c2cc(F)cc3[nH]ncc23)cc2c1C[NH2+]C2",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "O=C([O-])CCCc1cc(NC(=O)c2cc(F)cc3[nH]ncc23)cc2c1C[NH2+]C2",
+      "q_prot": 1,
+      "smiles_prot": "O=C(O)CCCc1cc(NC(=O)c2cc(F)cc3[nH]ncc23)cc2c1C[NH2+]C2"
+    },
+    "blind_challenge_389": {
+      "ligand_id": "blind_challenge_389",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline",
+        "benzimidazole",
+        "imidazole"
+      ],
+      "toggled_site_class": "benzimidazole",
+      "toggled_atom_idx": 29,
+      "canonical_ph48_smiles": "CNC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]c(-c3ccccc3)nc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "CNC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]c(-c3ccccc3)nc12",
+      "q_prot": 2,
+      "smiles_prot": "CNC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]c(-c3ccccc3)[nH+]c12"
+    },
+    "blind_challenge_390": {
+      "ligand_id": "blind_challenge_390",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 9,
+      "canonical_ph48_smiles": "CSCCCNC(=O)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "CSCCCNC(=O)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1",
+      "q_prot": 2,
+      "smiles_prot": "CSCCCNC(=O)[C@@H]([NH2+]c1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc(C2CC2)c1"
+    },
+    "blind_challenge_391": {
+      "ligand_id": "blind_challenge_391",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 21,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(F)cc(-c2ccncc2)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(F)cc(-c2ccncc2)c1",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(F)cc(-c2cc[nH+]cc2)c1"
+    },
+    "blind_challenge_392": {
+      "ligand_id": "blind_challenge_392",
+      "category": "zwitterion_cation_pair",
+      "is_zwitterion_deprot": true,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline",
+        "carboxylic_acid"
+      ],
+      "toggled_site_class": "carboxylic_acid",
+      "toggled_atom_idx": 15,
+      "canonical_ph48_smiles": "CNC(=O)[C@@H](Nc1cc(C[NH3+])cc(C(=O)O)c1)c1cc(Cl)cc(C2CC2)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "CNC(=O)[C@@H](Nc1cc(C[NH3+])cc(C(=O)[O-])c1)c1cc(Cl)cc(C2CC2)c1",
+      "q_prot": 1,
+      "smiles_prot": "CNC(=O)[C@@H](Nc1cc(C[NH3+])cc(C(=O)O)c1)c1cc(Cl)cc(C2CC2)c1"
+    },
+    "blind_challenge_393": {
+      "ligand_id": "blind_challenge_393",
+      "category": "zwitterion_cation_pair",
+      "is_zwitterion_deprot": true,
+      "pka4_6_ambiguous_classes": [
+        "carboxylic_acid"
+      ],
+      "toggled_site_class": "carboxylic_acid",
+      "toggled_atom_idx": 8,
+      "canonical_ph48_smiles": "[NH3+]Cc1cc(CC(=O)O)cc(NC(=O)c2cc(Cl)cc(NC(=O)OCc3ccccc3)c2)c1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": true,
+      "q_deprot": 0,
+      "smiles_deprot": "[NH3+]Cc1cc(CC(=O)[O-])cc(NC(=O)c2cc(Cl)cc(NC(=O)OCc3ccccc3)c2)c1",
+      "q_prot": 1,
+      "smiles_prot": "[NH3+]Cc1cc(CC(=O)O)cc(NC(=O)c2cc(Cl)cc(NC(=O)OCc3ccccc3)c2)c1"
+    },
+    "blind_challenge_394": {
+      "ligand_id": "blind_challenge_394",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "aniline_indoline"
+      ],
+      "toggled_site_class": "aniline_indoline",
+      "toggled_atom_idx": 5,
+      "canonical_ph48_smiles": "OCC#C[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "OCC#C[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+      "q_prot": 2,
+      "smiles_prot": "OCC#C[C@@H]([NH2+]c1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12"
+    },
+    "blind_challenge_399": {
+      "ligand_id": "blind_challenge_399",
+      "category": "polybase_pair",
+      "is_zwitterion_deprot": false,
+      "pka4_6_ambiguous_classes": [
+        "pyridine"
+      ],
+      "toggled_site_class": "pyridine",
+      "toggled_atom_idx": 16,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cccnc1",
+      "canonical_ph48_charge": 1,
+      "canonical_is_prot": false,
+      "q_deprot": 1,
+      "smiles_deprot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cccnc1",
+      "q_prot": 2,
+      "smiles_prot": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1ccc[nH+]c1"
+    }
+  }
+}

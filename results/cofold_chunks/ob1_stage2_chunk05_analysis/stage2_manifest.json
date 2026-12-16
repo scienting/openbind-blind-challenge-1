@@ -1,0 +1,52 @@
+{
+  "protocol": "PLAN v3.1 Stage-2 Batched Co-Folding (195-aa, Receptor-Aware Soak MMFF94s)",
+  "dry_run": false,
+  "construct_locked": "195aa",
+  "targets_csv": "/content/ob1_repo/analysis_v2/02_triage/blind400_starting_structure_map.csv",
+  "n_targets_total": 278,
+  "chunk_size": 47,
+  "n_chunks_total": 6,
+  "protenix_seeds": [
+    101,
+    202,
+    303,
+    404,
+    505,
+    606,
+    707,
+    808,
+    909,
+    1010
+  ],
+  "of3_seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "of3_samples": 2,
+  "of3_precision": "bf16-mixed",
+  "expected_poses_per_target": 20,
+  "msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa",
+  "of3_runner_yaml": "/content/ob1_stage2/openfold3_runner.yml",
+  "n_protenix_constraints": 0,
+  "n_dms_so4_tokens": 0,
+  "chunks": [
+    {
+      "chunk_index": 5,
+      "n_targets": 43,
+      "protenix_json": "/content/ob1_stage2/chunk_inputs/chunk_05_protenix.json",
+      "of3_json": "/content/ob1_stage2/chunk_inputs/chunk_05_of3.json",
+      "status": "completed"
+    }
+  ],
+  "status": "completed",
+  "elapsed_s": 11129.83,
+  "n_poses_processed": 860,
+  "n_targets_exported": 43,
+  "n_chiral_inversions_final": 0,
+  "max_receptor_drift_A": 0.0,
+  "max_bond_stretch_A": 0.07999,
+  "postproc_recovery_note": "CPU post-processing completed on Colab CPU from L4 raw CIFs with stretched-bond exact-atom-order ligand fallback"
+}

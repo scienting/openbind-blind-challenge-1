@@ -1,0 +1,26 @@
+openbind-blind-challenge-1
+Copyright 2026 Scienting
+
+This product includes software developed by Scienting (https://scient.ing),
+licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-Party Attributions
+------------------------
+
+1. OpenADMET / OpenBind Consortium (Apache-2.0)
+   - Vendored official structure validator (`resources/openbind_tutorial/structure_validation.py`)
+     and blinded challenge ligand table (`data/triage/openbind-blind-challenge-1-TEST-BLINDED.csv`)
+     originate from `openadmet/openbind-blind-challenge-1` under the Apache License, Version 2.0.
+
+2. UniProt Consortium (UniRef30) & ColabFoldDB / Steinegger Lab (CC-BY-4.0)
+   - The frozen offline 195-aa MSA cache under `data/msa/195aa/` derives from UniRef30
+     (UniProt Consortium) and ColabFoldDB / colabfold_envdb (Steinegger Lab), both distributed
+     under Creative Commons Attribution 4.0 International
+     (https://creativecommons.org/licenses/by/4.0/).
+   - Modifications made: filtered to the canonical 195-aa ZIKV NS2B-NS3 construct with zero
+     PDB templates and anonymized sequence headers (`>pair_row_*`, `>unpair_*`).
+
+3. Worldwide Protein Data Bank / RCSB PDB Contributors (CC0-1.0)
+   - Crystallographic coordinates and Chemical Component Dictionary definitions under
+     `data/holo_library/` and provsnap-locked RCSB exports are dedicated to the public domain
+     under CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/).

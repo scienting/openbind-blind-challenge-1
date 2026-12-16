@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, workflows, or curated data artifacts, please cite it as below."
+title: "Hybrid Crystallographic-Physics and Dual-Engine Co-Folding Pipeline for OpenBind Blind Challenge 1 (ZIKV NS2B-NS3)"
+type: software
+version: "2026.12.15"
+date-released: "2026-12-15"
+authors:
+  - family-names: "Maldonado"
+    given-names: "Alex"
+    alias: "aalexmmaldonado"
+    email: "alex@scient.ing"
+    affiliation: "Scienting"
+repository-code: "https://github.com/scienting/openbind-blind-challenge-1"
+license: "Apache-2.0"
+keywords:
+  - OpenBind
+  - Zika virus
+  - NS2B-NS3 protease
+  - protein-ligand structure prediction
+  - Snakemake
+  - Protenix
+  - OpenFold3
+  - PoseBusters

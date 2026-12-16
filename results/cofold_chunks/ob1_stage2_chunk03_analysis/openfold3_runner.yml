@@ -1,0 +1,10 @@
+experiment_settings:
+  seeds: [101, 202, 303, 404, 505]
+  skip_existing: true
+  use_msa_server: false
+  use_templates: false
+output_writer_settings:
+  write_full_confidence_scores: false
+  write_latent_outputs: false
+pl_trainer_args:
+  precision: "bf16-mixed"

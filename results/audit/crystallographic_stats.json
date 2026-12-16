@@ -1,0 +1,752 @@
+{
+  "schema_version": "2.0.0",
+  "generated_utc": "2026-12-16T22:24:20Z",
+  "reference_frame_7h2o": {
+    "reference_pdb": "data/holo_library/receptors_154/7H2O.pdb",
+    "canonical_ns2b_range": [
+      50,
+      88
+    ],
+    "canonical_ns3_range": [
+      16,
+      171
+    ],
+    "orthosteric_pocket_centroid_a": [
+      -9.8441,
+      2.4373,
+      -14.4129
+    ],
+    "catalytic_triad_centroid_a": [
+      -14.247,
+      3.441,
+      -10.704
+    ],
+    "tyr161_oh_xyz_a": [
+      -8.477,
+      1.161,
+      -16.048
+    ],
+    "note": "Subtract orthosteric_pocket_centroid_a from 7H2O-frame coordinates for origin-centered plotting."
+  },
+  "dataset_curation_funnel": {
+    "zikv_entries_total": 237,
+    "homolog_entries_aligned": 6,
+    "space_group_counts_zikv": {
+      "P 43 2 2": 167,
+      "P 31": 1,
+      "P 21 21 21": 32,
+      "P 41 21 2": 5,
+      "P 32 2 1": 1,
+      "P 21 2 21": 1,
+      "P 1 21 1": 3,
+      "P 43 21 2": 22,
+      "P 1": 2,
+      "": 2,
+      "I 2 2 2": 1
+    },
+    "conformation_state_counts_zikv": {
+      "closed_p4322": 167,
+      "closed_other_sg": 56,
+      "open_or_displaced": 11,
+      "cryo_em": 3
+    },
+    "construct_class_counts_zikv": {
+      "cZiPro_unlinked": 164,
+      "unlinked_other": 56,
+      "gZiPro_linked": 15,
+      "bZiPro_unlinked": 2
+    },
+    "p4322_entries_total": 167,
+    "p4322_closed_units_analyzed": 167,
+    "p4322_holo_complexes": 165,
+    "ligand_instances_total": 276,
+    "benchmark_tier_counts": {
+      "Silver_PanDDA_PartialOcc": 103,
+      "Excluded_Covalent": 6,
+      "Excluded_NonP4322_or_Open": 98,
+      "Gold_P4322_Benchmark": 47,
+      "Excluded_CrystalContact": 15,
+      "Excluded_LowDensity": 7
+    }
+  },
+  "experimental_methods_p4322": {
+    "resolution_a": {
+      "n": 167,
+      "mean": 1.8007,
+      "std": 0.337,
+      "min": 1.25,
+      "q25": 1.5305,
+      "median": 1.739,
+      "q75": 2.027,
+      "max": 2.76
+    },
+    "r_work": {
+      "n": 167,
+      "mean": 0.2272,
+      "std": 0.0182,
+      "min": 0.1748,
+      "q25": 0.2187,
+      "median": 0.2278,
+      "q75": 0.238,
+      "max": 0.276
+    },
+    "r_free": {
+      "n": 167,
+      "mean": 0.2702,
+      "std": 0.0258,
+      "min": 0.2016,
+      "q25": 0.2496,
+      "median": 0.2728,
+      "q75": 0.2885,
+      "max": 0.3248
+    },
+    "r_gap": {
+      "n": 167,
+      "mean": 0.043,
+      "std": 0.0168,
+      "min": 0.0138,
+      "q25": 0.0297,
+      "median": 0.0396,
+      "q75": 0.0534,
+      "max": 0.109
+    },
+    "clashscore": {
+      "n": 167,
+      "mean": 3.0877,
+      "std": 2.8064,
+      "min": 0.0,
+      "q25": 0.99,
+      "median": 1.97,
+      "q75": 4.36,
+      "max": 15.76
+    },
+    "ramachandran_outliers_pct": {
+      "n": 166,
+      "mean": 0.1099,
+      "std": 0.2418,
+      "min": 0.0,
+      "q25": 0.0,
+      "median": 0.0,
+      "q75": 0.0,
+      "max": 1.57
+    },
+    "rotamer_outliers_pct": {
+      "n": 166,
+      "mean": 2.9946,
+      "std": 1.6866,
+      "min": 0.0,
+      "q25": 1.94,
+      "median": 3.23,
+      "q75": 3.945,
+      "max": 8.39
+    },
+    "crystallization_ph": {
+      "n": 163,
+      "mean": 4.7791,
+      "std": 0.0611,
+      "min": 4.6,
+      "q25": 4.8,
+      "median": 4.8,
+      "q75": 4.8,
+      "max": 4.8
+    },
+    "ph_46_to_48_count": 163,
+    "ph_recorded_count": 163,
+    "ph_46_to_48_pct": 100.0,
+    "diffraction_temp_k": {
+      "n": 167,
+      "mean": 99.7006,
+      "std": 3.8575,
+      "min": 50.0,
+      "q25": 100.0,
+      "median": 100.0,
+      "q75": 100.0,
+      "max": 100.0
+    },
+    "matthews_coeff": {
+      "n": 164,
+      "mean": 2.1028,
+      "std": 0.063,
+      "min": 1.81,
+      "q25": 2.1,
+      "median": 2.12,
+      "q75": 2.13,
+      "max": 2.34
+    },
+    "solvent_content_pct": {
+      "n": 164,
+      "mean": 41.4445,
+      "std": 1.8169,
+      "min": 31.99,
+      "q25": 41.415,
+      "median": 41.875,
+      "q75": 42.18,
+      "max": 47.44
+    },
+    "has_fwt_map_coeffs_count": 149,
+    "has_modeled_dmso_count": 143,
+    "has_peg_count": 162,
+    "has_ammonium_sulfate_count": 167
+  },
+  "electron_density_quality": {
+    "all_p4322_orthosteric": {
+      "rscc": {
+        "n": 170,
+        "mean": 0.8207,
+        "std": 0.1078,
+        "min": 0.29,
+        "q25": 0.772,
+        "median": 0.842,
+        "q75": 0.901,
+        "max": 0.977
+      },
+      "ediam": {
+        "n": 170,
+        "mean": 0.391,
+        "std": 0.2661,
+        "min": 0.033,
+        "q25": 0.157,
+        "median": 0.342,
+        "q75": 0.612,
+        "max": 1.003
+      },
+      "opia": {
+        "n": 170,
+        "mean": 36.0998,
+        "std": 21.6198,
+        "min": 0.0,
+        "q25": 20.0,
+        "median": 32.07,
+        "q75": 47.9575,
+        "max": 100.0
+      },
+      "map_2fofc_mean_sigma": {
+        "n": 153,
+        "mean": 1.5652,
+        "std": 0.4393,
+        "min": 0.51,
+        "q25": 1.24,
+        "median": 1.49,
+        "q75": 1.89,
+        "max": 3.05
+      },
+      "map_2fofc_min_sigma": {
+        "n": 153,
+        "mean": 0.489,
+        "std": 0.5261,
+        "min": -1.32,
+        "q25": 0.14,
+        "median": 0.44,
+        "q75": 0.79,
+        "max": 1.81
+      },
+      "map_fofc_max_abs_sigma": {
+        "n": 153,
+        "mean": 2.6231,
+        "std": 0.9281,
+        "min": 0.77,
+        "q25": 2.0,
+        "median": 2.44,
+        "q75": 3.14,
+        "max": 6.5
+      },
+      "b_factor_ratio": {
+        "n": 170,
+        "mean": 1.2621,
+        "std": 0.3665,
+        "min": 0.68,
+        "q25": 1.0375,
+        "median": 1.175,
+        "q75": 1.4147,
+        "max": 3.873
+      },
+      "mean_occupancy": {
+        "n": 170,
+        "mean": 0.7871,
+        "std": 0.2714,
+        "min": 0.18,
+        "q25": 0.6525,
+        "median": 0.935,
+        "q75": 1.0,
+        "max": 1.0
+      }
+    },
+    "symmetry_mate_proximity": {
+      "n_orthosteric_p4322": 170,
+      "n_fragments_ha_le_16": 65,
+      "n_leads_ha_gt_16": 105,
+      "all_lt_4a_pct": 15.29,
+      "fragments_lt_4a_pct": 15.38,
+      "leads_lt_4a_pct": 15.24,
+      "all_lt_3p5a_pct": 12.35,
+      "all_lt_3p2a_pct": 7.06
+    }
+  },
+  "pocket_plasticity_p4322_closed": {
+    "tyr161_state_counts": {
+      "compact": 123,
+      "expanded": 44
+    },
+    "asp129_rotamer_counts": {
+      "t": 128,
+      "g-": 38,
+      "g+": 1
+    },
+    "quadrant_counts": {
+      "compact_t": 91,
+      "compact_g-": 32,
+      "expanded_t": 37,
+      "expanded_g-": 7
+    },
+    "tyr161_oh_shift_a": {
+      "n": 167,
+      "mean": 0.8067,
+      "std": 0.7988,
+      "min": 0.0,
+      "q25": 0.2664,
+      "median": 0.3929,
+      "q75": 1.4082,
+      "max": 2.7284
+    },
+    "asp129_od_min_shift_a": {
+      "n": 167,
+      "mean": 1.1253,
+      "std": 0.6785,
+      "min": 0.0798,
+      "q25": 0.8358,
+      "median": 0.9444,
+      "q75": 1.093,
+      "max": 4.0927
+    },
+    "catalytic_triad_heavy_rmsd_a": {
+      "n": 167,
+      "mean": 0.2051,
+      "std": 0.0524,
+      "min": 0.0,
+      "q25": 0.1744,
+      "median": 0.1928,
+      "q75": 0.225,
+      "max": 0.4048
+    },
+    "s1_floor_heavy_rmsd_a": {
+      "n": 167,
+      "mean": 0.3904,
+      "std": 0.2165,
+      "min": 0.0,
+      "q25": 0.2364,
+      "median": 0.326,
+      "q75": 0.4653,
+      "max": 1.0585
+    },
+    "s2_catalytic_anchor_heavy_rmsd_a": {
+      "n": 167,
+      "mean": 0.2316,
+      "std": 0.0597,
+      "min": 0.0,
+      "q25": 0.1925,
+      "median": 0.2275,
+      "q75": 0.2646,
+      "max": 0.4828
+    },
+    "d_asp75_gly82_ca_a": {
+      "n": 167,
+      "mean": 5.8623,
+      "std": 0.0761,
+      "min": 5.6516,
+      "q25": 5.818,
+      "median": 5.8599,
+      "q75": 5.8996,
+      "max": 6.145
+    },
+    "d_ser135_asp83_ca_a": {
+      "n": 167,
+      "mean": 13.9971,
+      "std": 0.1222,
+      "min": 13.6549,
+      "q25": 13.9076,
+      "median": 14.0053,
+      "q75": 14.0831,
+      "max": 14.36
+    },
+    "d_ser135_og_his51_ne2_a": {
+      "n": 167,
+      "mean": 3.0493,
+      "std": 0.1268,
+      "min": 2.639,
+      "q25": 2.9678,
+      "median": 3.0478,
+      "q75": 3.1129,
+      "max": 3.5199
+    },
+    "d_his51_nd1_asp75_od_min_a": {
+      "n": 167,
+      "mean": 2.6458,
+      "std": 0.0769,
+      "min": 2.5134,
+      "q25": 2.5919,
+      "median": 2.6302,
+      "q75": 2.6852,
+      "max": 2.9026
+    },
+    "pocket_opening_width_a": {
+      "n": 167,
+      "mean": 11.6248,
+      "std": 0.1546,
+      "min": 11.201,
+      "q25": 11.5583,
+      "median": 11.6649,
+      "q75": 11.7254,
+      "max": 11.9521
+    },
+    "pocket_sasa_total_a2": {
+      "n": 167,
+      "mean": 717.5884,
+      "std": 18.384,
+      "min": 683.93,
+      "q25": 705.465,
+      "median": 716.25,
+      "q75": 725.505,
+      "max": 796.9
+    },
+    "pocket_polar_frac": {
+      "n": 167,
+      "mean": 0.4994,
+      "std": 0.013,
+      "min": 0.4607,
+      "q25": 0.4921,
+      "median": 0.4997,
+      "q75": 0.5062,
+      "max": 0.5298
+    },
+    "pocket_rg_a": {
+      "n": 167,
+      "mean": 8.7246,
+      "std": 0.0495,
+      "min": 8.5914,
+      "q25": 8.6951,
+      "median": 8.7273,
+      "q75": 8.7531,
+      "max": 8.8421
+    },
+    "b_pocket_to_global_ratio": {
+      "n": 167,
+      "mean": 0.9042,
+      "std": 0.0337,
+      "min": 0.7655,
+      "q25": 0.894,
+      "median": 0.9142,
+      "q75": 0.9243,
+      "max": 0.9556
+    },
+    "peptide_bond_outliers_gt_0p15a": [
+      {
+        "pdb_id": "7HOT",
+        "max_peptide_bond_dev_a": 0.2972
+      },
+      {
+        "pdb_id": "7HOP",
+        "max_peptide_bond_dev_a": 0.2856
+      },
+      {
+        "pdb_id": "7HP4",
+        "max_peptide_bond_dev_a": 0.2683
+      },
+      {
+        "pdb_id": "7HOU",
+        "max_peptide_bond_dev_a": 0.1907
+      },
+      {
+        "pdb_id": "7HOW",
+        "max_peptide_bond_dev_a": 0.1736
+      },
+      {
+        "pdb_id": "7HP6",
+        "max_peptide_bond_dev_a": 0.1537
+      }
+    ],
+    "n_cis_peptides_total": 0,
+    "n_twisted_peptides_total": 9,
+    "catalytic_triad_mean_heavy_rmsf_a": {
+      "n": 3,
+      "mean": 0.1486,
+      "std": 0.0119,
+      "min": 0.1338,
+      "q25": 0.1414,
+      "median": 0.1489,
+      "q75": 0.156,
+      "max": 0.163
+    },
+    "top10_flexible_pocket_residues": [
+      {
+        "chain": "B",
+        "resnum": 129,
+        "subpocket_role": "s1_pocket",
+        "ca_rmsf_a": 0.3265,
+        "heavy_rmsf_a": 0.8145,
+        "mean_z_b_iso": 0.678,
+        "altloc_freq_pct": 3.59
+      },
+      {
+        "chain": "B",
+        "resnum": 161,
+        "subpocket_role": "s1_pocket",
+        "ca_rmsf_a": 0.3532,
+        "heavy_rmsf_a": 0.6258,
+        "mean_z_b_iso": 0.358,
+        "altloc_freq_pct": 5.99
+      },
+      {
+        "chain": "B",
+        "resnum": 132,
+        "subpocket_role": "s1_pocket",
+        "ca_rmsf_a": 0.3292,
+        "heavy_rmsf_a": 0.4115,
+        "mean_z_b_iso": -0.339,
+        "altloc_freq_pct": 2.99
+      },
+      {
+        "chain": "A",
+        "resnum": 83,
+        "subpocket_role": "s2_pocket",
+        "ca_rmsf_a": 0.163,
+        "heavy_rmsf_a": 0.2949,
+        "mean_z_b_iso": -0.183,
+        "altloc_freq_pct": 2.4
+      },
+      {
+        "chain": "A",
+        "resnum": 85,
+        "subpocket_role": "ns2b_cofactor",
+        "ca_rmsf_a": 0.1719,
+        "heavy_rmsf_a": 0.2846,
+        "mean_z_b_iso": 0.19,
+        "altloc_freq_pct": 2.4
+      },
+      {
+        "chain": "B",
+        "resnum": 131,
+        "subpocket_role": "s1_pocket",
+        "ca_rmsf_a": 0.2829,
+        "heavy_rmsf_a": 0.283,
+        "mean_z_b_iso": -0.053,
+        "altloc_freq_pct": 2.99
+      },
+      {
+        "chain": "B",
+        "resnum": 130,
+        "subpocket_role": "s1_pocket",
+        "ca_rmsf_a": 0.2219,
+        "heavy_rmsf_a": 0.251,
+        "mean_z_b_iso": 0.324,
+        "altloc_freq_pct": 1.2
+      },
+      {
+        "chain": "A",
+        "resnum": 81,
+        "subpocket_role": "ns2b_cofactor",
+        "ca_rmsf_a": 0.1497,
+        "heavy_rmsf_a": 0.2128,
+        "mean_z_b_iso": -0.342,
+        "altloc_freq_pct": 1.8
+      },
+      {
+        "chain": "B",
+        "resnum": 134,
+        "subpocket_role": "oxyanion_hole",
+        "ca_rmsf_a": 0.129,
+        "heavy_rmsf_a": 0.2042,
+        "mean_z_b_iso": -0.764,
+        "altloc_freq_pct": 2.4
+      },
+      {
+        "chain": "B",
+        "resnum": 152,
+        "subpocket_role": "s2_pocket",
+        "ca_rmsf_a": 0.1437,
+        "heavy_rmsf_a": 0.1995,
+        "mean_z_b_iso": -0.753,
+        "altloc_freq_pct": 5.99
+      }
+    ]
+  },
+  "water_and_cosolvent_network": {
+    "highres_p4322_structures": 148,
+    "conserved_water_clusters": 39,
+    "water_role_counts": {
+      "Conserved Structural": 29,
+      "Bridging (Ligand-Mediated)": 6,
+      "Displaceable Pocket Water": 4
+    },
+    "cleft_dmso_count": 131,
+    "cleft_dmso_unique_pdbs": 78,
+    "cleft_so4_count": 12
+  },
+  "ligand_interactions_summary": {
+    "n_complex_ligand_instances": 252,
+    "ligand_buried_sasa_a2": {
+      "n": 252,
+      "mean": 286.4073,
+      "std": 126.4972,
+      "min": 9.09,
+      "q25": 206.8125,
+      "median": 278.925,
+      "q75": 367.8025,
+      "max": 562.01
+    },
+    "ligand_buried_frac": {
+      "n": 252,
+      "mean": 0.588,
+      "std": 0.1667,
+      "min": 0.0307,
+      "q25": 0.5638,
+      "median": 0.6454,
+      "q75": 0.6901,
+      "max": 0.7897
+    },
+    "n_hbond_atom_pairs": {
+      "n": 252,
+      "mean": 3.9286,
+      "std": 3.8754,
+      "min": 0.0,
+      "q25": 1.0,
+      "median": 3.0,
+      "q75": 6.0,
+      "max": 17.0
+    },
+    "n_hydrophobic_atom_pairs": {
+      "n": 252,
+      "mean": 19.3016,
+      "std": 11.7489,
+      "min": 0.0,
+      "q25": 10.0,
+      "median": 18.0,
+      "q75": 28.0,
+      "max": 46.0
+    },
+    "n_salt_bridge_atom_pairs": {
+      "n": 252,
+      "mean": 1.5397,
+      "std": 1.822,
+      "min": 0.0,
+      "q25": 0.0,
+      "median": 1.0,
+      "q75": 2.0,
+      "max": 8.0
+    },
+    "n_halogen_bonds": {
+      "n": 252,
+      "mean": 0.0079,
+      "std": 0.0887,
+      "min": 0.0,
+      "q25": 0.0,
+      "median": 0.0,
+      "q75": 0.0,
+      "max": 1.0
+    },
+    "n_pi_stack_interactions": {
+      "n": 252,
+      "mean": 1.0833,
+      "std": 1.1078,
+      "min": 0.0,
+      "q25": 0.0,
+      "median": 1.0,
+      "q75": 2.0,
+      "max": 5.0
+    },
+    "n_contact_residues_4a": {
+      "n": 252,
+      "mean": 9.5595,
+      "std": 4.5312,
+      "min": 0.0,
+      "q25": 7.0,
+      "median": 9.0,
+      "q75": 13.0,
+      "max": 19.0
+    }
+  },
+  "blind400_chemical_space": {
+    "n_ligands": 400,
+    "triage_tier_counts": {
+      "Tier 1: Congeneric Series": 345,
+      "Tier 3: Novel Fragments": 22,
+      "Tier 2: Moderate Analogues": 33
+    },
+    "formal_charge_ph48_counts": {
+      "0": 49,
+      "1": 335,
+      "2": 16
+    },
+    "charge_changed_at_ph48_count": 354,
+    "ro3_fragment_pass_count": 95,
+    "heavy_atoms": {
+      "n": 400,
+      "mean": 22.3675,
+      "std": 5.776,
+      "min": 9.0,
+      "q25": 21.0,
+      "median": 23.0,
+      "q75": 26.0,
+      "max": 36.0
+    },
+    "molecular_weight_da": {
+      "n": 400,
+      "mean": 316.7425,
+      "std": 84.3028,
+      "min": 123.16,
+      "q25": 278.31,
+      "median": 326.79,
+      "q75": 371.24,
+      "max": 530.99
+    },
+    "clogp": {
+      "n": 400,
+      "mean": 2.9266,
+      "std": 1.2331,
+      "min": -0.872,
+      "q25": 2.1778,
+      "median": 3.067,
+      "q75": 3.7982,
+      "max": 5.418
+    },
+    "tpsa_a2": {
+      "n": 400,
+      "mean": 68.368,
+      "std": 22.2207,
+      "min": 15.27,
+      "q25": 55.12,
+      "median": 69.81,
+      "q75": 83.8,
+      "max": 156.69
+    },
+    "qed": {
+      "n": 400,
+      "mean": 0.6892,
+      "std": 0.1259,
+      "min": 0.3469,
+      "q25": 0.5953,
+      "median": 0.6817,
+      "q75": 0.7794,
+      "max": 0.9159
+    },
+    "fsp3": {
+      "n": 400,
+      "mean": 0.2103,
+      "std": 0.1284,
+      "min": 0.0,
+      "q25": 0.125,
+      "median": 0.1875,
+      "q75": 0.2857,
+      "max": 0.8571
+    },
+    "max_tanimoto_vs_public_ccd": {
+      "n": 400,
+      "mean": 0.5203,
+      "std": 0.1454,
+      "min": 0.167,
+      "q25": 0.418,
+      "median": 0.537,
+      "q75": 0.625,
+      "max": 0.86
+    }
+  }
+}

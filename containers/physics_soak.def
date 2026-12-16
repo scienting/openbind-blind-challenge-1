@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 Scienting
+# SPDX-License-Identifier: Apache-2.0
+Bootstrap: docker
+From: ghcr.io/prefix-dev/pixi:0.87.0-jammy
+
+%labels
+    Author "Alex Maldonado (aalexmmaldonado)"
+    Project openbind-blind-challenge-1
+    Stages "05,06"
+    Environment physics_soak
+    Version 1.0.0
+
+%files
+    pixi.toml /app/pixi.toml
+    pixi.lock /app/pixi.lock
+    pyproject.toml /app/pyproject.toml
+    LICENSE /app/LICENSE
+    README.md /app/README.md
+    src /app/src
+    resources/openbind_tutorial /app/resources/openbind_tutorial
+    scripts /app/scripts
+
+%post -c /bin/bash
+    set -euo pipefail
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update && apt-get install -y --no-install-recommends \
+        ca-certificates curl git libgomp1 xz-utils \
+    && rm -rf /var/lib/apt/lists/*
+
+    cd /app
+    export PIXI_CACHE_DIR=/tmp/pixi-cache
+    pixi install --locked -e physics
+    rm -rf /tmp/pixi-cache
+
+%environment
+    export PATH="/app/.pixi/envs/physics/bin:$PATH"
+    export PYTHONHASHSEED=0
+    export OMP_NUM_THREADS=1
+    export OPENBLAS_NUM_THREADS=1
+    export OPENMM_CPU_THREADS=1
+
+%test
+    /app/.pixi/envs/physics/bin/python -c "import openmm, rdkit, gemmi, vina, posebusters; print('OpenMM', openmm.__version__)"
+    which xtb tleap

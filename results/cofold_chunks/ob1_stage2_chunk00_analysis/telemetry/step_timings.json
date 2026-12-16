@@ -1,0 +1,32 @@
+[
+  {
+    "step": "unpack_or_pull_repo",
+    "elapsed_s": 0.52,
+    "status": "ok"
+  },
+  {
+    "step": "restore_drive_caches",
+    "elapsed_s": 0.01,
+    "status": "ok"
+  },
+  {
+    "step": "install_core_python_deps",
+    "elapsed_s": 1.42,
+    "status": "ok"
+  },
+  {
+    "step": "preflight_checks",
+    "elapsed_s": 27.82,
+    "status": "ok"
+  },
+  {
+    "step": "live_precheck_2targets",
+    "elapsed_s": 724.93,
+    "status": "pass"
+  },
+  {
+    "step": "stage2_production_chunk00",
+    "elapsed_s": 13425.12,
+    "status": "ok"
+  }
+]

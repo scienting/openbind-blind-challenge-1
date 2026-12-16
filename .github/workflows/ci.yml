@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 Scienting
+# SPDX-License-Identifier: Apache-2.0
+name: CI
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: prefix-dev/setup-pixi@v0.8.1
+        with:
+          pixi-version: v0.87.0
+          environments: dev
+          locked: true
+          cache: true
+
+      - name: Static checks (Ruff lint, Ruff format, strict Mypy)
+        run: pixi run -e dev check
+
+      - name: Automated invariant and parity test suite
+        run: pixi run -e dev test
+
+      - name: Checkpoint manifest cryptographic integrity check
+        run: pixi run -e dev python scripts/build_checkpoint_manifest.py --check
+
+      - name: Stage-01 offline MSA and provenance verification
+        run: pixi run -e dev verify-provenance

@@ -1,0 +1,430 @@
+{
+  "reference_pdb": "7H2O",
+  "space_group": "P 43 2 2",
+  "unit_cell": [
+    42.593,
+    42.593,
+    216.311,
+    90.0,
+    90.0,
+    90.0
+  ],
+  "cutoff_angstrom": 8.0,
+  "source_untrimmed_wall_pdb": "data/holo_library/p4322_symmetry_wall.pdb",
+  "source_untrimmed_wall_sha256": "a792a199508bf595c228011093651cfa92f46864958b4d182babbd58f32bce35",
+  "stripped_atoms": [
+    {
+      "wall_chain_id": "D",
+      "res_name": "GLU",
+      "res_seq": 66,
+      "atom_name": "CG",
+      "b_iso": 77.51
+    },
+    {
+      "wall_chain_id": "D",
+      "res_name": "GLU",
+      "res_seq": 66,
+      "atom_name": "CD",
+      "b_iso": 86.88
+    },
+    {
+      "wall_chain_id": "D",
+      "res_name": "GLU",
+      "res_seq": 66,
+      "atom_name": "OE1",
+      "b_iso": 89.51
+    },
+    {
+      "wall_chain_id": "D",
+      "res_name": "GLU",
+      "res_seq": 66,
+      "atom_name": "OE2",
+      "b_iso": 88.87
+    }
+  ],
+  "n_symmetry_mates": 3,
+  "n_residues": 21,
+  "n_heavy_atoms": 80,
+  "pdb_path": "data/holo_library/p4322_symmetry_wall_trimmed80.pdb",
+  "pdb_sha256": "9c849172f998e1ac0ddeb51deb035499c1d2b72b05797597251a8ac18555f097",
+  "p4322_154_clash_audit": {
+    "clash_cutoff_angstrom": 2.2,
+    "n_p4322_crystals_tested": 154,
+    "untrimmed84_n_clashes_lt_2p2": 3,
+    "untrimmed84_clashes": [
+      {
+        "entry_id": "6KK3_DUU",
+        "pdb_id": "6KK3",
+        "comp_id": "DUU",
+        "min_dist_wall84_a": 1.8724,
+        "nearest_atom_wall84": "D:GLU66.OE2",
+        "min_dist_wall80_a": 3.8003,
+        "nearest_atom_wall80": "D:THR68.OG1"
+      },
+      {
+        "entry_id": "6KPQ_DT0",
+        "pdb_id": "6KPQ",
+        "comp_id": "DT0",
+        "min_dist_wall84_a": 2.0129,
+        "nearest_atom_wall84": "D:GLU66.OE2",
+        "min_dist_wall80_a": 3.9479,
+        "nearest_atom_wall80": "D:THR68.OG1"
+      },
+      {
+        "entry_id": "7I9K_A1B88",
+        "pdb_id": "7I9K",
+        "comp_id": "A1B88",
+        "min_dist_wall84_a": 1.6327,
+        "nearest_atom_wall84": "D:GLU66.OE2",
+        "min_dist_wall80_a": 3.8004,
+        "nearest_atom_wall80": "D:THR68.CG2"
+      }
+    ],
+    "untrimmed84_global_min_dist_a": 1.6327,
+    "trimmed80_n_clashes_lt_2p2": 0,
+    "trimmed80_global_min_dist_a": 2.8295,
+    "trimmed80_global_min_entry": "7I9M_A1B86",
+    "trimmed80_global_min_atom": "D:THR68.OG1",
+    "trimmed80_n_contacts_lt_4p0": 7
+  },
+  "symmetry_mates": [
+    {
+      "wall_chain_id": "C",
+      "source_chain": "B",
+      "sym_op": "x,y,z",
+      "cell_shift": [
+        1,
+        0,
+        0
+      ],
+      "n_residues": 6,
+      "n_atoms": 19
+    },
+    {
+      "wall_chain_id": "D",
+      "source_chain": "A",
+      "sym_op": "-y,-x,-z+3/4",
+      "cell_shift": [
+        0,
+        0,
+        -1
+      ],
+      "n_residues": 5,
+      "n_atoms": 22
+    },
+    {
+      "wall_chain_id": "E",
+      "source_chain": "B",
+      "sym_op": "-y,-x,-z+3/4",
+      "cell_shift": [
+        0,
+        0,
+        -1
+      ],
+      "n_residues": 10,
+      "n_atoms": 39
+    }
+  ],
+  "residues": [
+    {
+      "wall_chain_id": "C",
+      "source_chain": "B",
+      "res_name": "GLY",
+      "res_seq": 16,
+      "sym_op": "x,y,z",
+      "cell_shift": [
+        1,
+        0,
+        0
+      ],
+      "n_atoms_within_cutoff": 1,
+      "min_dist_to_p4322_envelope_A": 7.085
+    },
+    {
+      "wall_chain_id": "C",
+      "source_chain": "B",
+      "res_name": "GLU",
+      "res_seq": 17,
+      "sym_op": "x,y,z",
+      "cell_shift": [
+        1,
+        0,
+        0
+      ],
+      "n_atoms_within_cutoff": 1,
+      "min_dist_to_p4322_envelope_A": 7.862
+    },
+    {
+      "wall_chain_id": "C",
+      "source_chain": "B",
+      "res_name": "THR",
+      "res_seq": 18,
+      "sym_op": "x,y,z",
+      "cell_shift": [
+        1,
+        0,
+        0
+      ],
+      "n_atoms_within_cutoff": 7,
+      "min_dist_to_p4322_envelope_A": 4.647
+    },
+    {
+      "wall_chain_id": "C",
+      "source_chain": "B",
+      "res_name": "THR",
+      "res_seq": 19,
+      "sym_op": "x,y,z",
+      "cell_shift": [
+        1,
+        0,
+        0
+      ],
+      "n_atoms_within_cutoff": 5,
+      "min_dist_to_p4322_envelope_A": 6.511
+    },
+    {
+      "wall_chain_id": "C",
+      "source_chain": "B",
+      "res_name": "GLU",
+      "res_seq": 43,
+      "sym_op": "x,y,z",
+      "cell_shift": [
+        1,
+        0,
+        0
+      ],
+      "n_atoms_within_cutoff": 3,
+      "min_dist_to_p4322_envelope_A": 7.421
+    },
+    {
+      "wall_chain_id": "C",
+      "source_chain": "B",
+      "res_name": "GLY",
+      "res_seq": 44,
+      "sym_op": "x,y,z",
+      "cell_shift": [
+        1,
+        0,
+        0
+      ],
+      "n_atoms_within_cutoff": 2,
+      "min_dist_to_p4322_envelope_A": 7.484
+    },
+    {
+      "wall_chain_id": "D",
+      "source_chain": "A",
+      "res_name": "GLU",
+      "res_seq": 66,
+      "sym_op": "-y,-x,-z+3/4",
+      "cell_shift": [
+        0,
+        0,
+        -1
+      ],
+      "n_atoms_within_cutoff": 5,
+      "min_dist_to_p4322_envelope_A": 1.633,
+      "stripped_flexible_atoms": [
+        "CG",
+        "CD",
+        "OE1",
+        "OE2"
+      ]
+    },
+    {
+      "wall_chain_id": "D",
+      "source_chain": "A",
+      "res_name": "VAL",
+      "res_seq": 67,
+      "sym_op": "-y,-x,-z+3/4",
+      "cell_shift": [
+        0,
+        0,
+        -1
+      ],
+      "n_atoms_within_cutoff": 5,
+      "min_dist_to_p4322_envelope_A": 4.838
+    },
+    {
+      "wall_chain_id": "D",
+      "source_chain": "A",
+      "res_name": "THR",
+      "res_seq": 68,
+      "sym_op": "-y,-x,-z+3/4",
+      "cell_shift": [
+        0,
+        0,
+        -1
+      ],
+      "n_atoms_within_cutoff": 7,
+      "min_dist_to_p4322_envelope_A": 2.83
+    },
+    {
+      "wall_chain_id": "D",
+      "source_chain": "A",
+      "res_name": "GLY",
+      "res_seq": 69,
+      "sym_op": "-y,-x,-z+3/4",
+      "cell_shift": [
+        0,
+        0,
+        -1
+      ],
+      "n_atoms_within_cutoff": 4,
+      "min_dist_to_p4322_envelope_A": 4.787
+    },
+    {
+      "wall_chain_id": "D",
+      "source_chain": "A",
+      "res_name": "ASN",
+      "res_seq": 70,
+      "sym_op": "-y,-x,-z+3/4",
+      "cell_shift": [
+        0,
+        0,
+        -1
+      ],
+      "n_atoms_within_cutoff": 1,
+      "min_dist_to_p4322_envelope_A": 7.294
+    },
+    {
+      "wall_chain_id": "E",
+      "source_chain": "B",
+      "res_name": "GLU",
+      "res_seq": 104,
+      "sym_op": "-y,-x,-z+3/4",
+      "cell_shift": [
+        0,
+        0,
+        -1
+      ],
+      "n_atoms_within_cutoff": 1,
+      "min_dist_to_p4322_envelope_A": 7.903
+    },
+    {
+      "wall_chain_id": "E",
+      "source_chain": "B",
+      "res_name": "LYS",
+      "res_seq": 107,
+      "sym_op": "-y,-x,-z+3/4",
+      "cell_shift": [
+        0,
+        0,
+        -1
+      ],
+      "n_atoms_within_cutoff": 4,
+      "min_dist_to_p4322_envelope_A": 5.294
+    },
+    {
+      "wall_chain_id": "E",
+      "source_chain": "B",
+      "res_name": "ASN",
+      "res_seq": 108,
+      "sym_op": "-y,-x,-z+3/4",
+      "cell_shift": [
+        0,
+        0,
+        -1
+      ],
+      "n_atoms_within_cutoff": 1,
+      "min_dist_to_p4322_envelope_A": 7.751
+    },
+    {
+      "wall_chain_id": "E",
+      "source_chain": "B",
+      "res_name": "ILE",
+      "res_seq": 109,
+      "sym_op": "-y,-x,-z+3/4",
+      "cell_shift": [
+        0,
+        0,
+        -1
+      ],
+      "n_atoms_within_cutoff": 5,
+      "min_dist_to_p4322_envelope_A": 4.991
+    },
+    {
+      "wall_chain_id": "E",
+      "source_chain": "B",
+      "res_name": "GLN",
+      "res_seq": 110,
+      "sym_op": "-y,-x,-z+3/4",
+      "cell_shift": [
+        0,
+        0,
+        -1
+      ],
+      "n_atoms_within_cutoff": 1,
+      "min_dist_to_p4322_envelope_A": 7.968
+    },
+    {
+      "wall_chain_id": "E",
+      "source_chain": "B",
+      "res_name": "ALA",
+      "res_seq": 127,
+      "sym_op": "-y,-x,-z+3/4",
+      "cell_shift": [
+        0,
+        0,
+        -1
+      ],
+      "n_atoms_within_cutoff": 2,
+      "min_dist_to_p4322_envelope_A": 6.274
+    },
+    {
+      "wall_chain_id": "E",
+      "source_chain": "B",
+      "res_name": "LEU",
+      "res_seq": 128,
+      "sym_op": "-y,-x,-z+3/4",
+      "cell_shift": [
+        0,
+        0,
+        -1
+      ],
+      "n_atoms_within_cutoff": 7,
+      "min_dist_to_p4322_envelope_A": 6.013
+    },
+    {
+      "wall_chain_id": "E",
+      "source_chain": "B",
+      "res_name": "ASP",
+      "res_seq": 129,
+      "sym_op": "-y,-x,-z+3/4",
+      "cell_shift": [
+        0,
+        0,
+        -1
+      ],
+      "n_atoms_within_cutoff": 7,
+      "min_dist_to_p4322_envelope_A": 5.463
+    },
+    {
+      "wall_chain_id": "E",
+      "source_chain": "B",
+      "res_name": "TYR",
+      "res_seq": 130,
+      "sym_op": "-y,-x,-z+3/4",
+      "cell_shift": [
+        0,
+        0,
+        -1
+      ],
+      "n_atoms_within_cutoff": 10,
+      "min_dist_to_p4322_envelope_A": 4.239
+    },
+    {
+      "wall_chain_id": "E",
+      "source_chain": "B",
+      "res_name": "SER",
+      "res_seq": 160,
+      "sym_op": "-y,-x,-z+3/4",
+      "cell_shift": [
+        0,
+        0,
+        -1
+      ],
+      "n_atoms_within_cutoff": 1,
+      "min_dist_to_p4322_envelope_A": 7.421
+    }
+  ]
+}

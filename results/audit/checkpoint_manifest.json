@@ -1,0 +1,4201 @@
+{
+  "schema_version": "1.0.0",
+  "repo": "openbind-blind-challenge-1",
+  "inclusion_policy": {
+    "git_tracked_roots": [
+      "data",
+      "results"
+    ],
+    "excluded_filenames": [
+      ".gitkeep"
+    ],
+    "excluded_suffixes": [
+      ".md"
+    ],
+    "excluded_paths": [
+      "results/audit/checkpoint_manifest.json"
+    ]
+  },
+  "summary": {
+    "total_entries": 462,
+    "counts_by_storage_class": {
+      "git_tracked": 431,
+      "release_asset": 9,
+      "generated_on_demand": 22
+    },
+    "counts_by_stage": {
+      "01": 24,
+      "02": 17,
+      "03": 226,
+      "04": 12,
+      "05": 15,
+      "06": 4,
+      "07": 146,
+      "08": 6,
+      "09": 3,
+      "10": 9
+    },
+    "git_tracked_total_bytes": 13950034,
+    "release_asset_total_bytes": 292900808
+  },
+  "checkpoints": [
+    {
+      "stage": "01",
+      "rule": "standalone_pinned_input",
+      "path": "data/holo_library/pdb_000029hn.cif.gz",
+      "storage_class": "git_tracked",
+      "sha256": "b5cbb09700764c42d2de135568f8735ad1da7c55234f285cc9a3e8832def49fb",
+      "bytes": 95238,
+      "description": "Pinned offline copy of high-resolution apo P4_3 2 2 ZIKV reference mmCIF (PDB 29HN, 1.774 A; byte-identical to provsnap openbind1_inputs)."
+    },
+    {
+      "stage": "01",
+      "rule": "bootstrap_reference_7h2o",
+      "path": "data/holo_library/ref_7h2o_canonical.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "cb6d8e4f6ac90822ef1114b3c08f2a44a1f13def70b8e0a3704f1666d55bbfc7",
+      "bytes": 119799,
+      "description": "Canonical 195-aa (1,476 heavy-atom) 7H2O reference PDB extracted from raw mmCIF."
+    },
+    {
+      "stage": "01",
+      "rule": "fetch_provsnap_dataset",
+      "path": "data/manifests/flavivirus_homolog_holo.lock",
+      "storage_class": "git_tracked",
+      "sha256": "3b3b66c987c1beddabd47fa194f45cfef395031dfaf0d14605f1c65fd6510faf",
+      "bytes": 7394,
+      "description": "Cryptographic provsnap lockfile for 28 flavivirus protease homolog structures."
+    },
+    {
+      "stage": "01",
+      "rule": "fetch_provsnap_dataset",
+      "path": "data/manifests/flavivirus_homolog_holo.toml",
+      "storage_class": "git_tracked",
+      "sha256": "8125759a8994431e0394afb8c683feb9dad01c43809f764da45a11ed0ac2f9fb",
+      "bytes": 340,
+      "description": "Provsnap recipe pinning public flavivirus protease homolog RCSB PDB entries."
+    },
+    {
+      "stage": "01",
+      "rule": "fetch_provsnap_dataset",
+      "path": "data/manifests/flavivirus_homolog_pdb_ids.txt",
+      "storage_class": "git_tracked",
+      "sha256": "fbfddde590ea5f68b860bb070bd724b0e28d139bce220fe0a5c4e876d1c90c19",
+      "bytes": 78,
+      "description": "Pinned PDB ID list for flavivirus protease structural homologs."
+    },
+    {
+      "stage": "01",
+      "rule": "fetch_provsnap_dataset",
+      "path": "data/manifests/openbind1_inputs.lock",
+      "storage_class": "git_tracked",
+      "sha256": "81e9265649ff4a09ccb74d36e4ba3b1e100f8d54f16131637f0ca5ca349d3b8c",
+      "bytes": 16333,
+      "description": "Cryptographic provsnap lockfile for 711 RCSB ZIKV structures and Blind-400 CSV."
+    },
+    {
+      "stage": "01",
+      "rule": "fetch_provsnap_dataset",
+      "path": "data/manifests/openbind1_inputs.toml",
+      "storage_class": "git_tracked",
+      "sha256": "fd71e09dcdfce6eeff5d080b0b6d39e300dcdd64450e6a5b8c4946e274c3d40f",
+      "bytes": 512,
+      "description": "Provsnap recipe for OpenBind Blind Challenge 1 RCSB and Hugging Face raw inputs."
+    },
+    {
+      "stage": "01",
+      "rule": "fetch_provsnap_dataset",
+      "path": "data/manifests/zikv_ccd.lock",
+      "storage_class": "git_tracked",
+      "sha256": "93c1bb0796eb6cb7e0a6c2da731e5c115a9312a8dffd2612abef69bd8308a7b7",
+      "bytes": 12941,
+      "description": "Cryptographic provsnap lockfile for 216 RCSB CCD ligand definitions."
+    },
+    {
+      "stage": "01",
+      "rule": "fetch_provsnap_dataset",
+      "path": "data/manifests/zikv_ccd.toml",
+      "storage_class": "git_tracked",
+      "sha256": "2c0082e586078e3df21ef052c51b59be56f88f51492d7a70dd3fe26ea754301e",
+      "bytes": 187,
+      "description": "Provsnap recipe pinning RCSB Chemical Component Dictionary entries for ZIKV."
+    },
+    {
+      "stage": "01",
+      "rule": "fetch_provsnap_dataset",
+      "path": "data/manifests/zikv_pdb_ids.txt",
+      "storage_class": "git_tracked",
+      "sha256": "ee3a95b49a8132d78b89b82fa1b2eccc0d92ea837d308d1425d5f5cdb7e6e579",
+      "bytes": 3081,
+      "description": "Pinned RCSB PDB ID list for ZIKV NS2B-NS3 protease crystallographic structures."
+    },
+    {
+      "stage": "01",
+      "rule": "verify_msa_cache",
+      "path": "data/msa/195aa/chain_A/colabfold_main.a3m",
+      "storage_class": "git_tracked",
+      "sha256": "ffff4e51023ad77cca1b55c796491e3ee09a4dda977c226fcf095017845c6619",
+      "bytes": 7018,
+      "description": "OpenFold3 symlink to canonical 195-aa Chain A (NS2B 50-88) unpaired MSA."
+    },
+    {
+      "stage": "01",
+      "rule": "verify_msa_cache",
+      "path": "data/msa/195aa/chain_A/colabfold_paired.a3m",
+      "storage_class": "git_tracked",
+      "sha256": "2e078d02b44ff9a4990f4086abd6d385f9643c88e688293ce7fedc350e084d0a",
+      "bytes": 7907,
+      "description": "OpenFold3 symlink to canonical 195-aa Chain A (NS2B 50-88) paired MSA."
+    },
+    {
+      "stage": "01",
+      "rule": "verify_msa_cache",
+      "path": "data/msa/195aa/chain_A/non_pairing.a3m",
+      "storage_class": "git_tracked",
+      "sha256": "ffff4e51023ad77cca1b55c796491e3ee09a4dda977c226fcf095017845c6619",
+      "bytes": 7018,
+      "description": "Canonical offline 195-aa Chain A (NS2B 50-88) unpaired MSA (.a3m)."
+    },
+    {
+      "stage": "01",
+      "rule": "verify_msa_cache",
+      "path": "data/msa/195aa/chain_A/pairing.a3m",
+      "storage_class": "git_tracked",
+      "sha256": "2e078d02b44ff9a4990f4086abd6d385f9643c88e688293ce7fedc350e084d0a",
+      "bytes": 7907,
+      "description": "Canonical offline 195-aa Chain A (NS2B 50-88) paired MSA (.a3m)."
+    },
+    {
+      "stage": "01",
+      "rule": "verify_msa_cache",
+      "path": "data/msa/195aa/chain_B/colabfold_main.a3m",
+      "storage_class": "git_tracked",
+      "sha256": "e0285093e451293950a728b0b41651a1fc7a23acc667a5735bac2c162b2ac832",
+      "bytes": 41369,
+      "description": "OpenFold3 symlink to canonical 195-aa Chain B (NS3 16-171) unpaired MSA."
+    },
+    {
+      "stage": "01",
+      "rule": "verify_msa_cache",
+      "path": "data/msa/195aa/chain_B/colabfold_paired.a3m",
+      "storage_class": "git_tracked",
+      "sha256": "3788aec15e1d13c8d8729017907508ccbb7d145b1a62391df4eae17260874c4a",
+      "bytes": 24502,
+      "description": "OpenFold3 symlink to canonical 195-aa Chain B (NS3 16-171) paired MSA."
+    },
+    {
+      "stage": "01",
+      "rule": "verify_msa_cache",
+      "path": "data/msa/195aa/chain_B/non_pairing.a3m",
+      "storage_class": "git_tracked",
+      "sha256": "e0285093e451293950a728b0b41651a1fc7a23acc667a5735bac2c162b2ac832",
+      "bytes": 41369,
+      "description": "Canonical offline 195-aa Chain B (NS3 16-171) unpaired MSA (.a3m)."
+    },
+    {
+      "stage": "01",
+      "rule": "verify_msa_cache",
+      "path": "data/msa/195aa/chain_B/pairing.a3m",
+      "storage_class": "git_tracked",
+      "sha256": "3788aec15e1d13c8d8729017907508ccbb7d145b1a62391df4eae17260874c4a",
+      "bytes": 24502,
+      "description": "Canonical offline 195-aa Chain B (NS3 16-171) paired MSA (.a3m)."
+    },
+    {
+      "stage": "01",
+      "rule": "verify_msa_cache",
+      "path": "data/msa/195aa/manifest.json",
+      "storage_class": "git_tracked",
+      "sha256": "dca65867c23611dc492a8fa580bdc4e03a85c84308fea121809deeb80bf9a026",
+      "bytes": 1105,
+      "description": "SHA-256 manifest for the offline 195-aa cZiPro paired and unpaired MSA cache."
+    },
+    {
+      "stage": "01",
+      "rule": "standalone_pinned_input",
+      "path": "data/triage/openbind-blind-challenge-1-TEST-BLINDED.csv",
+      "storage_class": "git_tracked",
+      "sha256": "084ee90d1ee3444af287719fceb212572160684d5db219ae5eacdc2e0b7b165d",
+      "bytes": 24204,
+      "description": "Pinned offline copy of official OpenBind Blind Challenge 1 input table (400 blinded ligand SMILES; byte-identical to provsnap openbind1_inputs)."
+    },
+    {
+      "stage": "01",
+      "rule": "fetch_provsnap_dataset",
+      "path": "data/raw/flavivirus_homolog_holo/**",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Provsnap-materialized flavivirus protease structural homolog mmCIFs (28 files)."
+    },
+    {
+      "stage": "01",
+      "rule": "fetch_provsnap_dataset",
+      "path": "data/raw/openbind1_inputs/**",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Provsnap-materialized RCSB ZIKV mmCIF/SF-mmCIF structures and Blind-400 CSV (711 files)."
+    },
+    {
+      "stage": "01",
+      "rule": "fetch_provsnap_dataset",
+      "path": "data/raw/zikv_ccd/**",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Provsnap-materialized RCSB Chemical Component Dictionary definitions (216 files)."
+    },
+    {
+      "stage": "01",
+      "rule": "verify_provenance",
+      "path": "logs/01_provenance_verified.ok",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Stage-01 lockfile, raw export, and offline 195-aa MSA verification sentinel."
+    },
+    {
+      "stage": "02",
+      "rule": "analyze_raw_structures",
+      "path": "data/processed/alignment_transforms.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "2b982dd955b31bbfa95354f7eec52b5c5e9954155b66484731e0fc11e8c47da5",
+      "bytes": 38383,
+      "description": "Per-structure rigid-body Kabsch transforms into the canonical 7H2O frame."
+    },
+    {
+      "stage": "02",
+      "rule": "analyze_raw_structures",
+      "path": "data/processed/blind400_physicochemical.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "4c00cea006d10e7e38eacd6d006c16a09f145cbc332208f4a143bd1e8767825c",
+      "bytes": 30206,
+      "description": "Physicochemical and descriptor table across all 400 blinded OpenBind ligands."
+    },
+    {
+      "stage": "02",
+      "rule": "analyze_raw_structures",
+      "path": "data/processed/blinded_ligand_triage.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "f83039539d57e27b316cc38dfc9a0b46f79db496e2dc84287327776cafa9086e",
+      "bytes": 15558,
+      "description": "Initial Stage-02 blinded ligand similarity table retained for triage diff audit."
+    },
+    {
+      "stage": "02",
+      "rule": "analyze_raw_structures",
+      "path": "data/processed/conserved_water_network.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "a8b0f8f25ff100c8b86c6ed3573b5a274c472b6a51b634165cd45231bead5b8d",
+      "bytes": 11785,
+      "description": "Crystallographic water occupancy and cluster table across closed P4_3 2 2 PDBs."
+    },
+    {
+      "stage": "02",
+      "rule": "analyze_raw_structures",
+      "path": "data/processed/crystal_ligands_physicochemical.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "429dd73a98718da41421d5734ac8718ebbb0c9de00830e210258f70a9e98f71f",
+      "bytes": 22260,
+      "description": "Physicochemical descriptors across crystallographic ZIKV orthosteric ligands."
+    },
+    {
+      "stage": "02",
+      "rule": "analyze_raw_structures",
+      "path": "data/processed/experimental_methods_audit.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "843acd1437242023212ac75beeb4a5cdaf03029d4421137488c5a64745668266",
+      "bytes": 34148,
+      "description": "Experimental crystallography metadata audit (resolution, pH, space group, dates)."
+    },
+    {
+      "stage": "02",
+      "rule": "analyze_raw_structures",
+      "path": "data/processed/ligand_density_quality.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "9bdcc91fe462ec6288ea9e3fd962d2d023b8f961e52b07838e11415c668efb36",
+      "bytes": 38680,
+      "description": "Real-space electron density quality (RSCC, EDIAm, occupancy, B-factors) per ligand."
+    },
+    {
+      "stage": "02",
+      "rule": "analyze_raw_structures",
+      "path": "data/processed/ligand_interactions.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "bafe42a34e1cb8bfa1d77d0f3b7bace289aab09a11bbb06bc2247db7097d924b",
+      "bytes": 19310,
+      "description": "Native-frame protein-ligand H-bond, salt-bridge, and pi-stacking interaction table."
+    },
+    {
+      "stage": "02",
+      "rule": "analyze_raw_structures",
+      "path": "data/processed/ns3_lattice_and_open_shift.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "985fe87dc25f5c3764600cb07cfe45ff4e04b3dd66862fc0dfb65448fbcc12a4",
+      "bytes": 4084,
+      "description": "NS2B-NS3 lattice packing and closed-vs-open conformational shift metrics."
+    },
+    {
+      "stage": "02",
+      "rule": "analyze_raw_structures",
+      "path": "data/processed/p4322_holo_ligands.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "08279c0e81ac4dec50f3008d2b844f21bb6b2a74c73534f3139d4ceafb34f4da",
+      "bytes": 7286,
+      "description": "Catalog of non-covalent P4_3 2 2 S1 orthosteric holo ligands and contacts."
+    },
+    {
+      "stage": "02",
+      "rule": "analyze_raw_structures",
+      "path": "data/processed/p4322_residue_contacts.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "b6b8f8a32718b2ccd99e305ae77bd3b7fadc561e07d6d245e55893810512004b",
+      "bytes": 1881,
+      "description": "Per-residue heavy-atom contact frequencies across P4_3 2 2 ZIKV holo structures."
+    },
+    {
+      "stage": "02",
+      "rule": "analyze_raw_structures",
+      "path": "data/processed/pocket_plasticity.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "7a48f8848b536e64e871af0aa7aca22f64bd575b2cf174706033f137b3f46e48",
+      "bytes": 124661,
+      "description": "Pocket plasticity metrics (Tyr161, Asp129, and NS2B conformational classes)."
+    },
+    {
+      "stage": "02",
+      "rule": "analyze_raw_structures",
+      "path": "data/processed/residue_rmsf.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "06c5dc3cc7d0588ae85139365961551d6bde4cbcfaf6c0fc0026274179414b69",
+      "bytes": 13004,
+      "description": "Per-residue heavy-atom and CA RMSF plus normalized B-factors in P4_3 2 2."
+    },
+    {
+      "stage": "02",
+      "rule": "analyze_raw_structures",
+      "path": "data/processed/solvent_cosolvent_inventory.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "e60c90a1560bb8dff856ba12f984371f85ce8b7bb8d308d70c63c52f4e30cc9b",
+      "bytes": 17974,
+      "description": "Orthosteric DMSO/SO4/cosolvent inventory used for Stage-05 MSCS hotspots."
+    },
+    {
+      "stage": "02",
+      "rule": "analyze_raw_structures",
+      "path": "data/processed/zikv_entries_catalog.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "c719aa7cb34b39d6fb25e912e07b71b9cfb063d5806cef73a5c8fe3fcdd38e80",
+      "bytes": 13824,
+      "description": "Master RCSB catalog of ZIKV NS2B-NS3 depositions with public release dates."
+    },
+    {
+      "stage": "02",
+      "rule": "analyze_raw_structures",
+      "path": "results/audit/crystallographic_stats.json",
+      "storage_class": "git_tracked",
+      "sha256": "dba5367b92c8be07cb1d49845e863d87857ae97fec99212420f9869a1a704e2e",
+      "bytes": 16083,
+      "description": "Summary crystallographic statistics JSON across the ZIKV protease corpus."
+    },
+    {
+      "stage": "02",
+      "rule": "export_molstar_{ensembles,pocket_features,density,channels}",
+      "path": "results/molstar/**",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Styled Mol* (.mvsx) scenes, trimmed CCP4 density maps, solvent channels, and manifests from all 4 Stage-02 export_molstar_* rules (~19 MB)."
+    },
+    {
+      "stage": "03",
+      "rule": "standalone_prepare_msa_and_ost",
+      "path": "data/benchmark_142/ost_parity/5H4I_7HQ_ost.json",
+      "storage_class": "git_tracked",
+      "sha256": "a07c348dc0ed6823851fb5c0994e6b0d90397efdd3982aa8dd60d9f67102fc15",
+      "bytes": 5846,
+      "description": "Reference OpenStructure 2.12.0 ligand parity output JSON (5H4I_7HQ; generated by standalone scripts/prepare_msa_and_ost.py)."
+    },
+    {
+      "stage": "03",
+      "rule": "standalone_prepare_msa_and_ost",
+      "path": "data/benchmark_142/ost_parity/7H2H_A1AJ4_ost.json",
+      "storage_class": "git_tracked",
+      "sha256": "90624f9e99aee40f392285913ee7e00740338a87a12adc352e0884f166d232fb",
+      "bytes": 6826,
+      "description": "Reference OpenStructure 2.12.0 ligand parity output JSON (7H2H_A1AJ4; generated by standalone scripts/prepare_msa_and_ost.py)."
+    },
+    {
+      "stage": "03",
+      "rule": "standalone_prepare_msa_and_ost",
+      "path": "data/benchmark_142/ost_parity/7I9M_A1B86_ost.json",
+      "storage_class": "git_tracked",
+      "sha256": "cfd6490606383caf0aadbfd7f618478eab22f48d1193fa38959e630412d1c165",
+      "bytes": 6698,
+      "description": "Reference OpenStructure 2.12.0 ligand parity output JSON (7I9M_A1B86; generated by standalone scripts/prepare_msa_and_ost.py)."
+    },
+    {
+      "stage": "03",
+      "rule": "standalone_prepare_msa_and_ost",
+      "path": "data/benchmark_142/ost_parity/7IAQ_A1CD2_ost.json",
+      "storage_class": "git_tracked",
+      "sha256": "30c88079c76c47e9216fb30c4bdd543bf29f4ea98a9ffbbad89c00646cf48d0f",
+      "bytes": 5587,
+      "description": "Reference OpenStructure 2.12.0 ligand parity output JSON (7IAQ_A1CD2; generated by standalone scripts/prepare_msa_and_ost.py)."
+    },
+    {
+      "stage": "03",
+      "rule": "standalone_prepare_msa_and_ost",
+      "path": "data/benchmark_142/ost_parity/7ZLC_IXU_ost.json",
+      "storage_class": "git_tracked",
+      "sha256": "a56a9e4723c96f380d19038adbccdf61479c8406913550ddb735724fac48ca62",
+      "bytes": 6468,
+      "description": "Reference OpenStructure 2.12.0 ligand parity output JSON (7ZLC_IXU; generated by standalone scripts/prepare_msa_and_ost.py)."
+    },
+    {
+      "stage": "03",
+      "rule": "standalone_prepare_msa_and_ost",
+      "path": "data/benchmark_142/ost_parity/9QS2_A1I9X_ost.json",
+      "storage_class": "git_tracked",
+      "sha256": "396195335a9803baed523ddf99c45f8d3ef321076c28e7db2214a8cf77576e3e",
+      "bytes": 5557,
+      "description": "Reference OpenStructure 2.12.0 ligand parity output JSON (9QS2_A1I9X; generated by standalone scripts/prepare_msa_and_ost.py)."
+    },
+    {
+      "stage": "03",
+      "rule": "standalone_prepare_msa_and_ost",
+      "path": "data/benchmark_142/ost_parity/9RGF_A1JF3_ost.json",
+      "storage_class": "git_tracked",
+      "sha256": "225dfaeb6229f5db425b6b69c88b39189bdbdb430332ab91b3dd399b414e0a84",
+      "bytes": 5861,
+      "description": "Reference OpenStructure 2.12.0 ligand parity output JSON (9RGF_A1JF3; generated by standalone scripts/prepare_msa_and_ost.py)."
+    },
+    {
+      "stage": "03",
+      "rule": "standalone_prepare_msa_and_ost",
+      "path": "data/benchmark_142/ost_parity/9RM4_A1JHM_ost.json",
+      "storage_class": "git_tracked",
+      "sha256": "3e18b0d0736042a2866db2b0c62d198df870e0502db2e7d83f4579056b8a9754",
+      "bytes": 6749,
+      "description": "Reference OpenStructure 2.12.0 ligand parity output JSON (9RM4_A1JHM; generated by standalone scripts/prepare_msa_and_ost.py)."
+    },
+    {
+      "stage": "03",
+      "rule": "standalone_prepare_msa_and_ost",
+      "path": "data/benchmark_142/ost_parity/9RM6_A1JHN_ost.json",
+      "storage_class": "git_tracked",
+      "sha256": "d36368ee559d4a7bcec7727726c12376655e63aba9f303e92fd3bea8f3dd0a03",
+      "bytes": 6779,
+      "description": "Reference OpenStructure 2.12.0 ligand parity output JSON (9RM6_A1JHN; generated by standalone scripts/prepare_msa_and_ost.py)."
+    },
+    {
+      "stage": "03",
+      "rule": "standalone_prepare_msa_and_ost",
+      "path": "data/benchmark_142/ost_parity/9RM7_A1JHL_ost.json",
+      "storage_class": "git_tracked",
+      "sha256": "9fbda54268f4518e6b8b495bae4f51adc0d89ab5d3514604da119b9b56914693",
+      "bytes": 6749,
+      "description": "Reference OpenStructure 2.12.0 ligand parity output JSON (9RM7_A1JHL; generated by standalone scripts/prepare_msa_and_ost.py)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_benchmark_142",
+      "path": "data/benchmark_142/targets.csv",
+      "storage_class": "git_tracked",
+      "sha256": "0cceb2d798aaf2129238526101f92039702c69efbe907e76b30ed8c3d923488a",
+      "bytes": 55111,
+      "description": "Frozen 142-target non-covalent P4_3 2 2 orthosteric benchmark (ZIKV-Bench-142)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/5H4I_7HQ.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "e556e072ed310d0c0f46a1c7d5ec69e68a2d742a4cb5186fdc1b16fd3ea2356e",
+      "bytes": 1384,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (5H4I_7HQ)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/5H6V_7HS.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "424c3b14e1b56c7527d67a5a37b4155087027f1d20256932b5b17893ebaf4fef",
+      "bytes": 2385,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (5H6V_7HS)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/5LC0_6T8.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "cb04e296f2468c0c14ec17695bf848b38c7096578195752c0d640059fae959ae",
+      "bytes": 3609,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (5LC0_6T8)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/5YOD_BEZ.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "5b86e1a77a0b1bd94e9a8284d6b84fb69d9bac035fa576f7282b8752ceb92d37",
+      "bytes": 1118,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (5YOD_BEZ)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/5YOF_7HS.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "b6528663568bbcbe579e915a2781c7194855c0a13420c49d0306f44ec4ae2dea",
+      "bytes": 2385,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (5YOF_7HS)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/6KK2_D9U.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "84fb220e494153ffb532d938f3f9f498697ecdd7ad3504c8c26faee9de1d8816",
+      "bytes": 4442,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (6KK2_D9U)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/6KK3_DUU.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "f8217945416016724c7d2f54788976922a495c04324929c9fb63df730b703dc6",
+      "bytes": 4443,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (6KK3_DUU)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/6KK4_DE0.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "3431c48c1e6cf4798d53087d3b40480909b79f70915148376ac8fa3bbea473f7",
+      "bytes": 4361,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (6KK4_DE0)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/6KK5_DE6.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "3d483fd8634d72545b23ab0c5775dd1674c8afe9dced58af53383a830f653dd8",
+      "bytes": 4365,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (6KK5_DE6)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/6KK6_DV0.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "c45b2d1c17597c43ea2d780881752394274581158741d4c580fbeda72eef9faf",
+      "bytes": 4366,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (6KK6_DV0)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/6KPQ_DT0.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "43709ece438d97e48df5c47178befdd3659527112c1a8109cf41c76efedfe3d9",
+      "bytes": 4443,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (6KPQ_DT0)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/6L4Z_E5X.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "22b2ef2d834656df4b76642b1a3f388aeec06090ec5190f59047b08b611ae5d8",
+      "bytes": 1376,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (6L4Z_E5X)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/6L50_E60.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "66872bc5dd471e9cade513d86a6a0cf51f36c4e7fae0a0079afbefc8f7da27c8",
+      "bytes": 1038,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (6L50_E60)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/6Y3B_O7N.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "3669bf087358830ee93bc715a87989a81efada316e58e46d222f5769d514d654",
+      "bytes": 4277,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (6Y3B_O7N)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H1H_NZ1.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "f8ec71cacb322067c8c6be4cbe48136f6f6813dad6da460818d41dea697474ad",
+      "bytes": 1470,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H1H_NZ1)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H1I_VWJ.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "a1320b1b414655ff5b983bccee53b910141839b3928a1f02084eea2e511d8bb0",
+      "bytes": 1557,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H1I_VWJ)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H1J_JOV.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "df6bc2279b3b53e2a4b0c525ba557d22aa021504aecfa9ed61c8d58346f0c85f",
+      "bytes": 1715,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H1J_JOV)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H1L_A1AJM.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "c9fb2da795d707c8fe2f3ec91e21c7364b370e590a9829db59ed2b51b2c94b5b",
+      "bytes": 1818,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H1L_A1AJM)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H1M_A1AJN.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "79e34dc903dfb1787ea0e2d2169a7955a7d968c41a93f2df4c57ca36b6f06b36",
+      "bytes": 1558,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H1M_A1AJN)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H1N_U4C.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "1164b3c9e529ace6de805e9eb013a2ab184e77bf87fe1fc7ad00235f421572c9",
+      "bytes": 1740,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H1N_U4C)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H1O_9OI.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "9b8547bf122fd2ce51c746bd50101ae670950060810977a576ca15eae282fb59",
+      "bytes": 1032,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H1O_9OI)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H1Q_A1AJO.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "adb883fb51525677b650f6c8bb558fead8fded568dff817e4bf29d9ae69f7783",
+      "bytes": 1394,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H1Q_A1AJO)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H1R_A1AJP.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "38d2da6663a288febbc05079d4c68501c46c58ebfe127d963e676ff19ef0d7fe",
+      "bytes": 1377,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H1R_A1AJP)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H1S_A1AJQ.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "d51e944721d52bf63d87ccffaa49ed1b50d9931103a64bf18794b070f21b0c55",
+      "bytes": 1825,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H1S_A1AJQ)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H1T_W3S.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "a10f969f3bab21a9b0c0102e9b4a79472bf3675c7df46f3e602fb6509d1128c6",
+      "bytes": 1300,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H1T_W3S)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H1U_A1AJR.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "75d3fcb498314f5d076a7f7d11194cfc5af45ec51a9710767ce5860d8f8ab82c",
+      "bytes": 1306,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H1U_A1AJR)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H1V_A1AJS.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "9d8d0bc745e58c001819cd3f449946c178466f9af91ff7231d7cefad3b051e95",
+      "bytes": 1559,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H1V_A1AJS)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H1W_A1AJT.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "6d6ffc79d5d033f3b6093b16ea4ac461ae5265c485a9348fa91609dcd65f34d8",
+      "bytes": 1563,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H1W_A1AJT)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H1X_T6R.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "da04f21d2044a3173b06c3212ada66251fb81bdc74d9d320958d2079fc85c48a",
+      "bytes": 1384,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H1X_T6R)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H1Y_NNK.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "291c9507924718b8b91e62ee71eda70e11da422e4e3fc5df98786a08c11aa703",
+      "bytes": 1223,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H1Y_NNK)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H1Z_A1AJU.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "d161a699cf0cce91734624a2d069f91d24a6d82222ed160df2d0a90a79f10b37",
+      "bytes": 1040,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H1Z_A1AJU)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H20_A1AJV.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "dfb63c142011b8eb6074db3addcc8c2901a57345f7386d15993520d31a2b2857",
+      "bytes": 1228,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H20_A1AJV)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H21_A1AJY.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "77dfe916ac68fd93fdc20856250326c48ede43963502df7a73f957a2710c3a14",
+      "bytes": 1228,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H21_A1AJY)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H22_YX6.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "04ed6c615cb375e7f321ea79396c2562239462bc57615369874ab390cfbbd4dd",
+      "bytes": 1731,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H22_YX6)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H23_WKY.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "b3dd7baf95c7fd696b404cb311f8062d252f64af3e826856c7b245620c0f559c",
+      "bytes": 1372,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H23_WKY)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H24_A1AJZ.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "8406263fd7fc9d493696bc80fee0afed175d987aa7844dc6f3d976d458a4ffc3",
+      "bytes": 1298,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H24_A1AJZ)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H25_K4R.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "c90e1e8fb108dc85afc4637f672bc9a20ba28c51cd1b01a40383af3aad551463",
+      "bytes": 1388,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H25_K4R)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H26_A1AJ0.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "02db0dec86c03645f8315ba8fe020ac98b5f2e76106c3a65e74dc94b7cf45a66",
+      "bytes": 1645,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H26_A1AJ0)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H27_A1AJ1.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "f9dab5cf9e39c77a7a539ebfb9eb842b348c57592a36a5515e19929109ea17fb",
+      "bytes": 1295,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H27_A1AJ1)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H28_A1AJ2.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "69d4f353a19c25e962e176cad8e7853364ee7c6a8795f02dde88171bf7018884",
+      "bytes": 1472,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H28_A1AJ2)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H29_Z2F.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "17c5c94a2f28de589063b03e422105d63263abf4e84f2f9731db9f33df0ef988",
+      "bytes": 1558,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H29_Z2F)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H2A_Z2Z.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "8711f1fe77abb8a65a5a458e71aec6aaa24a94a5482fdbac620cdf4fb9cd4935",
+      "bytes": 1642,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H2A_Z2Z)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H2C_J4Q.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "274ae9aee833eb61bd528984c9f8754e2f11c34ffae1a40442f1fdf1521563c5",
+      "bytes": 1726,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H2C_J4Q)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H2D_GWP.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "445f75e4b1ba758a30ecced92038a9d91f980255a3e91c434b67c0a9bdf1c9d7",
+      "bytes": 1392,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H2D_GWP)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H2F_A1AJ6.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "8479b01bae42d3aa3eb13fc3d7905dcb267bf8d7fecc7da86920ebb39b890c87",
+      "bytes": 1379,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H2F_A1AJ6)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H2G_ZA9.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "82e7d49e433a6282ae165af9f557668652f72553be5a9d27cbadd5cc8cab754e",
+      "bytes": 1744,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H2G_ZA9)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H2H_A1AJ4.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "0b871549c34053d26c05511adf9139ba1aa01572fab13ed42f2e332378ce81e1",
+      "bytes": 1482,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H2H_A1AJ4)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H2J_K07.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "c623d133ff029dd7de229d172df32d9baecdf88a592ce50c0aa0dc466467c2c6",
+      "bytes": 1727,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H2J_K07)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H2K_A1AJ7.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "0d108f7bee5fb97b19e66363f7a83c38e29fd24efcb9f705fb5dfb2657280293",
+      "bytes": 1635,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H2K_A1AJ7)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H2L_TT3.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "70e8a9bf0347aa32e19a3d7afa6d00a4134df472dd5e83ab2301ad43711644a2",
+      "bytes": 1628,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H2L_TT3)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H2N_A1AJ9.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "a9fa23f167801b39577ee5c72afcc18b97e451e42f030592911f07b70b89db80",
+      "bytes": 1642,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H2N_A1AJ9)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H2O_UWD.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "65f53c307c1d947b672d3453f057e52e00fad80ea7c14ea5f1f0e500cf89af2c",
+      "bytes": 1468,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H2O_UWD)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H2P_A1AKA.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "1a40c65856fd40390564c04b423580834da30796f28650edf0879890016582c2",
+      "bytes": 1304,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H2P_A1AKA)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H2Q_A1AKB.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "69d15299b8f9365c1e2530a504b1fd8194894160ec25e85dc01d29d16302a3ef",
+      "bytes": 1378,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H2Q_A1AKB)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H2R_GWA.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "33ec69cb59ef5ff736da52a857a80e8fac735ad43b8b2f1a19735633375a1c86",
+      "bytes": 1797,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H2R_GWA)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7H2S_A1AKC.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "3b85aca114a602db7eae0879aeabdc228535304de8f614d9bd04c0bc40da76e1",
+      "bytes": 2069,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7H2S_A1AKC)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HOJ_A1BG6.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "8fe715d83ab0580eee115890dde892cc53b487514d901d00cb5b58c0784ca40b",
+      "bytes": 1144,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HOJ_A1BG6)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HOK_O2J.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "536270c90d97ec1697875ce68d6f1455bd8662ae240e070d79754403c84d37bf",
+      "bytes": 1726,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HOK_O2J)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HOL_ZUC.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "9b0403d46b52eb49eba93da4d116a05fc673662829942c516b3573fcd0255987",
+      "bytes": 1977,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HOL_ZUC)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HOM_A1BGH.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "8c10964bb06a41b9f0ade1b3b33cb6c9fa2d814d453ba91afa8103c49ceaa190",
+      "bytes": 1818,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HOM_A1BGH)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HOO_A1BGX.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "5ff14be16113439f152e381f71c8ec66d6cb774346d2beb581e982929b58ca5e",
+      "bytes": 2419,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HOO_A1BGX)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HOP_A1BGY.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "792ed2814f8f077a397b9bf01c66510a53fa6e25da6faf653831956f91eb08f7",
+      "bytes": 2166,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HOP_A1BGY)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HOQ_A1BGZ.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "577bfbf4e50d8cb19a9554f695dd2a854fe8fd2c79c58030311715736db066b2",
+      "bytes": 2503,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HOQ_A1BGZ)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HOR_A1BG0.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "500249facf920f0256cffb47a1b5ef34883e6b8e69bdf03168bef4129ee63fdc",
+      "bytes": 2419,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HOR_A1BG0)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HOS_A1BGY.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "8eb202f15c0036be2ffc834f1340e05cdb5bb25adfedff6b906d13f7d8b73365",
+      "bytes": 2166,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HOS_A1BGY)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HOT_A1BG2.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "4ece15a1034a106766d4cc74fe3c056856a6e53c93ecb52ec4c05363b9befffd",
+      "bytes": 2249,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HOT_A1BG2)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HOU_A1BG3.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "c7235b6d5ad61228087ad8d6b658220ee3177f193c40c81ade523d8688a56b0d",
+      "bytes": 2419,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HOU_A1BG3)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HOV_A1BGM.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "a992522167c82bd907fd97f2e6e0f89b0e137c92abf62824c74ec3b49457d58c",
+      "bytes": 2664,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HOV_A1BGM)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HOW_A1BGL.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "31918721162570bf25fe65bd0d3334c04fc6286fe6b0ad733785f1ff69244e61",
+      "bytes": 2941,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HOW_A1BGL)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HOX_A1BGK.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "2a31666444318773ee2deead6a654684523267b6a45a8ddd625c93501fbd275b",
+      "bytes": 2419,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HOX_A1BGK)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HOY_A1BGJ.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "f3e8ade6be4b3c6e03355aa8ba8c4c8dd347a18e370db8441a5f393aa2d8e2cf",
+      "bytes": 2835,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HOY_A1BGJ)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HOZ_A1BGI.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "f643582c522ea6c06663434527e0040a2c3b9c29e25848066580cd8e50e4f1b3",
+      "bytes": 2080,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HOZ_A1BGI)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HP0_A1BGL.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "7413513525941a5bef574093a9723e6ee55683335f85828f346283ec3cad55fd",
+      "bytes": 2941,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HP0_A1BGL)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HP1_A1BG8.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "7ffa19c9cdef2fe888e689f8a17f8a5164e0de44024c105e4baa12e8df26da3e",
+      "bytes": 2335,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HP1_A1BG8)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HP2_A1BHC.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "123c7aecb532ffe0a57ffbe35ea617c5112cce27c0f2b1ffdc0247a86c0ad97f",
+      "bytes": 2832,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HP2_A1BHC)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HP3_A1BHB.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "6bf4b91622563e385b0e0e766b94b13439bc98297db6c1817fadb4645aa3134e",
+      "bytes": 2345,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HP3_A1BHB)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HP4_A1BG4.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "eb1a177eefaf06b047eff9d87df9c075e57cc36560a25754e4cd725a68ac65e2",
+      "bytes": 2419,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HP4_A1BG4)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HP5_A1BHA.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "6f07dc189de64bbce4c0142fb97aa00eeefe74c3311a71862c32d9e7e4a52ba3",
+      "bytes": 2331,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HP5_A1BHA)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HP6_A1BG5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "326e681b3f55a928fed5a84150ededa4613dbd576cacf52303cee947c325de50",
+      "bytes": 2164,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HP6_A1BG5)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HP7_A1BGN.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "5c165ea4935059666eb200edb77f0518a19da61807100c5f62eadd58416e90ad",
+      "bytes": 2684,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HP7_A1BGN)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HP8_A1BGO.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "663b10e8364a6e27849444960e8f87985fb207f80c714951054644b088df3749",
+      "bytes": 2236,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HP8_A1BGO)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HP9_A1BGP.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "9b7698072c4b6fab5c52c995937180f1d302f916680dddd88bfe6c3f8215a695",
+      "bytes": 2525,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HP9_A1BGP)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HPA_A1BGQ.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "4d5395d04908414180ed6014290110a05aec3cc3e26408628c7daf62e4e2206b",
+      "bytes": 2761,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HPA_A1BGQ)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HPB_A1BGR.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "4d76cb234a2252e4f19c2e0d57e6926a05e7d4c12687498225e90007b763762c",
+      "bytes": 2582,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HPB_A1BGR)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HPC_A1BGW.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "63070b4531a0f1368039d30ccc2201b245d1e93d5ffc346bfe8e1c9da58ee8ca",
+      "bytes": 2344,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HPC_A1BGW)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HPD_A1BGV.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "715ab2344f48857d811b9361bd13ad6ab31a9bb8c895d3defdc4209c3f19eae5",
+      "bytes": 2513,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HPD_A1BGV)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HPE_A1BGU.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "ab7c557e9d9bcb513a47f0f4af115bffb32c0e5b67b515ae4d0ca41fa14732e5",
+      "bytes": 2339,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HPE_A1BGU)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HPF_A1BG9.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "b094f8bc18874ac69a48ca06cf7951c46c2a1a29fcb1cab6d22836d0f7245ab4",
+      "bytes": 2255,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HPF_A1BG9)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HPG_A1BGT.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "2a4263aded8bfd3934601ddee91240c4e09ae9364d2a59b57af59dce5eca965f",
+      "bytes": 2422,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HPG_A1BGT)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7HPH_A1BGS.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "f5d2c92be0628e2d2c87d9a9473cd22585cc5210aa85953c98786a51fb5f869e",
+      "bytes": 2768,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7HPH_A1BGS)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I1K_A1BXC.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "56976a31d2f72ea758ac3f712363d8509398fbdadeeef9f7bcfa1a01980fe1f5",
+      "bytes": 1475,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I1K_A1BXC)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I1L_A1BXE.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "ff7e9acc9da68d886820ce4314af7a1d55b9c203e83ff6bba020d5dcf088d6ce",
+      "bytes": 1983,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I1L_A1BXE)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I1M_A1BXF.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "47bc41a4e684c1621fa8d47a1ce19495f1a17acad774e072d8933506afa3dcb9",
+      "bytes": 1648,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I1M_A1BXF)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I1N_A1BXG.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "fd07c150023351df5068c54b779ded6fcde7b3330765c0ae33ee319755ebfafe",
+      "bytes": 1915,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I1N_A1BXG)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I1O_A1BXH.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "3a00966a1077201ca1daa68be315c52107a69da578b95c3c336755521b9106fc",
+      "bytes": 1475,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I1O_A1BXH)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I1P_A1BXI.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "c25e8fe74bc0f36702546861954c9d9f55952bc26a94af68f5a593a55f28c888",
+      "bytes": 1899,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I1P_A1BXI)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I1Q_A1BXJ.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "4b29eec03a721400d0a1e25eed026dc11764d035c6b257a83de75a4b28cfe2e4",
+      "bytes": 1982,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I1Q_A1BXJ)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I1S_A1BXL.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "ed9f280b1b61315bb5b3cfda303dae9a06fbe8e74acbca4b2903bbc419fdf02e",
+      "bytes": 2078,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I1S_A1BXL)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I1T_A1BXM.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "c577a9a1ba51a77da0998e510808a40497863293e8dd3a30430869bfbaa1db95",
+      "bytes": 2334,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I1T_A1BXM)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I1V_A1BXN.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "549f069882c2daaf5c1bd6bf6afce3bf24d01016576ff1f79befe982c43ee66e",
+      "bytes": 1388,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I1V_A1BXN)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I1W_A1BXO.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "80ed5c69f307c21a5b6c4c57cf75b997966f16ed726763336e70e3dc0b1701c1",
+      "bytes": 2429,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I1W_A1BXO)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I1Y_A1BXP.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "8adf1207007dd21af219aa8eba8f030f300dec6bc98bd9ae14137d32bf35ac21",
+      "bytes": 2260,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I1Y_A1BXP)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I1Z_A1BXQ.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "5164c0bae5b05cf7e62771ad595e3c910adc55d204d537c820b3114ee3ec542d",
+      "bytes": 2860,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I1Z_A1BXQ)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I20_A1BXR.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "58284b5cd358185ec0ca39f3b9ec06bc5ebfc56de303ad5a585f8ffb6d0aa4ec",
+      "bytes": 2341,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I20_A1BXR)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I21_A1BXS.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "f993f575423fdd63210b0677a50955b2e83dcf86e367c37a71ceebae3e45f060",
+      "bytes": 2425,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I21_A1BXS)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I22_A1BXV.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "61288a64ae5b794fc6177bf8d75607e1ad7551b4d92293312962bdd1a18338c0",
+      "bytes": 2502,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I22_A1BXV)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I9J_A1B89.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "f1c1ac91ef8a33cef0007414840f16a6482cfe4cfe77252a094e3af8941dfc65",
+      "bytes": 2928,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I9J_A1B89)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I9K_A1B88.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "5b461e655ca8ddf26f2dbb5f3fa0037a63369a6fff714435fdfabd4f3096ef41",
+      "bytes": 3012,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I9K_A1B88)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I9L_A1B87.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "5d1290c141976cd19fdc32d0dddcbf7436371480cad33c132f2b8793c906fa29",
+      "bytes": 3012,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I9L_A1B87)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I9M_A1B86.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "3b4fa193b136bd7236bc0404f5a9c272e13a107927df5bdec482a0f51c975d0b",
+      "bytes": 3019,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I9M_A1B86)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I9N_A1B85.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "fe194cc3a755f0df74ef3bb7b25a94715efdb457c203580303aa8e66bb420056",
+      "bytes": 2685,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I9N_A1B85)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I9O_A1B9O.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "0a3e42829c1cefc91b12db30fa961f12311bc2db5e6b8b91b54d618017a02685",
+      "bytes": 2423,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I9O_A1B9O)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I9P_A1B9N.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "d1323fbefd71b0e2611a477ddda5d273f4e1e22db62b1186a0010bf28182574a",
+      "bytes": 2425,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I9P_A1B9N)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I9Q_A1B9L.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "c1ba6ae878e7ce0a96ba0f598486ad0ea2560c9887193ee291ed20ddcc6e10e6",
+      "bytes": 2441,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I9Q_A1B9L)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I9R_A1B9M.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "c03c5b23d52bad48c0cdab6e6a8c5bb739106cde7cdefadc1ccb54bc90953119",
+      "bytes": 2781,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I9R_A1B9M)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I9S_A1B9C.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "6c9a44e2321942c44743775d5dd3498bac2d99093df88a6e775f10f27ebcc01c",
+      "bytes": 2353,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I9S_A1B9C)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I9T_A1B9D.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "1b6a35d4c3ceb9179257d34d2773e57f6cd64b2eb25b15b78fa1f1f8dc330793",
+      "bytes": 2434,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I9T_A1B9D)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I9U_A1B9E.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "ee964d080315ae1d2e4950756d2c0c5d853376641a1df1ef9e5d6cf279462d84",
+      "bytes": 2864,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I9U_A1B9E)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I9V_A1B9G.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "40af7f70cd902537f7923a20ab02ecfd8a256c753eddfd851ddba17eeedb7243",
+      "bytes": 2521,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I9V_A1B9G)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I9W_A1B9F.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "4aaa9544def4326e82d09522d13643c28cfb45c4cd73b618d9cf4039e0e906cc",
+      "bytes": 2352,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I9W_A1B9F)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I9X_A1B8Q.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "6e444327dc0ea8bcc6814ce6204676fc6ad7c303aeaf0dbd2212610d8d4803cd",
+      "bytes": 2352,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I9X_A1B8Q)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I9Y_A1B8P.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "3c64f68c590587e7de3921f39d930f9aca60b1d4c77067dc3c13ebb998cf150e",
+      "bytes": 3468,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I9Y_A1B8P)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7I9Z_A1B8O.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "c2fbb83a9fe6ae0a77e0bde078b563f8386a78881a5a952b2c0f7f15b8258499",
+      "bytes": 2698,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7I9Z_A1B8O)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IA0_A1B8N.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "bd93e870328a17b8f879677d6516ac3176912615e54e0689114535c894654d39",
+      "bytes": 2263,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IA0_A1B8N)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IA1_A1B8K.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "c930539deea30af7d46da6de2d290486e851554cc9ae83ccd11937c8ae33f7f5",
+      "bytes": 2266,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IA1_A1B8K)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IA2_A1B8J.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "aaf9b2460ebb9c38c76d40c223a1abfcc2635cba89e8a7a19a61eb78c54e9207",
+      "bytes": 2352,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IA2_A1B8J)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IA3_A1B8I.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "4d55235909ff7d622bdd86bbd1aeb7dca80291187d5ff13559beca6a3dc8e9ab",
+      "bytes": 2252,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IA3_A1B8I)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IA4_A1B8H.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "bafa87e9b74116cadd0f280cf63139fe20cad59a7e05bc1c6a725e6688fc3d84",
+      "bytes": 2266,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IA4_A1B8H)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IA5_A1B8M.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "fb2ec35b90c4b84e1621924594f3ce0ce80f3578c7d82809defec47a38c9d8fd",
+      "bytes": 2522,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IA5_A1B8M)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IA6_A1B8L.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "487f2836e2b8317421e8371d5ac9ce9f5d71bf55b4801e838abd7a2758f9372c",
+      "bytes": 2337,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IA6_A1B8L)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IA7_A1B8W.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "0764c413fa8ce4e0d95d028e2e6d64f7e310efe11749d18547439fb36dd6bd96",
+      "bytes": 2443,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IA7_A1B8W)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IA8_A1B8V.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "92e45f07edccd3c05c2c350b55aa22a8f1a0cd386f047e8e748033f3c50b17f4",
+      "bytes": 2349,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IA8_A1B8V)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IA9_A1B8U.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "d2dfcdf6ea2a3b111d26d95c207477aeade1ef549531aeeb7fecf25b5164d554",
+      "bytes": 2349,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IA9_A1B8U)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAA_A1B8T.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "e548153dfbb15f3621a43daf1425759c70cc3341307cc07de2709275441ff64f",
+      "bytes": 3046,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAA_A1B8T)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAB_A1B8S.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "6ce1411288d0b9bcb13b515a629b72a01eb1e129cb98d80d2758d6da201e33e6",
+      "bytes": 2519,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAB_A1B8S)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAC_A1B8R.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "3043683567e9c1907e4325159fa8cdf2f53af5e95a05951dabec8c125e58601f",
+      "bytes": 2608,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAC_A1B8R)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAD_A1B9I.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "8463c74493106622fcdda643dbd030b1e6b6f8b013ed12c010f0e08b50a0294a",
+      "bytes": 2439,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAD_A1B9I)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAE_A1B9J.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "e372325c3790cca8d08cad5f876a566bd2edececd60feff2bdc0e2881b53b1d5",
+      "bytes": 2356,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAE_A1B9J)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAF_A1B9K.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "f70aa4953d7d717e34a2e217144e7e7420d36f543afecf914c32bc9dac50b357",
+      "bytes": 2865,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAF_A1B9K)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAG_A1B9B.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "d28f9448d2645703ce3b241b0837a271ddf0441a7329c4771f0404c511e7311c",
+      "bytes": 2779,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAG_A1B9B)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAH_A1B84.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "de4b1367c98dfce7ab0806b3e56698f3e61aa5ddd26f1fc50c6284fd9396c5ef",
+      "bytes": 2435,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAH_A1B84)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAI_A1B83.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "1e8000caade1a99bbec917965de29d6fd846729ed37705ec3884f808247fc12c",
+      "bytes": 2263,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAI_A1B83)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAJ_A1B82.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "184dd1e840bcef88c6072450c12d41b743633e2e73bdbb7461c74ce5698bb7a5",
+      "bytes": 2353,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAJ_A1B82)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAK_A1B81.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "302658e7284ab138c7577ddb630c81a83f7f39813289226480468858aaec9052",
+      "bytes": 2263,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAK_A1B81)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAL_A1B80.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "f6432e179acec983e22ce5f86ce11fd0537db2cc880b7b5af409552924f48858",
+      "bytes": 3474,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAL_A1B80)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAM_A1B8Z.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "0cd97009f5d3236593dca6e8091ee6c9527b9ea5456922ab68a4c0eb255fbc27",
+      "bytes": 2519,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAM_A1B8Z)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAN_A1B8Y.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "3bb10f7bdb750b9d8e4b29cbbec77c711fb2301607fa43e827bf2c95f1530309",
+      "bytes": 2441,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAN_A1B8Y)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAO_A1B8X.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "349f28d370c8c6338cf6f92e9d73343867e1d4ab7b34f20baaa6d1aefa1be53a",
+      "bytes": 3130,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAO_A1B8X)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAP_A1B9A.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "4b4d1c8e47b38b5413ffb601621306b688ddcbda31b476a3b9a14b9ae0842e9b",
+      "bytes": 2618,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAP_A1B9A)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAQ_A1CD2.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "e57f08fd267ae7090fe01250bbd639ed62209ffa1f99c1bce7108ad9b54901ea",
+      "bytes": 1567,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAQ_A1CD2)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAR_A1CD1.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "bf358f90b671d9e1705abcc08ab07b6a826f1b74c59cfb0a1f6bf891ccaf5c8d",
+      "bytes": 1207,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAR_A1CD1)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAS_A1CD0.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "8b2c626c07e84898a7b82b4d0b447578db578d9d1d9340264a16fccc4a606ba3",
+      "bytes": 1210,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAS_A1CD0)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAT_A1CDM.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "3dc0e61843c0a7489e29ad6eaf431ac1927166afed908a70cbfaaa6125e6e12c",
+      "bytes": 1393,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAT_A1CDM)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAU_A1CDZ.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "993ecb74802d18a30516be624ec12fb9537d102552174e8f02c1bf869ff3c7e9",
+      "bytes": 1461,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAU_A1CDZ)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAV_A1CDY.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "6e9dce6cc3f86169cfc072188a87e9d8396aab1f0c198728ccd70deedfef4d10",
+      "bytes": 1123,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAV_A1CDY)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAW_WQY.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "0e1dc740aca046ce0cbeb447cb9216fd793a5ba0d9a38110209e844e4e69634b",
+      "bytes": 1469,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAW_WQY)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAX_A1CDX.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "aba1d46f7df57216a790e2a8550f02d708619d1779d6c28b2d7756afa68a16df",
+      "bytes": 1296,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAX_A1CDX)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IAZ_A1CDV.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "d26ad72da3cb5e537894e848c462cf80699510ca741d49f442a14acd9f8f93df",
+      "bytes": 1380,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IAZ_A1CDV)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7IB1_A1CDT.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "cb926a0ab9b5c0a9b9dffeb689462402bf02924af17c1ea98b24dcbebd9f417b",
+      "bytes": 1377,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7IB1_A1CDT)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7O2M_UZZ.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "b4004d92cf3b4244910f47445ab7df2f0b6a4d8e996d98b842fd649840614d8d",
+      "bytes": 4703,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7O2M_UZZ)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7VLG_7PZ.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "ffb7bdc77b14d03be3330097c2723f82f03c83b4b9ca2012509cd352daa728c3",
+      "bytes": 4536,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7VLG_7PZ)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7VLH_7Q3.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "963bf8aecf58af73ac363b041f0fa562b733c9ebb25c4c8e8d716eeadc9da69f",
+      "bytes": 4010,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7VLH_7Q3)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7VLI_7QG.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "cdb0c3286d5aa602e6382382375cda892b09f6269c617cf8a4e0d862fa80d89b",
+      "bytes": 4093,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7VLI_7QG)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7VXX_PBZ.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "a87fce6bafb68cccb8eff1548e1a3eff3e626eaf4d79470e4743e5e73a314c55",
+      "bytes": 1314,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7VXX_PBZ)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7ZLC_IXU.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "0020d9c1fbf3f931925da5b009ef1e25d844959d418880546da4bac0574e4da4",
+      "bytes": 3144,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7ZLC_IXU)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7ZLD_IY3.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "4c5c4debf9778222a801a571aa17c1a0447f027a4e1a0403a9087f7902533ba2",
+      "bytes": 4008,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7ZLD_IY3)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7ZMI_IXJ.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "cbdd4ccae2966c41dbefef0f3893f6b4d09dc838e26588aa57fbe7165136d8a4",
+      "bytes": 3838,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7ZMI_IXJ)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7ZNO_JQI.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "fc7d8b4b038ca481543535eec446ae56a5a9b65dae618b0ead152b424244ce7f",
+      "bytes": 3334,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7ZNO_JQI)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7ZPD_JVC.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "0d4d0a2501b04205eb42d339d9dc2a664738202bd1583af61d09d643a413bf31",
+      "bytes": 4630,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7ZPD_JVC)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7ZQ1_JVL.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "ab665c1e6990cf89da558ff3ef253cae2034d2056b848406dfe849da4dcd8fe4",
+      "bytes": 4730,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7ZQ1_JVL)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7ZQF_JW6.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "3f8353bde7b2ccc04b67c8122042c879094e8a99476dec4f99befc168691930d",
+      "bytes": 4632,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7ZQF_JW6)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7ZTM_JVU.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "bd4b0f8f7237d1636675d616db2e346344a896bf59bc848a514cf9ede39b4129",
+      "bytes": 5421,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7ZTM_JVU)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7ZUM_JN9.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "c48b9ef61c7d39364469262a889a05f3e7c139107aaae7d187645b83953951d6",
+      "bytes": 5340,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7ZUM_JN9)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7ZV4_IBW.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "1c4b2f5d4293595632b15bd4eefdb6941b63f9365b06e3a5416a9aecf1b6c936",
+      "bytes": 5240,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7ZV4_IBW)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7ZVV_4CF.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "85b247ad81ec9f0154131cca97db1527cc67a3989952af11a1db1a0f07a5e7fb",
+      "bytes": 1549,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7ZVV_4CF)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7ZVV_V7T.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "93602b346bfc92ccccafd0b92a31e88def5dbc5772e3439986356eca0617e6c3",
+      "bytes": 1451,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7ZVV_V7T)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7ZVV_ZAL.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "9ca33067cf45ed646d78555092223f4fa2ab1b532acf806f77b11b671c5c9cbc",
+      "bytes": 1379,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7ZVV_ZAL)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7ZW5_JG0.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "8dbb970e8f96893d509b1a68c7fb92e606b583b63e9b6d3a8b5ba3d2ab34277f",
+      "bytes": 4364,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7ZW5_JG0)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/7ZYS_KNR.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "20bb44f8410796e15ae29b494eb7651a703b39a7b740deb7582a72717cc16468",
+      "bytes": 4193,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (7ZYS_KNR)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/8A15_KPO.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "109471a1ef0ca5f7f3610b1c6bc7db70f2e52a0068ef8aa825485f9d640bc61c",
+      "bytes": 4811,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (8A15_KPO)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/9QS2_A1I9X.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "998b56f09923e87e7b19d28545669039272f076952be75072b882f95e3b0a39e",
+      "bytes": 1813,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (9QS2_A1I9X)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/9QSP_A1JAB.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "abc890d527157f16ec190ffa5731eb8b4a29196bbadecbc8c6729e095805de8d",
+      "bytes": 1461,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (9QSP_A1JAB)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/9RGF_A1JF3.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "9ccc2339854d6f63930704e7eb502b4449df9c27e34b27f52846953385009010",
+      "bytes": 2255,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (9RGF_A1JF3)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/9RGG_A1JF2.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "8ccaa9eef6bc261fad1dd9233d9ffa5fc2018b300f150c028a79304370c20fd5",
+      "bytes": 2504,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (9RGG_A1JF2)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/9RM4_A1JHM.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "d350acafb8217e173598737faa5c7afa23c6caed466f22c9c9b5aa172e0da8d5",
+      "bytes": 2756,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (9RM4_A1JHM)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/9RM6_A1JHN.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "d51cf4d360af6f0c2c089908fbaeaf320890ed170e3b092a92a309c61fdbc350",
+      "bytes": 2353,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (9RM6_A1JHN)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/aligned_s1_ligands/9RM7_A1JHL.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "67018ec5b90f7f8644a2c8d8d3e1731f26fc892fa277a8600e2819d3455629ec",
+      "bytes": 2936,
+      "description": "7H2O-aligned clean S1 orthosteric holo ligand template (9RM7_A1JHL)."
+    },
+    {
+      "stage": "03",
+      "rule": "categorize_mmcifs",
+      "path": "data/holo_library/mmcif_categorized/CATALOG.csv",
+      "storage_class": "git_tracked",
+      "sha256": "17c726e0a4a7e09c1bc9cc23ea16277fc12f54a984e5bcda1307a0c528cab309",
+      "bytes": 70263,
+      "description": "243-row categorization catalog of ZIKV and flavivirus mmCIFs by site and SG."
+    },
+    {
+      "stage": "03",
+      "rule": "standardize_receptors",
+      "path": "data/holo_library/p4322_154_lddt_lp_rank.csv",
+      "storage_class": "git_tracked",
+      "sha256": "8fbcdc291a9ddeb9f55794521bcc81f219010f7eac46e2b66e34e4e5ffac2459",
+      "bytes": 36859,
+      "description": "154 standardized closed WT P4_3 2 2 receptors ranked by LOO LDDT-LP."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/p4322_symmetry_wall.json",
+      "storage_class": "git_tracked",
+      "sha256": "ed2cfc282bc348c7248c00012f8633b14ed618cf4aff85282cb88924b75e5653",
+      "bytes": 7095,
+      "description": "Metadata and contact provenance JSON for the untrimmed P4_3 2 2 symmetry wall."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/p4322_symmetry_wall.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "a792a199508bf595c228011093651cfa92f46864958b4d182babbd58f32bce35",
+      "bytes": 7209,
+      "description": "Untrimmed 84-atom P4_3 2 2 crystallographic symmetry-mate pocket wall PDB."
+    },
+    {
+      "stage": "03",
+      "rule": "standardize_receptors",
+      "path": "data/holo_library/p4322_symmetry_wall_trimmed80.json",
+      "storage_class": "git_tracked",
+      "sha256": "ef59aeb906806d2c8853a506529e7e56b31d9898fe9529177b0efba1f4cee47c",
+      "bytes": 9141,
+      "description": "Metadata JSON companion to the trimmed 80-atom P4_3 2 2 symmetry wall."
+    },
+    {
+      "stage": "03",
+      "rule": "standardize_receptors",
+      "path": "data/holo_library/p4322_symmetry_wall_trimmed80.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "9c849172f998e1ac0ddeb51deb035499c1d2b72b05797597251a8ac18555f097",
+      "bytes": 6804,
+      "description": "Trimmed 80-atom P4_3 2 2 symmetry wall (D:GLU66 stripped; 0/154 clashes)."
+    },
+    {
+      "stage": "03",
+      "rule": "standardize_receptors",
+      "path": "data/holo_library/receptor_standardization_telemetry.json",
+      "storage_class": "git_tracked",
+      "sha256": "89cd54311c28e46d1c944198e2bf5ba49e6a61453b043bb033834cef862e5d33",
+      "bytes": 47925,
+      "description": "Full 154-receptor standardization, 29HN parity, and symmetry-wall QC telemetry."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/receptors/7H1T.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "6cddf565b055194d63c01124dadf478b1fc0e3954528f770f98ffcd96551f408",
+      "bytes": 119880,
+      "description": "5-state P4_3 2 2 reference holo receptor PDB (7H1T)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/receptors/7H26.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "523c272e6c8d5089d7f8e2479ac0c1a77bb6536183a33326d68b52389f08aa6e",
+      "bytes": 119880,
+      "description": "5-state P4_3 2 2 reference holo receptor PDB (7H26)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/receptors/7H2O.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "b3c8a391501b36ddde2c43a63b916e34e1a92d789b9ca501f4365fb4bde4f9d1",
+      "bytes": 119880,
+      "description": "5-state P4_3 2 2 reference holo receptor PDB (7H2O)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/receptors/7IA8.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "35ddec979874b83f058d8e2daec3f14697d1a5a3b21a27d7a9c43a91a235941d",
+      "bytes": 119880,
+      "description": "5-state P4_3 2 2 reference holo receptor PDB (7IA8)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/receptors/7ZLC.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "67167819f9c2e64d9d25547826ec9c36f1d2e1c8b5efca266ec88768b52ad200",
+      "bytes": 119880,
+      "description": "5-state P4_3 2 2 reference holo receptor PDB (7ZLC)."
+    },
+    {
+      "stage": "03",
+      "rule": "standardize_receptors",
+      "path": "data/holo_library/receptors_154/7H1J.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "d181b182d7e3e8de48806bc61b1a166fb6b75ae3fe640abc4087c7bf3a489098",
+      "bytes": 119799,
+      "description": "Selectively git-tracked standardized 195-aa P4_3 2 2 receptor PDB (7H1J)."
+    },
+    {
+      "stage": "03",
+      "rule": "standardize_receptors",
+      "path": "data/holo_library/receptors_154/7H1T.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "7856661d961bd1eaf42642bad1511c241defef94cf2be7f8e35232d131b46205",
+      "bytes": 119799,
+      "description": "Selectively git-tracked standardized 195-aa P4_3 2 2 receptor PDB (7H1T)."
+    },
+    {
+      "stage": "03",
+      "rule": "standardize_receptors",
+      "path": "data/holo_library/receptors_154/7H26.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "b23e7d2e59da9e4fde65fd7ef44654ec247d9684100cb47db909b0be509b6a21",
+      "bytes": 119799,
+      "description": "Selectively git-tracked standardized 195-aa P4_3 2 2 receptor PDB (7H26)."
+    },
+    {
+      "stage": "03",
+      "rule": "standardize_receptors",
+      "path": "data/holo_library/receptors_154/7H28.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "aa80f1791021c041edd976e6e900cabc94a844ebf8bb10a625d2cea49ba2e24c",
+      "bytes": 119799,
+      "description": "Selectively git-tracked standardized 195-aa P4_3 2 2 receptor PDB (7H28)."
+    },
+    {
+      "stage": "03",
+      "rule": "standardize_receptors",
+      "path": "data/holo_library/receptors_154/7H2O.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "cb6d8e4f6ac90822ef1114b3c08f2a44a1f13def70b8e0a3704f1666d55bbfc7",
+      "bytes": 119799,
+      "description": "Selectively git-tracked standardized 195-aa P4_3 2 2 receptor PDB (7H2O)."
+    },
+    {
+      "stage": "03",
+      "rule": "standardize_receptors",
+      "path": "data/holo_library/receptors_154/7H2R.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "0ff1c9123233ce974f144b38e043be1006664cc4f7ab3be3697c81a44d3eb473",
+      "bytes": 119799,
+      "description": "Selectively git-tracked standardized 195-aa P4_3 2 2 receptor PDB (7H2R)."
+    },
+    {
+      "stage": "03",
+      "rule": "standardize_receptors",
+      "path": "data/holo_library/receptors_154/7HOL.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "88736ab7037677e5fc5c6ca89dc3faa23ca0d358c84b17d5666dfae1d2ba4251",
+      "bytes": 119799,
+      "description": "Selectively git-tracked standardized 195-aa P4_3 2 2 receptor PDB (7HOL)."
+    },
+    {
+      "stage": "03",
+      "rule": "standardize_receptors",
+      "path": "data/holo_library/receptors_154/7I9N.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "98e210a27754e9ea370258ad2cb9402bfe057ce5d12cfb869c39364970192137",
+      "bytes": 119799,
+      "description": "Selectively git-tracked standardized 195-aa P4_3 2 2 receptor PDB (7I9N)."
+    },
+    {
+      "stage": "03",
+      "rule": "standardize_receptors",
+      "path": "data/holo_library/receptors_154/7IA8.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "77c4ae8675fdf9e725b8455508b2bde18ebf9e9c799a23acf9d50b4ba9d5b72c",
+      "bytes": 119799,
+      "description": "Selectively git-tracked standardized 195-aa P4_3 2 2 receptor PDB (7IA8)."
+    },
+    {
+      "stage": "03",
+      "rule": "standardize_receptors",
+      "path": "data/holo_library/receptors_154/7ZLC.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "53a9f9f04abc7a441397f0dbda14e22aa9bcdc039853abec20157664a368ac8c",
+      "bytes": 119799,
+      "description": "Selectively git-tracked standardized 195-aa P4_3 2 2 receptor PDB (7ZLC)."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/s1_holo_catalog.csv",
+      "storage_class": "git_tracked",
+      "sha256": "7e3de198f720ce1a7ab35c6f3dcf3c430ec8d85b93d0fcc4defc5481cd601a4b",
+      "bytes": 51386,
+      "description": "Tabular catalog of 187 clean S1 orthosteric ZIKV holo templates in 7H2O frame."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/s1_holo_catalog.json",
+      "storage_class": "git_tracked",
+      "sha256": "19e5366f51b3e075b9e5a5d5d0396558369d4be83f1f39b1aea376dcabbe800c",
+      "bytes": 176001,
+      "description": "Structured JSON catalog of 187 clean S1 orthosteric ZIKV holo templates."
+    },
+    {
+      "stage": "03",
+      "rule": "build_holo_library",
+      "path": "data/holo_library/water_sites.json",
+      "storage_class": "git_tracked",
+      "sha256": "30bfa2f9d1a986820795658ae08aaea29fef2499e31f4da9d3be89a5cc55533f",
+      "bytes": 8587,
+      "description": "Canonical conserved crystallographic water site definitions in the 7H2O frame."
+    },
+    {
+      "stage": "03",
+      "rule": "build_benchmark_142",
+      "path": "data/benchmark_142/{native_complexes,native_ligands,splits.json}",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Extracted native ZIKV-Bench-142 complex PDBs, native ligand SDFs, and base splits.json."
+    },
+    {
+      "stage": "03",
+      "rule": "categorize_mmcifs",
+      "path": "data/holo_library/mmcif_categorized/{apo,holo_*,non_protease,homologs_flavivirus}/**/*.cif.gz",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Categorized gzipped mmCIF symlink mirror (243 entries in CATALOG.csv, 31.96 MB target footprint; CATALOG.csv is git_tracked)."
+    },
+    {
+      "stage": "03",
+      "rule": "standardize_receptors",
+      "path": "data/holo_library/receptors_154/*.pdb (remaining 144)",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Remaining 144 standardized P4_3 2 2 receptors beyond the 10 git-tracked medoid/Track-1 PDBs (17.25 MB)."
+    },
+    {
+      "stage": "04",
+      "rule": "build_benchmark_splits",
+      "path": "data/benchmark_142/benchmark_splits.json",
+      "storage_class": "git_tracked",
+      "sha256": "396943d6b5ab487f9af20faad36c5c6715c2767d1cf1893970c745063c84373c",
+      "bytes": 215454,
+      "description": "Zero-leakage Crystal-LOO, Series-LOO, subgraph, and temporal Bench-142 splits."
+    },
+    {
+      "stage": "04",
+      "rule": "build_benchmark_splits",
+      "path": "data/benchmark_142/unseen17_manifest.csv",
+      "storage_class": "git_tracked",
+      "sha256": "b2c3d5ec04b5fe40d2177d99d89bc6c653e5d4522fa44f898d2aceaff4d48c3c",
+      "bytes": 6948,
+      "description": "Post-2025-06-30 temporal OOD manifest (17 clean S1 holos with mutation flags)."
+    },
+    {
+      "stage": "04",
+      "rule": "map_receptors",
+      "path": "data/holo_library/receptor_mapping_per_target.csv",
+      "storage_class": "git_tracked",
+      "sha256": "efe2a8c2d3e1f13b2a06fe9c8ca7cde700c98b13a30c4d7973be0997d340e3a0",
+      "bytes": 645320,
+      "description": "Per-target receptor-mapping telemetry (142 targets x 2 splits x 6 policies)."
+    },
+    {
+      "stage": "04",
+      "rule": "map_receptors",
+      "path": "data/holo_library/receptor_mapping_summary.json",
+      "storage_class": "git_tracked",
+      "sha256": "173448f57c294c028ff027de9c2a857345e810dfde34e6903b7a837494f8a549",
+      "bytes": 48416,
+      "description": "Zero-leakage receptor-mapping policy benchmark and Diagnostic D2 drift summary."
+    },
+    {
+      "stage": "04",
+      "rule": "build_compatibility_matrix",
+      "path": "data/triage/bench142_compatibility.csv",
+      "storage_class": "git_tracked",
+      "sha256": "2618899ed259ef5034cfe865eadaa6d70fe198a0a397b93a34d154570c71df2c",
+      "bytes": 132292,
+      "description": "ZIKV-Bench-142 per-target Crystal-LOO and Series-LOO compatibility (284 rows)."
+    },
+    {
+      "stage": "04",
+      "rule": "build_compatibility_matrix",
+      "path": "data/triage/blind400_starting_structure_map.csv",
+      "storage_class": "git_tracked",
+      "sha256": "2ae5fb15e34d9c0b3af4b35f65baca9c5c9ff489048156df11b9d64bfc7cd736",
+      "bytes": 216968,
+      "description": "Canonical Blind-400 routing map (122 Track-1 locked vs 278 co-fold unlocked)."
+    },
+    {
+      "stage": "04",
+      "rule": "build_triage",
+      "path": "data/triage/blind400_triage.csv",
+      "storage_class": "git_tracked",
+      "sha256": "21ecee7d7cc7f01cefd32eb5e2cfdff42a401fca64fa8b187cbcccd764ba8a0b",
+      "bytes": 159457,
+      "description": "Clean S1-only Blind-400 chemical triage table (tiers T1-T3/F1-F2 and anchors)."
+    },
+    {
+      "stage": "04",
+      "rule": "build_triage",
+      "path": "data/triage/blind400_triage.json",
+      "storage_class": "git_tracked",
+      "sha256": "0cca7c4b3449aeeba815b1475161f13d26c82f3de1bbbabd95cab2c756145b77",
+      "bytes": 2199329,
+      "description": "Detailed JSON output of clean S1-only Blind-400 triage and anchor provenance."
+    },
+    {
+      "stage": "04",
+      "rule": "build_compatibility_matrix",
+      "path": "data/triage/compatibility_matrix_summary.json",
+      "storage_class": "git_tracked",
+      "sha256": "32b5e41bd8dfb4e53e979571fef2fba00b5e35653a2de2dbb48a777896f84fd0",
+      "bytes": 30386,
+      "description": "Aggregate Stage-04 compatibility summary, LOO leakage audit, and digests."
+    },
+    {
+      "stage": "04",
+      "rule": "build_compatibility_matrix",
+      "path": "data/triage/compatibility_pair_telemetry.csv.gz",
+      "storage_class": "git_tracked",
+      "sha256": "f0b8b61f008b659922b94da35c401d366a95e243dee276f5c2f2425057a1a331",
+      "bytes": 479374,
+      "description": "Gzipped pairwise 3D compatibility telemetry across Bench-142 and Blind-400."
+    },
+    {
+      "stage": "04",
+      "rule": "audit_ligand_prep",
+      "path": "data/triage/ligand_prep_audit.json",
+      "storage_class": "git_tracked",
+      "sha256": "d70511ed8bc7fdadfc7cb394281b09200d7965aa176bbef588f6bcc81574ec75",
+      "bytes": 96293,
+      "description": "Diagnostic D1 serialization/PoseBusters audit and 542-ligand prep summary."
+    },
+    {
+      "stage": "04",
+      "rule": "audit_ligand_prep",
+      "path": "data/triage/ligand_prep_telemetry.csv",
+      "storage_class": "git_tracked",
+      "sha256": "58b8be02ce93918df86012c7a0de6e5c9c8a8fcb66a36a96a013b12da5e302c1",
+      "bytes": 152801,
+      "description": "542-ligand (Blind-400 + Bench-142) stereochemistry and pH 4.8 prep telemetry."
+    },
+    {
+      "stage": "05",
+      "rule": "prepare_waters_and_ensemble",
+      "path": "data/holo_library/five_state_ensemble_ablation.json",
+      "storage_class": "git_tracked",
+      "sha256": "18ede7e684a0c3d2ad7a100eec8801a38da9dbb770c6dc20161c3c2cf53e85af",
+      "bytes": 77962,
+      "description": "OST-2.12.0-exact 5-state P4_3 2 2 receptor ensemble ablation and bootstrap JSON."
+    },
+    {
+      "stage": "05",
+      "rule": "build_soak_shells",
+      "path": "data/holo_library/p4322_symwall_6span_capped.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "9de7fb38939840fb1762d8bf0d474d05183693a7e8997a34888c9df5e0c0ee44",
+      "bytes": 15571,
+      "description": "ACE/NME-capped 6-span P4_3 2 2 symmetry wall PDB for soak relaxation and gating."
+    },
+    {
+      "stage": "05",
+      "rule": "build_soak_shells",
+      "path": "data/holo_library/receptors_soak_ph48/7H1T.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "dad3cd0353eeed53d07b7b077d6376c79a4ccf05a08ca633e45d40fcef8cdcba",
+      "bytes": 267912,
+      "description": "Selectively git-tracked OpenMM pH 4.8 crystal-soak receptor shell PDB (7H1T)."
+    },
+    {
+      "stage": "05",
+      "rule": "build_soak_shells",
+      "path": "data/holo_library/receptors_soak_ph48/7H26.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "a024ec38f82e10b645b6c7aa518f3d8389fadbfa9a276aee47a6212508945485",
+      "bytes": 267912,
+      "description": "Selectively git-tracked OpenMM pH 4.8 crystal-soak receptor shell PDB (7H26)."
+    },
+    {
+      "stage": "05",
+      "rule": "build_soak_shells",
+      "path": "data/holo_library/receptors_soak_ph48/7H28.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "28d9819ca61963af8425f50eb16f9e2f822ad67bfa3e01692864a863b43f6c69",
+      "bytes": 267912,
+      "description": "Selectively git-tracked OpenMM pH 4.8 crystal-soak receptor shell PDB (7H28)."
+    },
+    {
+      "stage": "05",
+      "rule": "build_soak_shells",
+      "path": "data/holo_library/receptors_soak_ph48/7H2O.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "25dd345600881649b714214de6728547497450c4a7d8c62231ca7116185a7844",
+      "bytes": 267912,
+      "description": "Selectively git-tracked OpenMM pH 4.8 crystal-soak receptor shell PDB (7H2O)."
+    },
+    {
+      "stage": "05",
+      "rule": "build_soak_shells",
+      "path": "data/holo_library/receptors_soak_ph48/7I9N.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "28902890c223facecdf421ad1604e9fd54e6ab9066e475ac60414c525be265c5",
+      "bytes": 267912,
+      "description": "Selectively git-tracked OpenMM pH 4.8 crystal-soak receptor shell PDB (7I9N)."
+    },
+    {
+      "stage": "05",
+      "rule": "build_soak_shells",
+      "path": "data/holo_library/receptors_soak_ph48/7IA8.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "ab2569cd4e309c07a3f19c4b5568acf2a78f2f8250e7c2f0dfb9b4756a2caf67",
+      "bytes": 267912,
+      "description": "Selectively git-tracked OpenMM pH 4.8 crystal-soak receptor shell PDB (7IA8)."
+    },
+    {
+      "stage": "05",
+      "rule": "build_soak_shells",
+      "path": "data/holo_library/receptors_soak_ph48/7ZLC.pdb",
+      "storage_class": "git_tracked",
+      "sha256": "3af2ede4a0f1b007bb9e303678932f183cb6ad19dcde0efb6663646c0fed0a8d",
+      "bytes": 267912,
+      "description": "Selectively git-tracked OpenMM pH 4.8 crystal-soak receptor shell PDB (7ZLC)."
+    },
+    {
+      "stage": "05",
+      "rule": "prepare_waters_and_ensemble",
+      "path": "data/holo_library/water_manifest_154.json",
+      "storage_class": "git_tracked",
+      "sha256": "52f41d0c62545c451f8b33dae10d4b2c92c5b9f93cfe7d291cfe10a3328c8d42",
+      "bytes": 857038,
+      "description": "Geometry-gated Tier-1/Tier-2 crystallographic water manifest for 154 receptors."
+    },
+    {
+      "stage": "05",
+      "rule": "build_mscs_hotspots",
+      "path": "data/holo_library/zicpro_mscs_hotspots.json",
+      "storage_class": "git_tracked",
+      "sha256": "ae6a1527827e36a9113ed1ef7bd7671a7126ddb7498cf69948e4a9d08f4a3147",
+      "bytes": 201700,
+      "description": "131-DMSO (0-SO4) all-atom crystallographic MSCS hotspot map in the 7H2O frame."
+    },
+    {
+      "stage": "05",
+      "rule": "prepare_protomers",
+      "path": "data/triage/protomer_pairs_175.json",
+      "storage_class": "git_tracked",
+      "sha256": "79409f6cf7f3c56fa2c8f2099fd2550c0cc609baa8f20bf02b73921b1d032aab",
+      "bytes": 109674,
+      "description": "175 pKa-ambiguous Blind-400 protomer pairs with exact telemetry SHA-256 parity."
+    },
+    {
+      "stage": "05",
+      "rule": "prepare_protomers",
+      "path": "data/triage/ring_nh_tautomers_blind400.json",
+      "storage_class": "git_tracked",
+      "sha256": "d3e48333757b3b7944b11f4f19e686ff36a651a2407be9258f518fd479f9c645",
+      "bytes": 36823,
+      "description": "Blind-400 asymmetric neutral ring-NH tautomer table (82 pH 4.8 + 3 deprot)."
+    },
+    {
+      "stage": "05",
+      "rule": "prepare_protomers",
+      "path": "data/holo_library/receptors_prot_ph48/*.pdb",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Full 154 OpenMM pH 4.8 protonated Track-B receptor PDBs (35.99 MB)."
+    },
+    {
+      "stage": "05",
+      "rule": "build_soak_shells",
+      "path": "data/holo_library/receptors_soak_ph48/*.pdb (remaining 147)",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Remaining 147 pH 4.8 crystal-soak shell PDBs beyond the 7 git-tracked medoids+ref (39.38 MB)."
+    },
+    {
+      "stage": "06",
+      "rule": "build_track1_physics_trunk",
+      "path": "results/releases/track1_physics_trunk.zip",
+      "storage_class": "release_asset",
+      "sha256": "a9272c59fc0bb54034c201cce89ab10164e9078b1df08ebd0445dbc923a2f16f",
+      "bytes": 12283020,
+      "description": "Track-1 pure-physics cQM-IntCycle (GFN2-xTB+ALPB) 400-target frozen trunk archive."
+    },
+    {
+      "stage": "06",
+      "rule": "build_track1_physics_trunk",
+      "path": "data/interim/track1_physics/**",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Intermediate Track-1 GFN2-xTB+ALPB cutout and physics optimization scratch directory."
+    },
+    {
+      "stage": "06",
+      "rule": "verify_track1_physics_trunk",
+      "path": "logs/06_physics_trunk_verified.ok",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Stage-06 Track-1 physics trunk SHA-256 verification sentinel."
+    },
+    {
+      "stage": "06",
+      "rule": "build_track1_physics_trunk",
+      "path": "results/releases/track1_physics_trunk.telemetry.json",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Track-1 pure-physics build telemetry JSON emitted under mode=full_gpu."
+    },
+    {
+      "stage": "07",
+      "rule": "verify_cofold_chunks",
+      "path": "results/cofold_chunks/SHA256SUMS.txt",
+      "storage_class": "git_tracked",
+      "sha256": "18dead65e6e259cf2be69efcf25b0bb64ba6fe5f4217ae850b002fc4d6104f60",
+      "bytes": 3012,
+      "description": "Immutable SHA-256 ledger for all 6 dual-engine co-fold tarballs and manifests."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk00_analysis/chunk_inputs/chunk_00_of3.json",
+      "storage_class": "git_tracked",
+      "sha256": "c435c3b5dcd1911a0491e90456cac829cef20586dc46348534d76c6a1fa46460",
+      "bytes": 64402,
+      "description": "Dual-engine co-fold input specification JSON (chunk_00_of3.json) for chunk 00."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk00_analysis/chunk_inputs/chunk_00_protenix-update-msa.json",
+      "storage_class": "git_tracked",
+      "sha256": "67b366dbc28f820ed9726a98043329542af97357686b3d1ba20fe2dbabf7e8e5",
+      "bytes": 68363,
+      "description": "Dual-engine co-fold input specification JSON (chunk_00_protenix-update-msa.json) for chunk 00."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk00_analysis/chunk_inputs/chunk_00_protenix.json",
+      "storage_class": "git_tracked",
+      "sha256": "5dfa1be32b46b7ee9f0726e324cc0bb59cd3cce9695697099ce7a80dc9f337ab",
+      "bytes": 72875,
+      "description": "Dual-engine co-fold input specification JSON (chunk_00_protenix.json) for chunk 00."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk00_analysis/openfold3_runner.yml",
+      "storage_class": "git_tracked",
+      "sha256": "e19a1a2bfed90cb753da177dc9487402a214cb1b146c15da14ca850c3a5c3402",
+      "bytes": 260,
+      "description": "OpenFold3 runner YAML configuration for co-fold chunk 00."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk00_analysis/stage2_manifest.json",
+      "storage_class": "git_tracked",
+      "sha256": "94be0c5b4f1815eb3a5769cf7447afcbd4839a17a6ed25deaafa5dbf8d6e4d35",
+      "bytes": 1245,
+      "description": "SHA-256-pinned dual-engine co-fold chunk 00 execution manifest."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk00_analysis/stage2_targets_summary.csv",
+      "storage_class": "git_tracked",
+      "sha256": "3745ddd1deef2d81958a347611c68b7866a8c33eda2da239cdef1878c6c4d62c",
+      "bytes": 18436,
+      "description": "Per-target dual-engine co-fold summary table for chunk 00."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk00_analysis/telemetry/env_manifest.json",
+      "storage_class": "git_tracked",
+      "sha256": "2f80c98fac7d5e7a57dfb8a9105f1d18d54313fcf39698c335921e7f0a3abdcb",
+      "bytes": 1696,
+      "description": "SHA-256-pinned Colab runtime environment manifest for chunk 00."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk00_analysis/telemetry/preflight_report.json",
+      "storage_class": "git_tracked",
+      "sha256": "e7136d50035c5df5e3f28b5c3e29d23f94493a2427f3c682dd6b27b6c43be78e",
+      "bytes": 1084,
+      "description": "SHA-256-pinned GPU/MSA preflight verification report for chunk 00."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk00_analysis/telemetry/step_timings.json",
+      "storage_class": "git_tracked",
+      "sha256": "ca2608e6cb0005f854a0c62f14c157b415d4c0b452964597a14e26b52ff65885",
+      "bytes": 540,
+      "description": "Per-step wall-clock execution timings JSON for chunk 00."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk01_analysis/chunk_inputs/chunk_01_of3.json",
+      "storage_class": "git_tracked",
+      "sha256": "97204c9111a7a5048d9b50babb3e297f62182a4c5ab2751d8c53d7c02beca6c8",
+      "bytes": 64963,
+      "description": "Dual-engine co-fold input specification JSON (chunk_01_of3.json) for chunk 01."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk01_analysis/chunk_inputs/chunk_01_protenix-update-msa.json",
+      "storage_class": "git_tracked",
+      "sha256": "2bffc77087eb6b9fdfbf78189e788a557a591ee966ede6531733a75237f2cfa6",
+      "bytes": 68924,
+      "description": "Dual-engine co-fold input specification JSON (chunk_01_protenix-update-msa.json) for chunk 01."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk01_analysis/chunk_inputs/chunk_01_protenix.json",
+      "storage_class": "git_tracked",
+      "sha256": "d919401fbb7f369b599f12f234d2450e910b82d5581323b5920d07278fa0af6f",
+      "bytes": 73436,
+      "description": "Dual-engine co-fold input specification JSON (chunk_01_protenix.json) for chunk 01."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk01_analysis/openfold3_runner.yml",
+      "storage_class": "git_tracked",
+      "sha256": "e19a1a2bfed90cb753da177dc9487402a214cb1b146c15da14ca850c3a5c3402",
+      "bytes": 260,
+      "description": "OpenFold3 runner YAML configuration for co-fold chunk 01."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk01_analysis/stage2_manifest.json",
+      "storage_class": "git_tracked",
+      "sha256": "13e64858d68632ab7aa4f1376452b20512f7ae2b9ec57ffa6723b3e1291c6686",
+      "bytes": 1245,
+      "description": "SHA-256-pinned dual-engine co-fold chunk 01 execution manifest."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk01_analysis/stage2_targets_summary.csv",
+      "storage_class": "git_tracked",
+      "sha256": "fe935e077100a4986c3fb6f96766c63961611f8fb8c904eac73042540ca249ab",
+      "bytes": 18449,
+      "description": "Per-target dual-engine co-fold summary table for chunk 01."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk01_analysis/telemetry/env_manifest.json",
+      "storage_class": "git_tracked",
+      "sha256": "cbc91494fece8412cf1a2dcbaac60f3ea683593d85f6d5f3d2dc2f6923c563e7",
+      "bytes": 1633,
+      "description": "SHA-256-pinned Colab runtime environment manifest for chunk 01."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk01_analysis/telemetry/preflight_report.json",
+      "storage_class": "git_tracked",
+      "sha256": "70b620c882cf4b653688dc47b924c05544c7f7b8f068d67bcdc7334674fc480e",
+      "bytes": 1084,
+      "description": "SHA-256-pinned GPU/MSA preflight verification report for chunk 01."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk01_analysis/telemetry/step_timings.json",
+      "storage_class": "git_tracked",
+      "sha256": "0241bf04bc1f7067b339fdd4e9bddda867822ec1305075a4eb8ebec091329d95",
+      "bytes": 791,
+      "description": "Per-step wall-clock execution timings JSON for chunk 01."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk02_analysis/chunk_inputs/chunk_02_of3.json",
+      "storage_class": "git_tracked",
+      "sha256": "27fd9eeea6136283aac91ffa15080d7f3eff3127d2327fb45a6672941931e819",
+      "bytes": 65228,
+      "description": "Dual-engine co-fold input specification JSON (chunk_02_of3.json) for chunk 02."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk02_analysis/chunk_inputs/chunk_02_protenix-update-msa.json",
+      "storage_class": "git_tracked",
+      "sha256": "cf4063bf9b612facebfe0b9a6f26af59629aa88b2e4b09c3ee572270aeb0f4ff",
+      "bytes": 69189,
+      "description": "Dual-engine co-fold input specification JSON (chunk_02_protenix-update-msa.json) for chunk 02."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk02_analysis/chunk_inputs/chunk_02_protenix.json",
+      "storage_class": "git_tracked",
+      "sha256": "232726471e11aed2e2229d881be8019d829fced5e900f2a457beb092d2e443ea",
+      "bytes": 73701,
+      "description": "Dual-engine co-fold input specification JSON (chunk_02_protenix.json) for chunk 02."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk02_analysis/openfold3_runner.yml",
+      "storage_class": "git_tracked",
+      "sha256": "e19a1a2bfed90cb753da177dc9487402a214cb1b146c15da14ca850c3a5c3402",
+      "bytes": 260,
+      "description": "OpenFold3 runner YAML configuration for co-fold chunk 02."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk02_analysis/stage2_manifest.json",
+      "storage_class": "git_tracked",
+      "sha256": "89bb648217ce84b2c352f90d66fbe1234c255e5d50bc1507bdbcfde7c9d63b40",
+      "bytes": 1245,
+      "description": "SHA-256-pinned dual-engine co-fold chunk 02 execution manifest."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk02_analysis/stage2_targets_summary.csv",
+      "storage_class": "git_tracked",
+      "sha256": "0b37945b06b0ef99dd59282e8213c56e603a8ab7851b8dea63a0b452ebbf7111",
+      "bytes": 18345,
+      "description": "Per-target dual-engine co-fold summary table for chunk 02."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk02_analysis/telemetry/env_manifest.json",
+      "storage_class": "git_tracked",
+      "sha256": "54d5edccbca29fe08974d134691b11938be7dc953508ed6caa2a741ec8720104",
+      "bytes": 1741,
+      "description": "SHA-256-pinned Colab runtime environment manifest for chunk 02."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk02_analysis/telemetry/preflight_report.json",
+      "storage_class": "git_tracked",
+      "sha256": "06a0a6aad0160b70204aa65dc862f1ad337e6e70a47e8c75d5be55e5432186ee",
+      "bytes": 1084,
+      "description": "SHA-256-pinned GPU/MSA preflight verification report for chunk 02."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk02_analysis/telemetry/step_timings.json",
+      "storage_class": "git_tracked",
+      "sha256": "0bc38f0a0ba9996eec6a8dda300a870bc92bc63f3d965fd7a9ecbd8e5279d0ce",
+      "bytes": 792,
+      "description": "Per-step wall-clock execution timings JSON for chunk 02."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk03_analysis/chunk_inputs/chunk_03_of3.json",
+      "storage_class": "git_tracked",
+      "sha256": "57d59be9edf881e1bfb86436758d4e8ae9aebdfcf7dbd9f908909ae9d6be47c6",
+      "bytes": 65315,
+      "description": "Dual-engine co-fold input specification JSON (chunk_03_of3.json) for chunk 03."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk03_analysis/chunk_inputs/chunk_03_protenix-update-msa.json",
+      "storage_class": "git_tracked",
+      "sha256": "989af338fda13926e569165bb7cd942e23c023967a1398ba581b222191a58610",
+      "bytes": 69276,
+      "description": "Dual-engine co-fold input specification JSON (chunk_03_protenix-update-msa.json) for chunk 03."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk03_analysis/chunk_inputs/chunk_03_protenix.json",
+      "storage_class": "git_tracked",
+      "sha256": "1395af47313548e8c536b22270b8f29e308c787851cc10105d6c41a7c84d89c7",
+      "bytes": 73788,
+      "description": "Dual-engine co-fold input specification JSON (chunk_03_protenix.json) for chunk 03."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk03_analysis/openfold3_runner.yml",
+      "storage_class": "git_tracked",
+      "sha256": "e19a1a2bfed90cb753da177dc9487402a214cb1b146c15da14ca850c3a5c3402",
+      "bytes": 260,
+      "description": "OpenFold3 runner YAML configuration for co-fold chunk 03."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk03_analysis/stage2_manifest.json",
+      "storage_class": "git_tracked",
+      "sha256": "7e8cda0a72d6762fcd48ddc64b2e8d3b4aeb9247c34058e748b85e921c001b82",
+      "bytes": 1389,
+      "description": "SHA-256-pinned dual-engine co-fold chunk 03 execution manifest."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk03_analysis/stage2_targets_summary.csv",
+      "storage_class": "git_tracked",
+      "sha256": "c1e14140ef5c182e7ff1fbdf3f9ba0c05fa0e597e462a582654363c3d1c8dbae",
+      "bytes": 19956,
+      "description": "Per-target dual-engine co-fold summary table for chunk 03."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk03_analysis/telemetry/env_manifest.json",
+      "storage_class": "git_tracked",
+      "sha256": "6a55109883e0a9f32387d32fefb9d0185278ee8d2fef0dfa81ae25253d4b8239",
+      "bytes": 1634,
+      "description": "SHA-256-pinned Colab runtime environment manifest for chunk 03."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk03_analysis/telemetry/preflight_report.json",
+      "storage_class": "git_tracked",
+      "sha256": "c6960765057ea21be345fbcfd1ee148e09f8b1b78c87819f9577a7aae131ec32",
+      "bytes": 1084,
+      "description": "SHA-256-pinned GPU/MSA preflight verification report for chunk 03."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk03_analysis/telemetry/step_timings.json",
+      "storage_class": "git_tracked",
+      "sha256": "2888e50f0a262febc32c45052d17aee933e705b737f55b348ae8455f7ad44007",
+      "bytes": 800,
+      "description": "Per-step wall-clock execution timings JSON for chunk 03."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk04_analysis/chunk_inputs/chunk_04_of3.json",
+      "storage_class": "git_tracked",
+      "sha256": "dcd193d65fc7c16f68292e30f1209534fa2134c2adf45c8ee0d92258198b1a08",
+      "bytes": 64949,
+      "description": "Dual-engine co-fold input specification JSON (chunk_04_of3.json) for chunk 04."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk04_analysis/chunk_inputs/chunk_04_protenix-update-msa.json",
+      "storage_class": "git_tracked",
+      "sha256": "d002ed8ff910d2198adcaf81c9accc106df37b6fe0879b557b64605a43b80c0c",
+      "bytes": 68910,
+      "description": "Dual-engine co-fold input specification JSON (chunk_04_protenix-update-msa.json) for chunk 04."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk04_analysis/chunk_inputs/chunk_04_protenix.json",
+      "storage_class": "git_tracked",
+      "sha256": "f504d5299a45760334eb30e62c6b2e77b2d6a471e566fd55175f397ba5e9ca38",
+      "bytes": 73422,
+      "description": "Dual-engine co-fold input specification JSON (chunk_04_protenix.json) for chunk 04."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk04_analysis/openfold3_runner.yml",
+      "storage_class": "git_tracked",
+      "sha256": "e19a1a2bfed90cb753da177dc9487402a214cb1b146c15da14ca850c3a5c3402",
+      "bytes": 260,
+      "description": "OpenFold3 runner YAML configuration for co-fold chunk 04."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk04_analysis/stage2_manifest.json",
+      "storage_class": "git_tracked",
+      "sha256": "2c226166aca100e4147c3ec79995179febaba7b0df1abd7aced7d5b1a42c521c",
+      "bytes": 1388,
+      "description": "SHA-256-pinned dual-engine co-fold chunk 04 execution manifest."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk04_analysis/stage2_targets_summary.csv",
+      "storage_class": "git_tracked",
+      "sha256": "82cc6652e321de743214d568ee874ad55d2528dd7993d1c92d4593be3a5fe772",
+      "bytes": 20525,
+      "description": "Per-target dual-engine co-fold summary table for chunk 04."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk04_analysis/telemetry/env_manifest.json",
+      "storage_class": "git_tracked",
+      "sha256": "50c216b304a479c2f501297303bed0c07532f72e65e9d170dbfb14adf72ade56",
+      "bytes": 1632,
+      "description": "SHA-256-pinned Colab runtime environment manifest for chunk 04."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk04_analysis/telemetry/preflight_report.json",
+      "storage_class": "git_tracked",
+      "sha256": "02dd164af9edce68d3138c31b9aa6f0e5697fa8493062cf83e01e855e5534b9a",
+      "bytes": 1084,
+      "description": "SHA-256-pinned GPU/MSA preflight verification report for chunk 04."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk04_analysis/telemetry/step_timings.json",
+      "storage_class": "git_tracked",
+      "sha256": "4443758f72b40fff08b9613116f2c5cb9b9a7df7746cdb764423c0f598286c7d",
+      "bytes": 800,
+      "description": "Per-step wall-clock execution timings JSON for chunk 04."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk05_analysis/chunk_inputs/chunk_05_of3.json",
+      "storage_class": "git_tracked",
+      "sha256": "4acc7ae8fc65f0e167dba5a93249fa04d822fcfe144f59c4aed9dc72bc240f91",
+      "bytes": 59374,
+      "description": "Dual-engine co-fold input specification JSON (chunk_05_of3.json) for chunk 05."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk05_analysis/chunk_inputs/chunk_05_protenix-update-msa.json",
+      "storage_class": "git_tracked",
+      "sha256": "b1ccbca7d5c7c8d4bc66139282889f09ea09ecb3812c28aad2d1e2181b7f2483",
+      "bytes": 62991,
+      "description": "Dual-engine co-fold input specification JSON (chunk_05_protenix-update-msa.json) for chunk 05."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk05_analysis/chunk_inputs/chunk_05_protenix.json",
+      "storage_class": "git_tracked",
+      "sha256": "53f852c615fb13aaa679ab1779dd97d9316b2e778dc435b8a8bbc42f8fc01a98",
+      "bytes": 67119,
+      "description": "Dual-engine co-fold input specification JSON (chunk_05_protenix.json) for chunk 05."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk05_analysis/openfold3_runner.yml",
+      "storage_class": "git_tracked",
+      "sha256": "e19a1a2bfed90cb753da177dc9487402a214cb1b146c15da14ca850c3a5c3402",
+      "bytes": 260,
+      "description": "OpenFold3 runner YAML configuration for co-fold chunk 05."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk05_analysis/stage2_manifest.json",
+      "storage_class": "git_tracked",
+      "sha256": "3e42d6d51020d8e46a68e3b2475088c0a89bfe55fdb0eccd0e641c583a7a4123",
+      "bytes": 1389,
+      "description": "SHA-256-pinned dual-engine co-fold chunk 05 execution manifest."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk05_analysis/stage2_targets_summary.csv",
+      "storage_class": "git_tracked",
+      "sha256": "609525b94c992fd9bce2e523ece73c1ca5af837d3005b66bbe61871cb20845f5",
+      "bytes": 18492,
+      "description": "Per-target dual-engine co-fold summary table for chunk 05."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk05_analysis/telemetry/env_manifest.json",
+      "storage_class": "git_tracked",
+      "sha256": "761cfbc5048806a6339179065d82b6d729e18c922163d6b21d4aa6844405fef7",
+      "bytes": 1633,
+      "description": "SHA-256-pinned Colab runtime environment manifest for chunk 05."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk05_analysis/telemetry/preflight_report.json",
+      "storage_class": "git_tracked",
+      "sha256": "d11fb177f98f6ccecd1205ba05243c313cbbfef000708559484e92ed9bd9c89c",
+      "bytes": 1084,
+      "description": "SHA-256-pinned GPU/MSA preflight verification report for chunk 05."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk05_analysis/telemetry/step_timings.json",
+      "storage_class": "git_tracked",
+      "sha256": "d374a1e2f7afc8672c918e94e0e187d5271015f2f5ef2168e6b67e2cceabc237",
+      "bytes": 800,
+      "description": "Per-step wall-clock execution timings JSON for chunk 05."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/a5_merges_blind400_manifest.json",
+      "storage_class": "git_tracked",
+      "sha256": "bf06baa913dd0944b1c7cf7e50216f39f73be35f5e4606136ec86d9e7d7dd99b",
+      "bytes": 234263,
+      "description": "Manifest indexing all 81 crystallographic 2-fragment A5 merge SDFs on Blind-400."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_003_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "1a67581072b4c003819fe1dd8708ae730304dc8d74ad47411cd7c03c822da80e",
+      "bytes": 2343,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_003)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_004_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "32c7e8f49c8aebf8e0ded71c73e57272c4b48d098c878a8a8a33bc7f8922f452",
+      "bytes": 2260,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_004)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_010_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "803aea795945ab12618c098b3a451b78b02b9082217d190ec66d90c1907d7ccd",
+      "bytes": 2261,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_010)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_014_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "b304e74aa8cc04eb5db95869e27bcb4d2178a6db0ffc6f7b0ecb109d7723db33",
+      "bytes": 1404,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_014)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_021_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "db7f5e45311c45ba31ad69f9cc20200529220be49efd4115ed986c4cd231661c",
+      "bytes": 2165,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_021)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_025_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "135dcde37e85be5a78ea816bd21ccfde914b1fbf65d2501a7e29478f6b622e38",
+      "bytes": 1749,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_025)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_044_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "ae6c338701b76fdc1ba39d6b7cfc2b300481af5752dbc5a70591a8c6b382bbc7",
+      "bytes": 1401,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_044)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_048_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "f760266fb478deaf1e0e9291f85e352a9909d7653ec50505741a421a261516d1",
+      "bytes": 1319,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_048)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_049_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "c9d183267c4cb6a589118bcaa52ecf6603dbaeb48513a7db1c916c060fbbb7b0",
+      "bytes": 1488,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_049)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_050_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "d96c15aac9cec8b4d2f82f5d8aaacbe2389ebfa974c46341ab7a986b66813c54",
+      "bytes": 1916,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_050)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_062_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "9ef335fc14f6c9ae88f5763f8b350c253ca371d4b85c17076ad2d205e597bbcc",
+      "bytes": 2426,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_062)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_073_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "f1d4403fbadeef1f2b21eece8bc9629d2a2edc258c71657cf980b9ebc8f71623",
+      "bytes": 2262,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_073)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_085_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "de9b6eaf26b791a057331a7cb8257ec7bd5d32dae382fb51b1c3f8613dbf6406",
+      "bytes": 2318,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_085)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_087_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "ad2336e13bace551304272a91f6529cb788dd473c6f47688f473bcf1e2aabb48",
+      "bytes": 2331,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_087)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_089_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "f8a0c151cae02cae2e64d28cc8123f7849c0049224b84113d8e36bfedf70fc2d",
+      "bytes": 2496,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_089)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_090_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "73b32f033ba6a0c94d2bf19fef38167504cd4dfe2214a34db6aef06cf2fc84ca",
+      "bytes": 2579,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_090)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_091_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "78bfe40e77107a44148545f460750016290a104f3883668fce23beadbac087d5",
+      "bytes": 2413,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_091)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_100_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "351a7ef7cc9d3593c81bc067571b5f59ec633d08983c4a93fb5ea56b2df7daec",
+      "bytes": 2579,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_100)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_106_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "38c60e80c2ef7bbc117243bc9d6f81f92330a69ee918dddd416bd85175815427",
+      "bytes": 2770,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_106)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_108_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "136a7ce2eb2617222507ed49ae4c6bfda5a0aa0ca6d65f6f1bd8895e4166dff6",
+      "bytes": 2591,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_108)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_109_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "e89437239bbdba855e1ceac8f64fe73752c83e9afd003ac882b94f4f66f29939",
+      "bytes": 2909,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_109)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_115_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "6611c53531066e669760ffc1ed374707adab7b1f8c74a54cd4bba3f36573abec",
+      "bytes": 2993,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_115)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_119_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "e818a683c29df2cfdd87cc8c9e63f1b0b482f29236c6c351d380a6e9e741f9b5",
+      "bytes": 2910,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_119)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_120_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "229d47cce61b40393144c92063774e5ca4905c6ad38b0d85de61a4d3954c5b99",
+      "bytes": 2497,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_120)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_122_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "80d7ac06e55a4a7b02c2b932157a856a33453cbb45b24a951b579bfc770c694a",
+      "bytes": 2399,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_122)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_125_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "eef42db01bcabed86d318ac92e47f591d8679881709470fd044d69facc93e24a",
+      "bytes": 2400,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_125)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_126_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "f1e5a61777cda2209bce0373af9be564ead98e3e6377b961c1e5a607c6e08410",
+      "bytes": 3076,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_126)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_131_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "9a35f3214a8c037f9e6b5c6e819c41298ba7881c9176c9191dd37b5b5b9104f6",
+      "bytes": 2992,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_131)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_132_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "d0c6cfbf8fb7ab955983829b5793e13db49c3ef9bfa7093cdcfbadf23b8bf8ab",
+      "bytes": 3173,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_132)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_136_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "e743f1676bd0065dd335aea2870b92f234e748a4fb56d66a06570818e55f71bc",
+      "bytes": 3089,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_136)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_139_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "912b4ac49aa56415e4229dbbda90e855fb9c12eb6835d7557057179c0a4d278e",
+      "bytes": 3090,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_139)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_147_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "333e4da65155556d228ca576698b1727dc7e23d9630ec51d96c643fa00d76a14",
+      "bytes": 2991,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_147)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_148_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "9a8da67f71fb018b94b40f3df56a644a0631e374cdcced8ed2bff3a602fc53ca",
+      "bytes": 2330,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_148)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_165_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "a27c5956f16a0b4193ab41fdfd6beea3f2962a7e69d3fe5958a3b30d97bd19f6",
+      "bytes": 2839,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_165)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_167_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "ff86846d21135443e4c4253f737435ffecc7e0088c927ddfb0e1cd3ade516e01",
+      "bytes": 2400,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_167)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_174_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "48a56fda52a5c393365da380c64a1693cc1f2b42a586fcdcea4019552f9bad52",
+      "bytes": 3174,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_174)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_179_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "6493559cc695fd71d6e1ab6071e8ba948fc07e0a81290f5c776d08f90a9c5b5f",
+      "bytes": 2483,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_179)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_182_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "00027fa76cdd94ea6f22c051e701c619b3c74433a1ceb4b426cf136e1042730f",
+      "bytes": 2495,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_182)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_192_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "e07a9423d158793656cbbb783a6723bb94445a556c0c5dab9cd633655b4fb1f5",
+      "bytes": 3185,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_192)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_193_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "053c0c9191c51ce4a5deea2c5f8d26d929a0755382b420512333f750ed7fbdd9",
+      "bytes": 2414,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_193)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_196_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "c710e25e27f25ab3066061f70d7892e754b128ff1402e1ce78926d9465e7cc14",
+      "bytes": 2260,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_196)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_198_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "d2e567eaccfb9c0404bf15650794f95ef5ff8036f95e8f6590247306e1efa718",
+      "bytes": 2426,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_198)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_202_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "cfdf2618646a52e9d469c28ecc2bb3d9da93ba0ecc0513f4dc52e3a5d2535bcd",
+      "bytes": 3019,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_202)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_208_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "3f0c99884bcbe1596c3b8111f1346308319a926ef42a355c002385b711955149",
+      "bytes": 2248,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_208)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_213_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "d0ea4fdeda4cc3f1804a3fb8745b331c1d0f2ecbced3507fc2120e677aab4646",
+      "bytes": 2427,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_213)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_215_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "2d99de0899b48a96a8d773c96efce9e09e2814617655f981155e7f0691cadce7",
+      "bytes": 2507,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_215)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_221_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "0deae268a14118eda76815637e198c81d1783b872ce4809f9ead63f8e84012ba",
+      "bytes": 2497,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_221)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_222_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "ff835e01ead593b2b34bc8ae09b1c2d6e0380e16a3365d798140a774d3685519",
+      "bytes": 2426,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_222)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_232_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "ba1fab3692dfd8a0c0aa9185c2f7d7f708fc0e5a34e0676a73f0a277c35f5c66",
+      "bytes": 2331,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_232)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_242_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "56277af9d72fdbf96ae51d75f07cd9e10225bc3ff393578671ca56b83254bcdd",
+      "bytes": 2232,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_242)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_259_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "659374b2d6df27d461b0ae9138741ce5e28cf1b8e6b6a141cd71920123dec15d",
+      "bytes": 2428,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_259)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_260_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "55981db3aa8c5828b5fe216675798637b834693279aa2d1141370d95388c3e86",
+      "bytes": 2426,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_260)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_262_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "9d1bdab5033989f00cc564be27e28ce4b55306a6258d1b27f3ed4869af945217",
+      "bytes": 2342,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_262)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_274_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "3dba6397fbd89daf87a8413878054b79f73f550e9284dc27804bcc4bba1b1176",
+      "bytes": 2673,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_274)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_275_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "bd9aa5d458749922135e4be5c7427636cd848ab5699e662b4cf1e4b3daccfb8e",
+      "bytes": 3021,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_275)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_280_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "27c75bfa026986d0a8b04d7fc1dfc8df8355fd95ee0e06d683d699880402a490",
+      "bytes": 2427,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_280)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_284_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "cb860cff440395a1dd66672482b856cef82de20dab516ede6bf625335b6b3e02",
+      "bytes": 2689,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_284)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_288_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "9f6afbd085117a15176bf86d01a9e869fbaa7544276b7141a826ced87ef11108",
+      "bytes": 2592,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_288)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_292_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "110e69da7e3cf3ae206f3ba483f9d6ca1c7faf0d5aeae7028707fbc58c189b63",
+      "bytes": 2164,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_292)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_294_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "a2e9bd7f7f479acf55aa5f392f7a77a196ef20b6590a9111464e6994c7852ac1",
+      "bytes": 2508,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_294)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_298_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "816dd7de8684854c34125e10256c75c31e320098e3f77e4e0f936f0fd5f4af79",
+      "bytes": 2427,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_298)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_303_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "5a7f4b239cc50167aa838d9b1cafc00a7d8ed447bcac3e43ba50d16629bb4fff",
+      "bytes": 2509,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_303)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_311_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "e23e452d43c53fd80c5fbceefd3817f38053f8f54e19500d94810dde97d31fd5",
+      "bytes": 2593,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_311)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_317_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "93a3dab9585eeb1c6671a7e4ffd71d08c74dcda9e6ab3258380fa2ebdd41c67f",
+      "bytes": 2427,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_317)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_319_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "5aad49f326b3bde6c30c1e72929526877d6557b560c856f3269793ebd8b67cc6",
+      "bytes": 1319,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_319)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_327_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "5da41d5053575e106791b495f4b93d6eac44aee7dab68a9aca661c4998dbf1de",
+      "bytes": 1487,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_327)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_331_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "1a6af8c7eb1d9a731965e4562533e55c130192468dc85f36ca6cfbc5e9450bfc",
+      "bytes": 1735,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_331)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_333_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "06b4d3ee246f2f535c9ddf9e89d2f48bfbe8f38f25721ecc1fa36513c3d46e1b",
+      "bytes": 1723,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_333)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_342_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "fa6db01551f211ad1abbd3eb00513e6f2aef92195c51502fdffc493d613a356b",
+      "bytes": 2855,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_342)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_343_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "68a078253fe6956e421a39cd8770675beea34e07359cf60f78d82099fddf13dd",
+      "bytes": 2425,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_343)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_344_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "684fa4f0eed2004495b67539b778c01329041f2d0c18f0c8af7b4a8648399368",
+      "bytes": 1307,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_344)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_346_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "50e1ddaa971473ee4c5f9bc2e46020afc5cadc320a86436095d74bdc5d7e6a06",
+      "bytes": 1321,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_346)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_347_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "90b82a20a00a8e53ed1ce5e1e340e6796a0e9fe2b56934a912be548af37b9136",
+      "bytes": 1403,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_347)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_348_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "5dda9e3878bd403207abdac6a8364ee2d97390bd7cdbcb4031965b77ec805679",
+      "bytes": 1736,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_348)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_349_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "b59797f299c7d01ab52123ffc6af99b8785a3bd9254f1386e7c08eae8052e7a0",
+      "bytes": 1568,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_349)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_353_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "d3574dffb32557d0350f55161d2b145b1b7a0dc914f5dc833bc206e606f91f0b",
+      "bytes": 1403,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_353)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_355_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "8d8d5a8762859e373c873d3b2761b39d71aa0a23e26b0c2f8f28b745e55f8447",
+      "bytes": 1901,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_355)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_361_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "94fb47e3954e4fe6f607d2a78c29eccd41ef495fe82506eb5d4425321428e1d3",
+      "bytes": 1556,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_361)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_374_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "6586ba449a8a86bc2900967774687d9a76e1461e5a9dea64b36ef0fd261445e3",
+      "bytes": 2343,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_374)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_389_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "fd47d06a36bafaa9d60d5ebaea77b02b3849dcdddfaebb8c0277a5ccf9ba5636",
+      "bytes": 3102,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_389)."
+    },
+    {
+      "stage": "07",
+      "rule": "build_fragment_merges",
+      "path": "results/poses/a5_merges_blind400/blind_challenge_391_a5.sdf",
+      "storage_class": "git_tracked",
+      "sha256": "0fa2ceba618a239818ee47a575a5255a641f6d77f674d88cbc55ec185bc7adba",
+      "bytes": 2592,
+      "description": "2-fragment crystallographic A5 tie-breaker merge candidate SDF (blind_challenge_391)."
+    },
+    {
+      "stage": "07",
+      "rule": "standalone_validate_batch0",
+      "path": "results/poses/batch0_cofold_validation.json",
+      "storage_class": "git_tracked",
+      "sha256": "55d57e4dec12dac231f044b3f5f45dfc135e75d41e1fe39a909204d578b316a9",
+      "bytes": 27942,
+      "description": "Post-cutoff Batch-0 (5 P4_3 2 2 crystals) co-fold validation produced by scripts/select_and_assemble.py --validate-batch0 and read by Stage-08 apply_hygiene_rules."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk00_analysis/ob1_stage2_chunk00_raw_cofold_outputs.tar.gz",
+      "storage_class": "release_asset",
+      "sha256": "db3766a15765c2dd11344b7c3926a77bee36f88dfbf02b61b9485e08f340dc2b",
+      "bytes": 43151683,
+      "description": "Dual-engine (Protenix-v1 + OpenFold3) raw co-fold CIF tarball for Chunk 00 (47 targets x 20 poses)."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk01_analysis/ob1_stage2_chunk01_raw_cofold_outputs.tar.gz",
+      "storage_class": "release_asset",
+      "sha256": "6fa79ea72ddfe0b64354139624166e8500e59e1119fb168f979e0210226b3b6d",
+      "bytes": 43450290,
+      "description": "Dual-engine (Protenix-v1 + OpenFold3) raw co-fold CIF tarball for Chunk 01 (47 targets x 20 poses)."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk02_analysis/ob1_stage2_chunk02_raw_cofold_outputs.tar.gz",
+      "storage_class": "release_asset",
+      "sha256": "ae4a5e419bff2de8933f7c972bd8ff96434572b6c23d768c71d27590ae732bbb",
+      "bytes": 43577731,
+      "description": "Dual-engine (Protenix-v1 + OpenFold3) raw co-fold CIF tarball for Chunk 02 (47 targets x 20 poses)."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk03_analysis/ob1_stage2_chunk03_raw_cofold_outputs.tar.gz",
+      "storage_class": "release_asset",
+      "sha256": "1d74b96596b4b0d26fae9b1420a98b83e5225b40d6fc1846abf1a2d79de67296",
+      "bytes": 43577851,
+      "description": "Dual-engine (Protenix-v1 + OpenFold3) raw co-fold CIF tarball for Chunk 03 (47 targets x 20 poses)."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk04_analysis/ob1_stage2_chunk04_raw_cofold_outputs.tar.gz",
+      "storage_class": "release_asset",
+      "sha256": "c1e2b767daf7c3d19fa6852a717aa4cb4eefbb701cc85a5688f69fa5e0d551ea",
+      "bytes": 43402030,
+      "description": "Dual-engine (Protenix-v1 + OpenFold3) raw co-fold CIF tarball for Chunk 04 (47 targets x 20 poses)."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk05_analysis/ob1_stage2_chunk05_raw_cofold_outputs.tar.gz",
+      "storage_class": "release_asset",
+      "sha256": "fca9582c903cae898c56cf09f841e4339a8f7874fbf2a5df02fe7c337ab6ab86",
+      "bytes": 39649998,
+      "description": "Dual-engine (Protenix-v1 + OpenFold3) raw co-fold CIF tarball for Chunk 05 (43 targets x 20 poses)."
+    },
+    {
+      "stage": "07",
+      "rule": "verify_cofold_chunks",
+      "path": "logs/07_cofold_chunks_verified.ok",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Stage-07 6-chunk dual-engine raw co-fold tarball SHA-256 verification sentinel."
+    },
+    {
+      "stage": "07",
+      "rule": "run_cofold_chunk",
+      "path": "results/cofold_chunks/ob1_stage2_chunk0{0..5}_analysis/{exported_pdbs/**,stage2_poses.csv,gpu_sys_metrics.jsonl}",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Optional Colab-side exported PDBs and GPU runtime logs (never read by Stage-08 replay)."
+    },
+    {
+      "stage": "08",
+      "rule": "build_submission",
+      "path": "results/releases/submission.telemetry.json",
+      "storage_class": "git_tracked",
+      "sha256": "dc0fcdb200daf950940a43ebeb57be7d28b8ab6b84d02df1d2afa4c45a23794b",
+      "bytes": 711046,
+      "description": "Canonical 400-target submission telemetry, 7 patches, and 4-way certification."
+    },
+    {
+      "stage": "08",
+      "rule": "assemble_base",
+      "path": "results/releases/base_assembly.zip",
+      "storage_class": "release_asset",
+      "sha256": "2eeebd3e9144550c325564008370b1c067013c27962b3028dacce31f55ce3dd4",
+      "bytes": 11904652,
+      "description": "Intermediate 400-target Stage-08 base assembly archive (CORE v2.2 + Hybrid cascade)."
+    },
+    {
+      "stage": "08",
+      "rule": "build_submission",
+      "path": "results/releases/submission.zip",
+      "storage_class": "release_asset",
+      "sha256": "730f804fb3f55df0946fe764bf98e893deb75f4ede63c3f4e6174609ac5e5b72",
+      "bytes": 11903553,
+      "description": "Final 400-target certified OpenBind Blind Challenge 1 submission archive (S10)."
+    },
+    {
+      "stage": "08",
+      "rule": "assemble_base",
+      "path": "results/releases/base_assembly.telemetry.json",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Intermediate 400-target Stage-08 base assembly telemetry JSON regenerated in replay."
+    },
+    {
+      "stage": "08",
+      "rule": "apply_hygiene_rules",
+      "path": "results/releases/hygiene_stage/hygiene_rules_ab.zip",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Intermediate Stage-08 hygiene Rules (a)+(b) archive regenerated during replay."
+    },
+    {
+      "stage": "08",
+      "rule": "apply_hygiene_rules",
+      "path": "results/releases/hygiene_stage/hygiene_rules_ab_summary.json",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Stage-08 hygiene Rules (a)+(b) diagnostic and Batch-0 regression summary JSON."
+    },
+    {
+      "stage": "09",
+      "rule": "manual_release_record",
+      "path": "results/audit/MODEL_PROVENANCE.json",
+      "storage_class": "git_tracked",
+      "sha256": "f5ec28dd840cbeda45eaefe5ec9468be1e5d687041bce42114e8509d5066e9ed",
+      "bytes": 13390,
+      "description": "Master release provenance manifest pinning weights, MSA digests, locks, and archives (curated Stage-09 audit record verified by tests)."
+    },
+    {
+      "stage": "09",
+      "rule": "manual_release_record",
+      "path": "results/audit/submission_leaderboard.json",
+      "storage_class": "git_tracked",
+      "sha256": "4d44b102110fcbbf1aa960caf5bec052f0cd11c1428eedb8c13d0b011d347cd4",
+      "bytes": 989,
+      "description": "Final Blind Challenge 1 public-200 leaderboard metrics for submission.zip (curated Stage-09 evaluation record)."
+    },
+    {
+      "stage": "09",
+      "rule": "verification_gate",
+      "path": "logs/09_verification_passed.ok",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Stage-09 archive certification, pytest suite, and static checks sentinel."
+    },
+    {
+      "stage": "10",
+      "rule": "extract_gnina_vina_loso_diagnostics",
+      "path": "results/audit/bench142_gnina_oof_report.json",
+      "storage_class": "git_tracked",
+      "sha256": "bca59b1457c3f167ca1712d0273ed8f56471fa63080d13771ef7d6d85940dd4b",
+      "bytes": 3027,
+      "description": "Strict Murcko-scaffold OOF validation of post-hoc CPU GNINA+Vina diagnostic GLMs on ZIKV-Bench-142 (AUROC 0.902, zero leaderboard access; strictly diagnostic)."
+    },
+    {
+      "stage": "10",
+      "rule": "run_pocket_prior_audit",
+      "path": "results/audit/blind400_pocket_prior.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "32df67424037583059ea9a54aff717b98badc24f0f943f9f7cc065afeeb7e362",
+      "bytes": 29961,
+      "description": "Per-target soft Tyr161/Asp129 posterior probabilities across Blind-400."
+    },
+    {
+      "stage": "10",
+      "rule": "run_prospective_risk_triage_audit",
+      "path": "results/audit/blind400_prospective_risk_manifest.json",
+      "storage_class": "git_tracked",
+      "sha256": "1169991c727b048863c988818db1492e84710ad59b7ecb492b80af7be4a12e4e",
+      "bytes": 14325,
+      "description": "Cryptographic pre-registration manifest and summary for the Blind-400 prospective failure-risk triage audit (leaderboard_file_accessed=0; strictly diagnostic)."
+    },
+    {
+      "stage": "10",
+      "rule": "run_prospective_risk_triage_audit",
+      "path": "results/audit/blind400_prospective_risk_triage.csv",
+      "storage_class": "git_tracked",
+      "sha256": "4919c89eb835389dfa2fdb5920457e200d4c1207bec399833bc9069c0d35c849",
+      "bytes": 156741,
+      "description": "Pre-registered zero-leaderboard prospective failure-risk triage table across all 400 Blind-400 complexes (GNINA+Vina post-hoc diagnostic + 5,520-CIF Track-2 LOSO)."
+    },
+    {
+      "stage": "10",
+      "rule": "run_pocket_prior_audit",
+      "path": "results/audit/pocket_prior_summary.json",
+      "storage_class": "git_tracked",
+      "sha256": "a77616e0aeb96b9c007a91a4595acbf99cd6147c53313fc4b22473332cbffa4d",
+      "bytes": 1033,
+      "description": "Pre-cutoff soft Tyr161/Asp129 receptor-state prior CV and Blind-400 summary."
+    },
+    {
+      "stage": "10",
+      "rule": "run_stage0_gate_audit",
+      "path": "results/audit/stage0_verdict.json",
+      "storage_class": "git_tracked",
+      "sha256": "dec52d0ee3f3a987b81c7f5c02f8843715a8caebdeb890e89ef3f7db9533ed68",
+      "bytes": 4751,
+      "description": "Opt-in GATE-001 Stage-0 falsification verdict confirming NO-GO for rescoring."
+    },
+    {
+      "stage": "10",
+      "rule": "run_stage0_gate_audit",
+      "path": "data/validation/unseen17/**",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Optional local post-cutoff Unseen-17 validation cache for Stage-10 GATE-001 runs."
+    },
+    {
+      "stage": "10",
+      "rule": "extract_gnina_vina_loso_diagnostics",
+      "path": "results/audit/risk_triage_cache/**",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Intermediate post-hoc GNINA+Vina feature Parquets, JSONL resume caches, and 5,520-CIF Track-2 LOSO diagnostic cache (strictly diagnostic, never candidate poses)."
+    },
+    {
+      "stage": "10",
+      "rule": "run_stage0_gate_audit",
+      "path": "results/releases/S8.zip",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Optional local Stage-10 GATE-001 historical baseline archive (not required for S10 replay)."
+    }
+  ]
+}

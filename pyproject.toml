@@ -1,0 +1,79 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "scienting-openbind1"
+version = "2026.12.15"
+description = "Reproducible workflows for OpenBind Blind Challenge 1 (ZIKV NS2B-NS3)."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.13"
+authors = [{ name = "Alex Maldonado", email = "alex@scient.ing" }]
+dependencies = [
+  "numpy>=1.26",
+  "polars>=1.12",
+  "pyarrow>=17.0",
+  "pydantic>=2.8",
+  "pyyaml>=6.0",
+  "typer>=0.12",
+  "zstandard>=0.23",
+]
+
+[project.optional-dependencies]
+validation = [
+  "MDAnalysis>=2.8",
+  "posebusters>=0.6.0",
+]
+physics = [
+  "scipy>=1.13",
+  "gemmi>=0.6.7",
+  "meeko>=0.8.0,<0.9",
+  "MDAnalysis>=2.8",
+  "posebusters>=0.6.0",
+]
+dev = [
+  "pytest>=9.0",
+  "ruff>=0.9",
+  "mypy>=1.13",
+  "pre-commit>=4.0",
+  "types-pyyaml>=6.0",
+]
+
+[project.scripts]
+scienting-openbind1 = "scienting.openbind1.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scienting"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "C4", "UP", "SIM", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["scienting"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+namespace_packages = true
+explicit_package_bases = true
+mypy_path = "src"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = [
+  "--strict-markers",
+  "--strict-config",
+  "--import-mode=importlib",
+  "-ra",
+  "-q",
+]
+xfail_strict = true

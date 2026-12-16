@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "n_holo_training_examples": 149,
+  "empirical_base_rates": {
+    "compact_t": 0.51678,
+    "expanded_t": 0.24161,
+    "compact_g-": 0.19463,
+    "expanded_g-": 0.04698
+  },
+  "leave_one_scaffold_out_cv": {
+    "n_examples": 149,
+    "n_unique_scaffolds": 114,
+    "quadrant_brier_model": 0.48414,
+    "quadrant_brier_null": 0.64708,
+    "tyr161_brier_model": 0.13303,
+    "tyr161_brier_null": 0.20935,
+    "asp129_brier_model": 0.16726,
+    "asp129_brier_null": 0.18705,
+    "quadrant_logloss_model": 0.93168,
+    "quadrant_logloss_null": 1.17734,
+    "mean_effective_neighbor_count": 1.49596
+  },
+  "blind400_summary": {
+    "n_targets": 400,
+    "modal_quadrant_counts": {
+      "compact_g-": 30,
+      "compact_t": 125,
+      "expanded_t": 245
+    },
+    "n_high_confidence_neff_ge_3": 117,
+    "mean_shannon_entropy_bits": 1.711
+  },
+  "cofold_pocket_audit": {
+    "submission_zip": "results/releases/submission.zip",
+    "n_audited": 400,
+    "n_discrepancies": 0,
+    "discrepancies": []
+  }
+}

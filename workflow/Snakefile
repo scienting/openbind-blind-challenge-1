@@ -1,0 +1,73 @@
+# SPDX-FileCopyrightText: 2026 Scienting
+# SPDX-License-Identifier: Apache-2.0
+"""Modular reproducible Snakemake workflow for OpenBind Blind Challenge 1.
+
+Usage:
+  # Dry-run exact CPU replay (default mode=replay):
+  pixi run -e dev snakemake -n --cores 12
+
+  # Execute exact CPU replay inside Apptainer containers:
+  snakemake --cores 12 --use-singularity --singularity-args "--bind $PWD"
+
+  # Dry-run or execute full end-to-end GPU pipeline from raw provsnap inputs:
+  pixi run -e dev snakemake -n --cores 12 --config mode=full_gpu
+  snakemake --cores 12 --resources gpu=1 --use-singularity \
+      --singularity-args "--nv --bind $PWD,/path/to/weights:/weights" \
+      --config mode=full_gpu
+
+Explicit-target Stage-02 Mol* visualization rules (mode=full_gpu only; not in rule all):
+  export_molstar_ensembles, export_molstar_pocket_features,
+  export_molstar_density, export_molstar_channels
+"""
+
+configfile: "config/workflow.yaml"
+
+MODE = config.get("mode", "replay")
+assert MODE in ("replay", "full_gpu"), f"Invalid mode={MODE!r}; expected 'replay' or 'full_gpu'"
+
+CORE_CPU_IMG = config["containers"]["core_cpu"]
+PHYSICS_SOAK_IMG = config["containers"]["physics_soak"]
+COFOLD_IMG = config["containers"]["cofold"]
+CPU_WORKERS = int(config["threads"]["cpu_workers"])
+CHUNK_IDS = [f"{i:02d}" for i in range(6)]
+OPT_IN_AUDITS = config.get("opt_in_audits", {})
+ENABLE_STAGE0_GATE = bool(OPT_IN_AUDITS.get("enable_stage0_gate", False))
+ENABLE_POCKET_PRIOR_AUDIT = bool(OPT_IN_AUDITS.get("enable_pocket_prior_audit", False))
+ENABLE_PROSPECTIVE_RISK_TRIAGE = bool(OPT_IN_AUDITS.get("enable_prospective_risk_triage", False))
+
+include: "rules/01_data.smk"
+include: "rules/02_structure_analysis.smk"
+include: "rules/03_holo_library.smk"
+include: "rules/04_triage_and_splits.smk"
+include: "rules/05_soak_and_hotspots.smk"
+include: "rules/06_physics_trunk.smk"
+include: "rules/07_cofolding.smk"
+include: "rules/08_assembly.smk"
+include: "rules/09_verification.smk"
+include: "rules/10_audits.smk"
+
+
+def _opt_in_targets() -> list[str]:
+    targets: list[str] = []
+    if ENABLE_STAGE0_GATE:
+        targets.append("results/audit/stage0_verdict.json")
+    if ENABLE_POCKET_PRIOR_AUDIT:
+        targets.append("results/audit/pocket_prior_summary.json")
+    if ENABLE_PROSPECTIVE_RISK_TRIAGE:
+        targets.append("results/audit/blind400_prospective_risk_manifest.json")
+    return targets
+
+
+rule all:
+    """Top-level target: certified final submission archive, report ledger, and verification gates."""
+    input:
+        "logs/01_provenance_verified.ok",
+        "results/audit/crystallographic_stats.json",
+        "data/triage/blind400_starting_structure_map.csv",
+        "data/holo_library/zicpro_mscs_hotspots.json",
+        "data/holo_library/receptors_soak_ph48/7H2O.pdb",
+        "logs/07_cofold_chunks_verified.ok",
+        config["anchors"]["submission_zip"],
+        "results/releases/submission.telemetry.json",
+        "logs/09_verification_passed.ok",
+        *_opt_in_targets(),

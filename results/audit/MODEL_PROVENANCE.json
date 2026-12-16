@@ -1,0 +1,320 @@
+{
+  "schema_version": "2.0.0",
+  "challenge": "OpenBind Blind Challenge 1 (ZIKV NS2B-NS3 Protease, cZiPro, 400 blinded ligands)",
+  "generated_utc": "2026-12-15T17:35:00Z",
+  "track2_generalization_guardrails": {
+    "framing_note": "Self-imposed inference guardrails (un-fine-tuned, template-free co-folding); not an official challenge restriction.",
+    "fine_tuning_performed": false,
+    "pdb_templates_passed_to_cofold": false,
+    "msa_leakage_audited": true,
+    "msa_cache_195aa_manifest": "data/msa/195aa/manifest.json",
+    "pre_cutoff_zikv_exposure_disclosure": {
+      "pdb_training_cutoff": "2025-06-30",
+      "closed_wt_p4322_holo_pre_cutoff": 149,
+      "closed_wt_p4322_holo_total": 154,
+      "all_p4322_depositions_pre_cutoff": 159,
+      "all_p4322_depositions_total": 167,
+      "all_spacegroup_s1_holos_pre_cutoff": 168,
+      "all_spacegroup_s1_holos_total": 185,
+      "zikv_bench_142_pre_cutoff": 137,
+      "zikv_bench_142_total": 142,
+      "post_cutoff_batch0_targets": [
+        "9RM4_A1JHM",
+        "9RM6_A1JHN",
+        "9RM7_A1JHL",
+        "9QS2_A1I9X",
+        "9QSP_A1JAB"
+      ],
+      "note": "Both 2025-06-30 co-folding checkpoints had pre-training exposure to 149/154 closed WT P4322 ZIKV holos (137/142 ZIKV-Bench-142). Strict temporal OOD evaluation rests on the 5 post-cutoff Batch-0 crystals and Blind-400."
+    }
+  },
+  "cofolding_models": [
+    {
+      "engine": "protenix",
+      "checkpoint_family": "Protenix-v1",
+      "package": "protenix==2.0.0",
+      "checkpoint_name": "protenix_base_20250630_v1.0.0",
+      "upstream_release_tag": "protenix==2.0.0 (Protenix-v1 checkpoint protenix_base_20250630_v1.0.0)",
+      "observed_colab_size_mb": 2131.1,
+      "observed_colab_path": "/content/protenix_root",
+      "license": "Apache-2.0",
+      "upstream_repo": "https://github.com/bytedance/Protenix",
+      "pdb_training_cutoff": "2025-06-30",
+      "cli_flags": [
+        "--model_name protenix_base_20250630_v1.0.0",
+        "--use_template false",
+        "--use_tfg_guidance false",
+        "--sample 1",
+        "--use_seeds_in_json true"
+      ],
+      "sampling_budget_per_target": "10 seeds x 1 sample = 10 poses",
+      "seeds_logged": [
+        101,
+        202,
+        303,
+        404,
+        505,
+        606,
+        707,
+        808,
+        909,
+        1010
+      ],
+      "seeds_realized": [
+        101,
+        202,
+        303,
+        404,
+        505,
+        606,
+        707,
+        808,
+        909,
+        1010
+      ],
+      "colab_runtime": {
+        "host_python": "3.13.18",
+        "uv_venv_python": "3.12",
+        "torch": "2.7.1+cu126",
+        "gpu": "NVIDIA L4 (sm_89)"
+      },
+      "checkpoint_sha256_note": "All 6 Colab chunks ran from pre-7a12c9f input bundle sha256=9b053e2ecf3c3ead6fe554812aa8e9de8dd7bd1f529c291dbd0f90b7394966b6 prior to adding protenix_weights_sha256 emission; pinned via protenix==2.0.0 release tag + observed 2131.1 MB /content/protenix_root cache."
+    },
+    {
+      "engine": "openfold3",
+      "checkpoint_family": "OpenBind-0 (OpenFold3)",
+      "package": "openfold3==0.5.1",
+      "checkpoint_name": "of3-ob-2025-06-30-174k.pt",
+      "upstream_release_tag": "openfold3==0.5.1 / OpenBind-0 of3-ob-2025-06-30-174k.pt",
+      "observed_colab_size_mb": 2287.9,
+      "observed_colab_path": "/content/weights/of3-ob-2025-06-30-174k.pt",
+      "license": "Apache-2.0 (code & OpenBind-0 weights; AWS Open Data Registry distribution CC-BY-4.0; AlQuraishi Lab & OpenBind Consortium)",
+      "upstream_repo": "https://github.com/aqlaboratory/openfold-3",
+      "pdb_training_cutoff": "2025-06-30",
+      "cli_flags": [
+        "--use_msa_server false",
+        "--use_templates false",
+        "--num_model_seeds 5",
+        "--num_diffusion_samples 2"
+      ],
+      "tensor_audit": {
+        "total_tensors": 4890,
+        "pocket_conditioning_tensors": 0,
+        "method": "inspect_of3_checkpoint_pocket_tensors in scripts/cofold_utils.py scanning state_dict keys for ('pocket', 'constraint', 'contact') (chunk preflight_report.json scanned ('pocket', 'constraint'))"
+      },
+      "sampling_budget_per_target": "5 seeds x 2 samples = 10 poses",
+      "seeds_logged_in_manifest": [
+        101,
+        202,
+        303,
+        404,
+        505
+      ],
+      "seeds_realized_across_all_6_chunks": [
+        912151271,
+        1239194420,
+        2006345357,
+        3968448422,
+        4170868291
+      ],
+      "seed_discrepancy_note": "OpenFold3 CLI generated deterministic internal 32-bit seeds [912151271, 1239194420, 2006345357, 3968448422, 4170868291] identically across all 6 chunks (verified across all 5,560 raw confidence JSONs), rather than the [101..505] placeholder list recorded in stage2_manifest.json.",
+      "colab_runtime": {
+        "host_python": "3.13.18",
+        "uv_venv_python": "3.12",
+        "torch": "2.15.0+cu132",
+        "precision": "bf16-mixed",
+        "gpu": "NVIDIA L4 (sm_89)"
+      },
+      "checkpoint_sha256_note": "All 6 Colab chunks ran from pre-7a12c9f input bundle sha256=9b053e2ecf3c3ead6fe554812aa8e9de8dd7bd1f529c291dbd0f90b7394966b6 prior to adding of3_ckpt_sha256 emission; pinned via OpenBind-0 of3-ob-2025-06-30-174k.pt release tag + observed 2287.9 MB file size + 4,890-tensor audit."
+    }
+  ],
+  "colab_execution_provenance": {
+    "input_tarball_name": "ob1_stage2_inputs.tar.gz",
+    "input_tarball_sha256": "9b053e2ecf3c3ead6fe554812aa8e9de8dd7bd1f529c291dbd0f90b7394966b6",
+    "input_tarball_note": "Pre-7a12c9f Colab input bundle used identically across all 6 Stage-2 chunks (chunk00..chunk05).",
+    "chunks_3_to_5_postproc_recovery_note": {
+      "affected_chunks": [
+        "chunk03",
+        "chunk04",
+        "chunk05"
+      ],
+      "verbatim_note": "CPU post-processing completed on Colab CPU from L4 raw CIFs with stretched-bond exact-atom-order ligand fallback",
+      "stage3_impact": "None. Stage-4 offline assembly (scripts/select_and_assemble.py) ingests raw CIF tarballs (*_raw_cofold_outputs.tar.gz) exclusively and never reads Colab-side exported_pdbs/."
+    },
+    "stage2_chunks_sha256sums_file": "results/cofold_chunks/SHA256SUMS.txt",
+    "stage2_chunks_tarball_count": 6,
+    "stage2_chunks_tarballs": {
+      "results/cofold_chunks/ob1_stage2_chunk00_analysis/ob1_stage2_chunk00_raw_cofold_outputs.tar.gz": {
+        "sha256": "db3766a15765c2dd11344b7c3926a77bee36f88dfbf02b61b9485e08f340dc2b",
+        "bytes": 43151683
+      },
+      "results/cofold_chunks/ob1_stage2_chunk01_analysis/ob1_stage2_chunk01_raw_cofold_outputs.tar.gz": {
+        "sha256": "6fa79ea72ddfe0b64354139624166e8500e59e1119fb168f979e0210226b3b6d",
+        "bytes": 43450290
+      },
+      "results/cofold_chunks/ob1_stage2_chunk02_analysis/ob1_stage2_chunk02_raw_cofold_outputs.tar.gz": {
+        "sha256": "ae4a5e419bff2de8933f7c972bd8ff96434572b6c23d768c71d27590ae732bbb",
+        "bytes": 43577731
+      },
+      "results/cofold_chunks/ob1_stage2_chunk03_analysis/ob1_stage2_chunk03_raw_cofold_outputs.tar.gz": {
+        "sha256": "1d74b96596b4b0d26fae9b1420a98b83e5225b40d6fc1846abf1a2d79de67296",
+        "bytes": 43577851
+      },
+      "results/cofold_chunks/ob1_stage2_chunk04_analysis/ob1_stage2_chunk04_raw_cofold_outputs.tar.gz": {
+        "sha256": "c1e2b767daf7c3d19fa6852a717aa4cb4eefbb701cc85a5688f69fa5e0d551ea",
+        "bytes": 43402030
+      },
+      "results/cofold_chunks/ob1_stage2_chunk05_analysis/ob1_stage2_chunk05_raw_cofold_outputs.tar.gz": {
+        "sha256": "fca9582c903cae898c56cf09f841e4339a8f7874fbf2a5df02fe7c337ab6ab86",
+        "bytes": 39649998
+      }
+    }
+  },
+  "msa_cache_hashes": {
+    "msa_count": 8,
+    "files": {
+      "data/msa/195aa/chain_A/colabfold_main.a3m": {
+        "sha256": "ffff4e51023ad77cca1b55c796491e3ee09a4dda977c226fcf095017845c6619",
+        "bytes": 7018
+      },
+      "data/msa/195aa/chain_A/colabfold_paired.a3m": {
+        "sha256": "2e078d02b44ff9a4990f4086abd6d385f9643c88e688293ce7fedc350e084d0a",
+        "bytes": 7907
+      },
+      "data/msa/195aa/chain_A/non_pairing.a3m": {
+        "sha256": "ffff4e51023ad77cca1b55c796491e3ee09a4dda977c226fcf095017845c6619",
+        "bytes": 7018
+      },
+      "data/msa/195aa/chain_A/pairing.a3m": {
+        "sha256": "2e078d02b44ff9a4990f4086abd6d385f9643c88e688293ce7fedc350e084d0a",
+        "bytes": 7907
+      },
+      "data/msa/195aa/chain_B/colabfold_main.a3m": {
+        "sha256": "e0285093e451293950a728b0b41651a1fc7a23acc667a5735bac2c162b2ac832",
+        "bytes": 41369
+      },
+      "data/msa/195aa/chain_B/colabfold_paired.a3m": {
+        "sha256": "3788aec15e1d13c8d8729017907508ccbb7d145b1a62391df4eae17260874c4a",
+        "bytes": 24502
+      },
+      "data/msa/195aa/chain_B/non_pairing.a3m": {
+        "sha256": "e0285093e451293950a728b0b41651a1fc7a23acc667a5735bac2c162b2ac832",
+        "bytes": 41369
+      },
+      "data/msa/195aa/chain_B/pairing.a3m": {
+        "sha256": "3788aec15e1d13c8d8729017907508ccbb7d145b1a62391df4eae17260874c4a",
+        "bytes": 24502
+      }
+    }
+  },
+  "active_dataset_locks": [
+    {
+      "lockfile": "data/manifests/openbind1_inputs.lock",
+      "provsnap_verdict": "ok-with-obligations",
+      "reason_codes": [
+        "attribution_required"
+      ],
+      "license_verdict": "Apache-2.0 + CC0-1.0 (commercial_use=allowed, share_alike=not_required)",
+      "used_in_submission": true
+    },
+    {
+      "lockfile": "data/manifests/flavivirus_homolog_holo.lock",
+      "provsnap_verdict": "ok",
+      "license_verdict": "CC0-1.0",
+      "used_in_submission": true
+    },
+    {
+      "lockfile": "data/manifests/zikv_ccd.lock",
+      "provsnap_verdict": "ok",
+      "license_verdict": "CC0-1.0",
+      "used_in_submission": true
+    }
+  ],
+  "offline_provsnap_raw_sha256_verification": {
+    "datasets": {
+      "openbind1_inputs": {
+        "files_on_disk": 711,
+        "parquet_hashes": 711,
+        "matched": 711,
+        "mismatches": 0,
+        "sample_mismatches": []
+      },
+      "flavivirus_homolog_holo": {
+        "files_on_disk": 28,
+        "parquet_hashes": 28,
+        "matched": 28,
+        "mismatches": 0,
+        "sample_mismatches": []
+      },
+      "zikv_ccd": {
+        "files_on_disk": 216,
+        "parquet_hashes": 216,
+        "matched": 216,
+        "mismatches": 0,
+        "sample_mismatches": []
+      }
+    },
+    "total_files": 955,
+    "total_matched": 955,
+    "total_mismatches": 0
+  },
+  "pipeline_archives": {
+    "track1_physics_trunk": {
+      "path": "results/releases/track1_physics_trunk.zip",
+      "sha256": "a9272c59fc0bb54034c201cce89ab10164e9078b1df08ebd0445dbc923a2f16f",
+      "bytes": 12283020
+    },
+    "base_assembly": {
+      "path": "results/releases/base_assembly.zip",
+      "sha256": "2eeebd3e9144550c325564008370b1c067013c27962b3028dacce31f55ce3dd4",
+      "bytes": 11904652
+    },
+    "submission": {
+      "path": "results/releases/submission.zip",
+      "sha256": "730f804fb3f55df0946fe764bf98e893deb75f4ede63c3f4e6174609ac5e5b72",
+      "bytes": 11903553,
+      "base": "base_assembly",
+      "n_byte_identical_to_base_assembly": 393,
+      "changed_targets": [
+        "blind_challenge_067",
+        "blind_challenge_137",
+        "blind_challenge_294",
+        "blind_challenge_339",
+        "blind_challenge_354",
+        "blind_challenge_356",
+        "blind_challenge_372"
+      ],
+      "stage2_notebook_validated": "03_OB1_Stage2_Chunk05.ipynb (Python 3.13 core + isolated Python 3.12 uv venvs: protenix==2.0.0 LAYERNORM_TYPE=torch, openfold3==0.5.1 bf16-mixed, NVIDIA L4 sm_89 peak 3.40 GiB / 3,482 MiB VRAM on Chunk 05 [3.45 GiB / 3,530 MiB peak across Chunks 00-05], 11130.73 s for 43 targets x 20 poses)"
+    }
+  },
+  "locked_122_track1_trunk_lineage": {
+    "source_zip": "results/releases/track1_physics_trunk.zip",
+    "source_zip_sha256": "a9272c59fc0bb54034c201cce89ab10164e9078b1df08ebd0445dbc923a2f16f",
+    "n_locked": 122,
+    "breakdown": {
+      "v8_sub1_cqm_gfn2_xtb_alpb": 103,
+      "v6_physics_gfn2_xtb_alpb": 19
+    },
+    "receptors": {
+      "7I9N": 92,
+      "7H1T": 26,
+      "7HOL": 3,
+      "7H1J": 1
+    },
+    "banned_receptors_count": 0,
+    "ter_repaired_by_stage4_policy_c": 19,
+    "cqm_winning_pose_id_all_103": "p0_champion_base_pose (103/103)",
+    "v8_sub1_rmsd_shift_vs_v6_A": {
+      "min": 0.2246,
+      "median": 0.3641,
+      "p95": 0.572,
+      "max": 0.7449
+    },
+    "v6_direct_clean_s1_templates": 121,
+    "v6_edensity_multistart_targets": [
+      "blind_challenge_263"
+    ],
+    "historical_crcd_commit_skew": "Archived v8_sub1 cQM shards (103/122 locked targets; 105/124 Policy (c) targets in submission.zip) ran at commit 83231a3 (mcs_heavy_indices=None, single-atom H link caps). Public HEAD xtb_cutout.py continues to use single-atom H link atoms (1.01 A N-H, 1.09 A C-H) on cutout boundaries (ACE/NME caps are used only on the Stage-05 p4322_symwall_6span_capped.pdb crystal wall, not Track-1 cutouts), while HEAD added optional harmonic MCS tethers (mcs_atom_indices) and opt-in v2_physics/v2_boundary hardening.",
+    "blind_challenge_263_public_atlas_disclosure": "Initialized from composite multi-crystal public-RCSB 2mFo-DFc atlas (143 public ZIKV PDBs [134 experimental SF maps: 133 pre-2025-06-30 + 1 public April 2026 9QSP; 6/143 total post-2025-06-30: 9RM4, 9RM6, 9RM7, 7IB7, 9QS2, 9QSP; 3/143 non-S1: 7H1P, 7H2I, 7IB7] + 3 public WNV homologs 2YOL/3E90/5IDK; zero withheld challenge data)."
+  }
+}

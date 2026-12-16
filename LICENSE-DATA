@@ -1,0 +1,38 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Scienting
+
+Scope
+-----
+All Scienting-curated molecular datasets, Parquet tables, 3D structural models
+(mmCIF, PDB, SDF archives), benchmark metrics, telemetry ledgers, and written
+documentation produced by this repository (including curated files under
+`data/`, `results/`, `stages/`, and root Markdown guides, as well as companion
+release archives distributed via GitHub Releases) are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0), except for
+upstream third-party reference datasets which retain their respective upstream
+licenses as documented in `REUSE.toml` and `data/README.md`.
+
+All software source code, scripts, workflow definitions, configuration,
+container recipes, vendored challenge validation code, and test suites (`src/`,
+`scripts/`, `workflow/`, `containers/`, `config/`, `tests/`, `resources/`) are
+licensed separately under the Apache License, Version 2.0 (see `LICENSE` and
+`REUSE.toml`).
+
+You are free to:
+  * Share — copy and redistribute the material in any medium or format for any
+    purpose, even commercially.
+  * Adapt — remix, transform, and build upon the material for any purpose,
+    even commercially.
+
+Under the following terms:
+  * Attribution — You must give appropriate credit (see `CITATION.cff`),
+    provide a link to the license, and indicate if changes were made. You may
+    do so in any reasonable manner, but not in any way that suggests the
+    licensor endorses you or your use.
+  * No additional restrictions — You may not apply legal terms or technological
+    measures that legally restrict others from doing anything the license
+    permits.
+
+Full Legal Code:
+  https://creativecommons.org/licenses/by/4.0/legalcode.txt

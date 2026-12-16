@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 Scienting
+# SPDX-License-Identifier: Apache-2.0
+FROM nvidia/cuda:12.4.1-cudnn-runtime-ubuntu22.04
+
+LABEL org.opencontainers.image.authors="Alex Maldonado <alex@scient.ing>" \
+      org.opencontainers.image.title="openbind-bc1-cofold" \
+      org.opencontainers.image.version="1.0.0"
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    LAYERNORM_TYPE=torch \
+    PROTENIX_ROOT_DIR=/weights/protenix_root \
+    OPENFOLD_CACHE=/weights/openfold_cache \
+    OPENFOLD_CACHE_DIR=/weights/openfold_cache \
+    PYTHONHASHSEED=0
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      build-essential ca-certificates curl git libgomp1 libxrender1 libxext6 \
+    && rm -rf /var/lib/apt/lists/* \
+    && curl -LsSf https://astral.sh/uv/0.6.14/install.sh | env UV_INSTALL_DIR=/usr/local/bin sh \
+    && mkdir -p /opt/envs \
+    && uv venv --python 3.13 /opt/envs/driver_py313 \
+    && uv pip install --no-cache --python /opt/envs/driver_py313/bin/python \
+         "rdkit>=2024.9.1" "gemmi>=0.7.0" "posebusters==0.6.5" \
+         "pandas>=2.2" "numpy>=1.26" "pyyaml>=6.0" "polars>=1.0" \
+    && uv venv --python 3.12 /opt/envs/protenix_venv \
+    && uv pip install --no-cache --python /opt/envs/protenix_venv/bin/python "protenix==2.0.0" \
+    && ln -sf /opt/envs/protenix_venv/bin/protenix /usr/local/bin/protenix \
+    && uv venv --python 3.12 /opt/envs/of3_venv \
+    && uv pip install --no-cache --python /opt/envs/of3_venv/bin/python "openfold3==0.5.1" \
+    && ln -sf /opt/envs/of3_venv/bin/run_openfold /usr/local/bin/run_openfold
+
+WORKDIR /app
+COPY src /app/src
+COPY scripts /app/scripts
+COPY resources/openbind_tutorial /app/resources/openbind_tutorial
+
+ENV PATH="/opt/envs/driver_py313/bin:/usr/local/bin:${PATH}" \
+    PYTHONPATH="/app/src:/app/scripts"
+
+WORKDIR /work
+CMD ["/opt/envs/driver_py313/bin/python", "--version"]

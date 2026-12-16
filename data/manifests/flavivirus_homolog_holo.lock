@@ -1,0 +1,257 @@
+{
+  "lock_version": 1,
+  "snapshot_id": "sha256:f2271e07360c8298cc33c3dc1762312e2d37da96669c67d3e4d329c1b2864fff",
+  "licensing_id": "sha256:bc926d2a6fcc22d9b2ed8b1b64ab5ed6886d760d65807486ca6ca9f18955e676",
+  "content": {
+    "name": "flavivirus-ns2b-ns3-homolog-holo",
+    "version": "0.1.0",
+    "parents": [],
+    "sources": [
+      {
+        "id": "rcsb",
+        "pin": {
+          "kind": "as_of",
+          "as_of": "2026-12-09",
+          "release": "2026_50"
+        },
+        "select": {
+          "ids": [
+            "pdb_00002yol",
+            "pdb_00003e90",
+            "pdb_00005idk",
+            "pdb_00006mo0",
+            "pdb_00006mo1",
+            "pdb_00006mo2"
+          ],
+          "missing": [],
+          "record_sets": [
+            "assemblies",
+            "binding_affinities",
+            "citations",
+            "entries",
+            "files",
+            "polymer_entities"
+          ],
+          "window": null,
+          "options": {
+            "files": [
+              "ccd_cif",
+              "mmcif",
+              "sf_cif",
+              "validation_cif"
+            ],
+            "return_type": "entry",
+            "results_content_type": [
+              "experimental"
+            ],
+            "sources": {
+              "exclude": null,
+              "include": null
+            },
+            "filters": null,
+            "similarity": null,
+            "query": null
+          }
+        }
+      }
+    ],
+    "artifacts": [],
+    "record_sets": [
+      {
+        "name": "rcsb.assemblies",
+        "tier": "membership",
+        "records": 13,
+        "schema_sha256": "sha256:d9bd042cc7ea85534831a834f2c584bef41003d8ecf7bc32388b3a6892c6675e",
+        "root_sha256": "sha256:f6aa7d7ac08bf39e9e34687ec46b900de41fdfeee7e228f7909822eb4f165d5b",
+        "inputs": "observed",
+        "derived_from": [],
+        "transform": {
+          "id": "rcsb.normalize",
+          "version": 2,
+          "params": {},
+          "seed": null,
+          "tools": []
+        },
+        "recompute": "exact",
+        "excluded": null
+      },
+      {
+        "name": "rcsb.binding_affinities",
+        "tier": "membership",
+        "records": 0,
+        "schema_sha256": "sha256:9df476ecd56a9d0db05b9f6c3914b883241c36faaec5f7f2271723f9e73e85a5",
+        "root_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "inputs": "observed",
+        "derived_from": [],
+        "transform": {
+          "id": "rcsb.normalize",
+          "version": 2,
+          "params": {},
+          "seed": null,
+          "tools": []
+        },
+        "recompute": "exact",
+        "excluded": null
+      },
+      {
+        "name": "rcsb.citations",
+        "tier": "membership",
+        "records": 6,
+        "schema_sha256": "sha256:9afd52158e51fa28c9386d25f84ad778b047776b4c23f4d7ee788688ee17a655",
+        "root_sha256": "sha256:6d8d434302510acd2ba465529ee3e35bcc45cfc5055505eedd477fdfaf100f65",
+        "inputs": "observed",
+        "derived_from": [],
+        "transform": {
+          "id": "rcsb.normalize",
+          "version": 2,
+          "params": {},
+          "seed": null,
+          "tools": []
+        },
+        "recompute": "exact",
+        "excluded": null
+      },
+      {
+        "name": "rcsb.entries",
+        "tier": "membership",
+        "records": 6,
+        "schema_sha256": "sha256:0e5fc8ce1e3eaa7144c877e7cf896177fcbf6de4d794742bf4392ef94aa26a3a",
+        "root_sha256": "sha256:1366f525b12e28f721c57bacfad4710f65910ae81fdc2681992aa3c4fb77ec2c",
+        "inputs": "observed",
+        "derived_from": [],
+        "transform": {
+          "id": "rcsb.normalize",
+          "version": 2,
+          "params": {},
+          "seed": null,
+          "tools": []
+        },
+        "recompute": "exact",
+        "excluded": null
+      },
+      {
+        "name": "rcsb.files",
+        "tier": "membership",
+        "records": 28,
+        "schema_sha256": "sha256:8be8f7339ef46627f072b7f34e2037d2859f71c0dd8488886d7813bf7bc191f7",
+        "root_sha256": "sha256:f66bb1069f47c3a621d78a084e79f52c3d908b0c7edae7a66f731a8109fe7a79",
+        "inputs": "observed",
+        "derived_from": [],
+        "transform": {
+          "id": "rcsb.normalize",
+          "version": 2,
+          "params": {},
+          "seed": null,
+          "tools": []
+        },
+        "recompute": "exact",
+        "excluded": null
+      },
+      {
+        "name": "rcsb.polymer_entities",
+        "tier": "membership",
+        "records": 7,
+        "schema_sha256": "sha256:bead8bc11004179282f547fb7a9ddfd20a002f9dfd53d81a3c623b0774b5c502",
+        "root_sha256": "sha256:06b24ec293d112b8943986c59744f8c5700d42482e447d79832ded522b336116",
+        "inputs": "observed",
+        "derived_from": [],
+        "transform": {
+          "id": "rcsb.normalize",
+          "version": 2,
+          "params": {},
+          "seed": null,
+          "tools": []
+        },
+        "recompute": "exact",
+        "excluded": null
+      }
+    ]
+  },
+  "licensing": {
+    "registry": {
+      "version": "2026-12-09",
+      "sha256": "sha256:fb917040048d0763327905fbae0b99b15a405b2f544617593efdf7326deeda1d"
+    },
+    "record_sets": [
+      {
+        "name": "rcsb.assemblies",
+        "license_root_sha256": "sha256:13c86f8a83fd804d29f9563e09e895425651c605596b166c21b1ab682b8a7bcc",
+        "licenses": {
+          "CC0-1.0": 13
+        }
+      },
+      {
+        "name": "rcsb.binding_affinities",
+        "license_root_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "licenses": {}
+      },
+      {
+        "name": "rcsb.citations",
+        "license_root_sha256": "sha256:58a4b22b9eae4d073a028db625730cb2285335796b05c5def4e008fc0c5c222b",
+        "licenses": {
+          "CC0-1.0": 6
+        }
+      },
+      {
+        "name": "rcsb.entries",
+        "license_root_sha256": "sha256:78456178ee967d56e1048f8d66b2f23f9f50dd7513aaa09b2d681376462d30d5",
+        "licenses": {
+          "CC0-1.0": 6
+        }
+      },
+      {
+        "name": "rcsb.files",
+        "license_root_sha256": "sha256:ab09879a89ca26b124da4fe09fcf114946308209b9855fc755bf446b60873192",
+        "licenses": {
+          "CC0-1.0": 28
+        }
+      },
+      {
+        "name": "rcsb.polymer_entities",
+        "license_root_sha256": "sha256:75ea34bf75472604d816963b371e2d449b98f18ee098e262d5df90af19a11a18",
+        "licenses": {
+          "CC0-1.0": 7
+        }
+      }
+    ],
+    "verdict": {
+      "verdict": "ok",
+      "commercial_use": "allowed",
+      "share_alike": "not_required",
+      "reason_codes": []
+    }
+  },
+  "context": {
+    "created_at": "2026-12-16T03:53:52Z",
+    "tool": {
+      "name": "provsnap",
+      "version": "0.1.dev3+gdbb94adcd"
+    },
+    "adapters": [
+      {
+        "id": "rcsb",
+        "distribution": "provsnap",
+        "version": "0.1.dev3+gdbb94adcd"
+      }
+    ],
+    "environment": {
+      "python": "3.13.18",
+      "pyarrow": "26.0.1",
+      "sqlite": "3.54.1",
+      "platform": "linux-64"
+    },
+    "retrieval_manifest": {
+      "name": "retrieval-20261216T035339Z-4aa8de80.jsonl",
+      "rows": 31,
+      "sha256": "sha256:150454b857ea511e0d16a61256618cc46e2be847e936a8f40ba02b6f27e5152e"
+    },
+    "retrievals": [
+      {
+        "source": "rcsb",
+        "started_at": "2026-12-16T03:53:39Z",
+        "finished_at": "2026-12-16T03:53:52Z",
+        "upstream_state": "2026_50"
+      }
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "RUN-20261216-6006",
+  "gate_id": "GATE-001",
+  "empirical_metrics_loaded": true,
+  "budget_caps": {
+    "max_wall_clock_minutes": 36.0,
+    "max_vram_gb": 0.0,
+    "max_scratch_gb": 0.5
+  },
+  "verify_locked_sha256_requested": true,
+  "locked_targets_detected_in_telemetry": 124,
+  "locked124_sha256_mismatch_count": 0,
+  "unseen17_present": true,
+  "archive_checks": [
+    {
+      "name": "baseline_submission_zip",
+      "path": "results/releases/submission.zip",
+      "exists": true,
+      "sha256_actual": "730f804fb3f55df0946fe764bf98e893deb75f4ede63c3f4e6174609ac5e5b72",
+      "sha256_expected": "730f804fb3f55df0946fe764bf98e893deb75f4ede63c3f4e6174609ac5e5b72",
+      "crc_ok": true,
+      "passed": true
+    },
+    {
+      "name": "cofold_chunk:ob1_stage2_chunk00_raw_cofold_outputs.tar.gz",
+      "path": "results/cofold_chunks/ob1_stage2_chunk00_analysis/ob1_stage2_chunk00_raw_cofold_outputs.tar.gz",
+      "exists": true,
+      "sha256_actual": "db3766a15765c2dd11344b7c3926a77bee36f88dfbf02b61b9485e08f340dc2b",
+      "sha256_expected": "db3766a15765c2dd11344b7c3926a77bee36f88dfbf02b61b9485e08f340dc2b",
+      "crc_ok": true,
+      "passed": true
+    },
+    {
+      "name": "cofold_chunk:ob1_stage2_chunk01_raw_cofold_outputs.tar.gz",
+      "path": "results/cofold_chunks/ob1_stage2_chunk01_analysis/ob1_stage2_chunk01_raw_cofold_outputs.tar.gz",
+      "exists": true,
+      "sha256_actual": "6fa79ea72ddfe0b64354139624166e8500e59e1119fb168f979e0210226b3b6d",
+      "sha256_expected": "6fa79ea72ddfe0b64354139624166e8500e59e1119fb168f979e0210226b3b6d",
+      "crc_ok": true,
+      "passed": true
+    },
+    {
+      "name": "cofold_chunk:ob1_stage2_chunk02_raw_cofold_outputs.tar.gz",
+      "path": "results/cofold_chunks/ob1_stage2_chunk02_analysis/ob1_stage2_chunk02_raw_cofold_outputs.tar.gz",
+      "exists": true,
+      "sha256_actual": "ae4a5e419bff2de8933f7c972bd8ff96434572b6c23d768c71d27590ae732bbb",
+      "sha256_expected": "ae4a5e419bff2de8933f7c972bd8ff96434572b6c23d768c71d27590ae732bbb",
+      "crc_ok": true,
+      "passed": true
+    },
+    {
+      "name": "cofold_chunk:ob1_stage2_chunk03_raw_cofold_outputs.tar.gz",
+      "path": "results/cofold_chunks/ob1_stage2_chunk03_analysis/ob1_stage2_chunk03_raw_cofold_outputs.tar.gz",
+      "exists": true,
+      "sha256_actual": "1d74b96596b4b0d26fae9b1420a98b83e5225b40d6fc1846abf1a2d79de67296",
+      "sha256_expected": "1d74b96596b4b0d26fae9b1420a98b83e5225b40d6fc1846abf1a2d79de67296",
+      "crc_ok": true,
+      "passed": true
+    },
+    {
+      "name": "cofold_chunk:ob1_stage2_chunk04_raw_cofold_outputs.tar.gz",
+      "path": "results/cofold_chunks/ob1_stage2_chunk04_analysis/ob1_stage2_chunk04_raw_cofold_outputs.tar.gz",
+      "exists": true,
+      "sha256_actual": "c1e2b767daf7c3d19fa6852a717aa4cb4eefbb701cc85a5688f69fa5e0d551ea",
+      "sha256_expected": "c1e2b767daf7c3d19fa6852a717aa4cb4eefbb701cc85a5688f69fa5e0d551ea",
+      "crc_ok": true,
+      "passed": true
+    },
+    {
+      "name": "cofold_chunk:ob1_stage2_chunk05_raw_cofold_outputs.tar.gz",
+      "path": "results/cofold_chunks/ob1_stage2_chunk05_analysis/ob1_stage2_chunk05_raw_cofold_outputs.tar.gz",
+      "exists": true,
+      "sha256_actual": "fca9582c903cae898c56cf09f841e4339a8f7874fbf2a5df02fe7c337ab6ab86",
+      "sha256_expected": "fca9582c903cae898c56cf09f841e4339a8f7874fbf2a5df02fe7c337ab6ab86",
+      "crc_ok": true,
+      "passed": true
+    },
+    {
+      "name": "holo_catalog_csv",
+      "path": "data/holo_library/s1_holo_catalog.csv",
+      "exists": true,
+      "sha256_actual": "7e3de198f720ce1a7ab35c6f3dcf3c430ec8d85b93d0fcc4defc5481cd601a4b",
+      "sha256_expected": null,
+      "crc_ok": true,
+      "passed": true
+    },
+    {
+      "name": "s8_backup_zip",
+      "path": "results/releases/S8.zip",
+      "exists": true,
+      "sha256_actual": "553cfba31fd594cd1d249a8d63e07acca0885cc8c74db622cc9010092033f82e",
+      "sha256_expected": null,
+      "crc_ok": true,
+      "passed": true
+    },
+    {
+      "name": "symmetry_wall_pdb",
+      "path": "data/holo_library/p4322_symmetry_wall.pdb",
+      "exists": true,
+      "sha256_actual": "a792a199508bf595c228011093651cfa92f46864958b4d182babbd58f32bce35",
+      "sha256_expected": null,
+      "crc_ok": true,
+      "passed": true
+    }
+  ],
+  "verdict": {
+    "route": "KILL_BOTH_HOLD_S10",
+    "allow_hpd_geom_blind_edits": false,
+    "allow_pb0_blind_edits": false,
+    "hyp005_unvalidated_hpd_geom_edit_count": 0,
+    "hyp001_def101_to_103_ok": false,
+    "failed_go_predicates": [
+      "holo154_hpd_geom_native_fpr <= 0.02"
+    ],
+    "triggered_pivot_predicates": [],
+    "triggered_kill_predicates": [
+      "both_contenders_failed_or_uncalibrated >= 1"
+    ]
+  }
+}

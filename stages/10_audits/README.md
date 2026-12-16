@@ -1,0 +1,62 @@
+# Stage 10 (Opt-In) — Falsification, Receptor-State Prior, and Post-Hoc Risk-Triage Audits
+
+Stage 10 holds three declarative diagnostic audits disabled by default in [`config/workflow.yaml`](../../config/workflow.yaml) under `opt_in_audits`. Keeping them opt-in preserves `100%` byte-identical canonical `mode="replay"` submission reproduction.
+
+## Opt-In Audits and Recorded Empirical Verdicts
+
+### 1. `GATE-001` Stage-0 Falsification Audit (`scripts/run_stage0_gate.py`)
+
+This audit tests whether surgical existing-pool swaps (`HYP-005`) or analytical `H_phys` plus MCS-tethered `MMFF94s` rescoring (`HYP-001`) can improve `results/releases/submission.zip` without regressions. Rules and thresholds live in [`config/stage0_gate.yaml`](../../config/stage0_gate.yaml).
+
+The live run audited `10` inputs—`submission.zip`, `S8.zip`, `6` co-fold chunk tarballs, `s1_holo_catalog.csv`, and `p4322_symmetry_wall.pdb`—alongside `149` pre-cutoff `P4_3 2 2` crystals and `17` post-`2025-06-30` unseen crystals. All `10` inputs passed existence and CRC checks, matching `7/10` pinned SHA-256 digests; the remaining `3/10` carried no pinned expected hash. The verdict in [`results/audit/stage0_verdict.json`](../../results/audit/stage0_verdict.json) routes to **`KILL_BOTH_HOLD_S10`**. It records `0` unvalidated edits (`hyp005_unvalidated_hpd_geom_edit_count: 0`), failed Go predicate `holo154_hpd_geom_native_fpr <= 0.02`, and triggered Kill predicate `both_contenders_failed_or_uncalibrated >= 1`.
+
+**Fail-closed CLI behavior.** `scripts/run_stage0_gate.py` refuses a positive verdict unless you supply an empirical metrics file via `--metrics-json`. Without that flag, Snakemake's `run_stage0_gate_audit` records `empirical_metrics_loaded: false`. Pass `--candidate-zip` to verify pairwise locked-124 SHA-256 immutability against `submission.zip`; omitting `--candidate-zip` checks member presence inside the baseline archive. Under the hood, `stage0_audit/resonance.py` shares `_resonance_core.py` for atom-order canonicalization, fail-closed tautomer enumeration, and cleared 3D chiral tags.
+
+### 2. Soft `Tyr161`/`Asp129` Receptor-State Prior Audit (`scripts/run_pocket_prior_audit.py`)
+
+This audit fits a leave-one-scaffold-out Nadaraya–Watson kernel across `149` pre-cutoff `P4_3 2 2` holo crystals covering `114` Bemis–Murcko scaffolds. Quadrant Brier error drops `25.2%` below the base-rate null. On post-cutoff `unseen17`, modal accuracy reaches `16/17` (`94.1%`), split into `4/5` (`80.0%`) on `P4_3 2 2` and `12/12` (`100%`) on `P4_3 2_1 2`. Note that `P4_3 2_1 2` ligands sit far from training scaffolds: `max(N_eff) = 0.307`, and `5/12` have `N_eff = 0.0`, so those `12` calls default to the `compact_t` base rate.
+
+Snakemake's `run_pocket_prior_audit` passes `--submission-zip` automatically and audits all `400` targets (`n_audited: 400`). Archived outputs in [`results/audit/pocket_prior_summary.json`](../../results/audit/pocket_prior_summary.json) and [`results/audit/blind400_pocket_prior.parquet`](../../results/audit/blind400_pocket_prior.parquet) report **`0/400` high-confidence discrepancies** under the default gate: `N_eff >= 3.0`, `P(obs) < 0.15`, and `P(modal) >= 0.75`.
+
+One caveat matters here. Across Blind-400, `max P(modal) = 0.656 < 0.75`, so the default `P(modal)` floor never triggers. Dropping that floor leaves `117` targets with `N_eff >= 3.0`: `87` match the modal quadrant and `30` differ. Only `5/117` carry `P(obs) < 0.15`—`blind_challenge_205`, `253`, `273`, `376`, and `382`—all observed as `expanded_g-` against modal `expanded_t` at `P(obs) = 0.061–0.090`.
+
+### 3. Post-Hoc Prospective Failure-Risk Triage Audit (`scripts/extract_gnina_loso_diagnostics.py`, `scripts/run_prospective_risk_triage.py`)
+
+This audit runs strictly **after** Stage-09 certification (`logs/09_verification_passed.ok`). GNINA `v1.3.3` (`--cnn fast --no_gpu`) and AutoDock Vina never entered pose generation, consensus selection, or assembly. Both CLI drivers install `ZeroLeaderboardTracker` via `sys.addaudithook`, guaranteeing `leaderboard_file_accessed: 0`. Calibration uses `ZIKV-Bench-142` (`142/142` strict exact+generic Bemis–Murcko scaffold OOF CV) plus OST-parity leave-one-seed-out (LOSO) star graphs across all `5,520` raw Track-2 CIFs.
+
+Mind the failure threshold. Risk triage defines failure at **`BiSyRMSD >= 2.0 Å` or `lDDT-PLI <= 0.80`** in `src/scienting/openbind1/risk_triage/types.py`. That cutoff is looser than the official `< 1.5 Å` public-leaderboard criterion, where the submission passes `73.0%`.
+
+- **Bench-142 OOF validation ([`results/audit/bench142_gnina_oof_report.json`](../../results/audit/bench142_gnina_oof_report.json)):** A `14`-feature monotone GLM achieves `AUROC = 0.902` (`1,000`-permutation `p = 0.000`, null `0.500`), `BSS = 0.418`, and `ECE = 0.056`. Rank correlations reach `rho_BiSy = 0.649`, `rho_PLI = 0.727`, and `rho_LP = 0.498`. Nested `90%` coverage hits `93.0%` (`BiSy`) and `92.3%` (`PLI`).
+- **Blind-400 triage ([`results/audit/blind400_prospective_risk_triage.csv`](../../results/audit/blind400_prospective_risk_triage.csv), [`results/audit/blind400_prospective_risk_manifest.json`](../../results/audit/blind400_prospective_risk_manifest.json)):** At the `2.0 Å` threshold, expected pass rate is `84.8%` (`339.3/400`): `91.1%` Track-1 and `82.0%` Track-2. Targets split into `217` `Leave Alone / Safe`, `97` `Inspect / Borderline`, and `86` `High-Risk Focus`. Post-hoc GNINA disagreement flags `89` Track-2 engine splits and `31` shared blind spots.
+- **Reproduction prerequisites:** Running `extract_gnina_vina_loso_diagnostics` from scratch uses the isolated `gnina-audit` Pixi environment configured in [`pixi.toml`](../../pixi.toml). It also requires `logs/09_verification_passed.ok`, Stage-06/07/08 companion release archives, and all `154` standardized Stage-03 receptor PDBs under `data/holo_library/receptors_154/*.pdb` (built under `mode=full_gpu`).
+
+## Scripts, Checkpoints, and Snakemake Rules
+
+- **Snakemake rules:** [`workflow/rules/10_audits.smk`](../../workflow/rules/10_audits.smk) defines `run_stage0_gate_audit`, `run_pocket_prior_audit`, `extract_gnina_vina_loso_diagnostics`, and `run_prospective_risk_triage_audit`.
+- **Snakemake drivers:** [`scripts/run_stage0_gate.py`](../../scripts/run_stage0_gate.py), [`scripts/run_pocket_prior_audit.py`](../../scripts/run_pocket_prior_audit.py), [`scripts/extract_gnina_loso_diagnostics.py`](../../scripts/extract_gnina_loso_diagnostics.py), and [`scripts/run_prospective_risk_triage.py`](../../scripts/run_prospective_risk_triage.py).
+- **Standalone CLIs:** [`scripts/install_gnina_audit_binary.py`](../../scripts/install_gnina_audit_binary.py) and [`scripts/package_and_verify_submission.py`](../../scripts/package_and_verify_submission.py) run outside `10_audits.smk`.
+- **Checkpoints (`9` manifest entries):** [`results/audit/stage0_verdict.json`](../../results/audit/stage0_verdict.json), [`results/audit/pocket_prior_summary.json`](../../results/audit/pocket_prior_summary.json), [`results/audit/blind400_pocket_prior.parquet`](../../results/audit/blind400_pocket_prior.parquet), [`results/audit/bench142_gnina_oof_report.json`](../../results/audit/bench142_gnina_oof_report.json), [`results/audit/blind400_prospective_risk_triage.csv`](../../results/audit/blind400_prospective_risk_triage.csv), and [`results/audit/blind400_prospective_risk_manifest.json`](../../results/audit/blind400_prospective_risk_manifest.json), plus `generated_on_demand` paths `results/releases/S8.zip`, `data/validation/unseen17/**`, and `results/audit/risk_triage_cache/**`. Full digests appear in [`CHECKPOINTS.md`](../../CHECKPOINTS.md) and [`results/README.md`](../../results/README.md).
+
+## Reproduction
+
+Live Stage-10 regeneration requires `results/releases/submission.zip` on disk. Use Snakemake `-f` rather than `-F` so Snakemake forces only the target audit rule instead of rebuilding Stages 01–09. Complete `pixi run -e dev replay` first so `logs/09_verification_passed.ok` exists before running `gnina-audit`.
+
+```bash
+# Run the soft receptor-state prior audit (forces only this target rule):
+pixi run -e dev snakemake -f --cores 4 results/audit/pocket_prior_summary.json
+
+# Run the opt-in GATE-001 Stage-0 fail-closed archive check:
+pixi run -e dev snakemake -f --cores 4 results/audit/stage0_verdict.json
+
+# Reproduce a live empirical GATE-001 verdict by supplying --metrics-json:
+pixi run -e dev python scripts/run_stage0_gate.py \
+  --config config/stage0_gate.yaml \
+  --metrics-json /path/to/stage0_live_metrics.json \
+  --out results/audit/stage0_verdict.json
+
+# After `pixi run -e dev replay` emits logs/09_verification_passed.ok, install gnina v1.3.3 and run risk triage:
+pixi run -e gnina-audit install-gnina
+pixi run -e gnina-audit snakemake -n --cores 4 \
+  --config opt_in_audits='{enable_prospective_risk_triage: true}'
+pixi run -e gnina-audit risk-triage-audit
+```

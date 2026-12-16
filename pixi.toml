@@ -1,0 +1,123 @@
+[workspace]
+name = "openbind-blind-challenge-1"
+version = "2026.12.15"
+channels = ["conda-forge", "bioconda"]
+platforms = ["linux-64"]
+
+[tasks]
+verify-provenance = "snakemake --cores 1 logs/01_provenance_verified.ok"
+dag-check = "snakemake -n --cores 4"
+dag-check-gpu = "snakemake -n --cores 4 --config mode=full_gpu"
+replay = "snakemake --cores 12"
+data-lock = "provsnap lock data/manifests/openbind1_inputs.toml --output data/manifests/openbind1_inputs.lock && provsnap lock data/manifests/flavivirus_homolog_holo.toml --output data/manifests/flavivirus_homolog_holo.lock && provsnap lock data/manifests/zikv_ccd.toml --output data/manifests/zikv_ccd.lock"
+data-verify = "provsnap verify data/manifests/openbind1_inputs.lock && provsnap verify data/manifests/flavivirus_homolog_holo.lock && provsnap verify data/manifests/zikv_ccd.lock"
+data-licenses = "provsnap licenses data/manifests/openbind1_inputs.lock && provsnap licenses data/manifests/flavivirus_homolog_holo.lock && provsnap licenses data/manifests/zikv_ccd.lock"
+data-export = "provsnap sync data/manifests/openbind1_inputs.lock && provsnap export data/manifests/openbind1_inputs.lock data/raw/openbind1_inputs --format parquet --croissant --paper-kit --include-files && provsnap sync data/manifests/flavivirus_homolog_holo.lock && provsnap export data/manifests/flavivirus_homolog_holo.lock data/raw/flavivirus_homolog_holo --format parquet --include-files && provsnap sync data/manifests/zikv_ccd.lock && provsnap export data/manifests/zikv_ccd.lock data/raw/zikv_ccd --format parquet --include-files"
+
+[feature.prep.dependencies]
+python = ">=3.13,<3.14"
+numpy = ">=1.26,<3"
+polars = ">=1.12"
+pyarrow = ">=17.0"
+duckdb = ">=1.1"
+pydantic = ">=2.8"
+pyyaml = ">=6.0"
+typer = ">=0.12"
+zstandard = ">=0.23"
+rdkit = ">=2024.03"
+gemmi = ">=0.6.7"
+matplotlib-base = ">=3.9"
+huggingface_hub = ">=0.26"
+snakemake-minimal = ">=8.20"
+snakemake-executor-plugin-slurm = ">=0.10"
+
+[feature.prep.pypi-dependencies]
+scienting-openbind1 = { path = ".", editable = true }
+provsnap = { git = "https://github.com/scienting/provsnap.git", rev = "dbb94adcd742e775546f837c2a9d70f29f377b5b" }
+posebusters = "==0.6.5"
+
+[feature.physics.dependencies]
+python = ">=3.13,<3.14"
+numpy = ">=1.26,<3"
+scipy = ">=1.13"
+pandas = ">=2.2"
+polars = ">=1.12"
+pyarrow = ">=17.0"
+pydantic = ">=2.8"
+pyyaml = ">=6.0"
+typer = ">=0.12"
+zstandard = ">=0.23"
+rdkit = ">=2024.03"
+gemmi = ">=0.6.7"
+openmm = ">=8.1"
+pdbfixer = ">=1.9"
+ambertools = ">=23.6"
+vina = ">=1.2"
+xtb = ">=6.6"
+
+[feature.physics.pypi-dependencies]
+scienting-openbind1 = { path = ".", editable = true }
+meeko = ">=0.8.0, <0.9"
+posebusters = "==0.6.5"
+
+[feature.physics.tasks]
+test-physics = "pytest"
+
+# Dedicated feature for the official OpenBind validator (resources/openbind_tutorial/structure_validation.py)
+# which requires MDAnalysis + RDKit + PoseBusters. Run `pixi update` before locking this environment.
+[feature.validation.dependencies]
+python = ">=3.13,<3.14"
+mdanalysis = ">=2.8"
+rdkit = ">=2024.03"
+gemmi = ">=0.6.7"
+pytest = ">=9.0"
+
+[feature.validation.pypi-dependencies]
+scienting-openbind1 = { path = ".", editable = true }
+posebusters = "==0.6.5"
+
+[feature.validation.tasks]
+validate-official = "python -c \"import MDAnalysis, rdkit; print('Official OpenBind validator dependencies OK')\""
+test-validation = "pytest tests/test_gates_and_scoring.py tests/test_lddt_lp.py tests/test_presubmission_invariants.py"
+
+[feature.dev.dependencies]
+ruff = ">=0.9"
+mypy = ">=1.13"
+pytest = ">=9.0"
+pre-commit = ">=4.0"
+types-pyyaml = ">=6.0"
+
+[feature.dev.tasks]
+lint = "ruff check src tests scripts"
+fmt = "ruff format src tests scripts && ruff check --fix src tests scripts"
+typecheck = "mypy src"
+check = "ruff check src tests scripts && ruff format --check src tests scripts && mypy src"
+test = "pytest"
+check-all = { depends-on = ["check", "test"] }
+hooks-install = "pre-commit install"
+
+# Isolated opt-in feature for Stage-10 post-hoc diagnostic GNINA+Vina failure-risk triage.
+# Uses its own solve-group so NVIDIA CUDA 12 / cuDNN 9 runtime libraries (governed by the
+# NVIDIA CUDA/cuDNN EULA and required by upstream gnina v1.3.3 [dual Apache-2.0/GPL-2.0] even
+# under --no_gpu) stay strictly opt-in and never enter default/prep/dev/physics.
+[feature.gnina-audit.dependencies]
+scipy = ">=1.13"
+pandas = ">=2.2"
+cuda-cudart = ">=12,<13"
+cudnn = ">=9,<10"
+libcublas = ">=12,<13"
+libcufft = ">=11,<12"
+libcusparse = ">=12,<13"
+libcusolver = ">=11,<12"
+libstdcxx = ">=14"
+
+[feature.gnina-audit.tasks]
+install-gnina = "python scripts/install_gnina_audit_binary.py"
+risk-triage-audit = { cmd = "snakemake -f --cores 10 results/audit/blind400_prospective_risk_manifest.json --config opt_in_audits='{enable_prospective_risk_triage: true}'", depends-on = ["install-gnina"] }
+
+[environments]
+default = { features = ["prep"], solve-group = "prep" }
+prep = { features = ["prep"], solve-group = "prep" }
+physics = { features = ["physics"], solve-group = "physics" }
+dev = { features = ["prep", "dev", "validation"], solve-group = "prep" }
+gnina-audit = { features = ["prep", "gnina-audit"], solve-group = "gnina-audit" }

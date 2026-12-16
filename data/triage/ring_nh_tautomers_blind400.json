@@ -1,0 +1,1140 @@
+{
+  "protocol": "PLAN v3.1 Local S3 (RQ-1)",
+  "source_csv": "data/triage/ligand_prep_telemetry.csv",
+  "source_csv_sha256": "58b8be02ce93918df86012c7a0de6e5c9c8a8fcb66a36a96a013b12da5e302c1",
+  "classes_enumerated": [
+    "imidazole",
+    "benzimidazole",
+    "pyrazole",
+    "indazole",
+    "pyridone_hydroxypyridine"
+  ],
+  "n_blind400_scanned": 400,
+  "n_ph48_asymmetric_targets": 82,
+  "ph48_counts_by_class": {
+    "benzimidazole": 9,
+    "indazole": 67,
+    "pyrazole": 3,
+    "pyridone_hydroxypyridine": 4
+  },
+  "n_deprot_state_asymmetric_targets": 3,
+  "deprot_counts_by_class": {
+    "benzimidazole": 1,
+    "indazole": 3
+  },
+  "targets": {
+    "blind_challenge_001": {
+      "ligand_id": "blind_challenge_001",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cccc2cn[nH]c12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cccc2cn[nH]c12",
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cccc2c[nH]nc12"
+      ]
+    },
+    "blind_challenge_021": {
+      "ligand_id": "blind_challenge_021",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(NCCc1[nH]cc[nH+]1)c1cc(Br)cc2[nH]cnc12",
+      "tautomer_classes": [
+        "benzimidazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(NCCc1[nH]cc[nH+]1)c1cc(Br)cc2[nH]cnc12",
+        "O=C(NCCc1[nH]cc[nH+]1)c1cc(Br)cc2nc[nH]c12"
+      ]
+    },
+    "blind_challenge_049": {
+      "ligand_id": "blind_challenge_049",
+      "formal_charge": 0,
+      "canonical_ph48_smiles": "Fc1ccc(-c2cc[nH]n2)nc1",
+      "tautomer_classes": [
+        "pyrazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "Fc1ccc(-c2cc[nH]n2)nc1",
+        "Fc1ccc(-c2ccn[nH]2)nc1"
+      ]
+    },
+    "blind_challenge_054": {
+      "ligand_id": "blind_challenge_054",
+      "formal_charge": 0,
+      "canonical_ph48_smiles": "O=C(Nc1ccc(O)cc1)c1cccc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccc(O)cc1)c1cccc2[nH]ncc12",
+        "O=C(Nc1ccc(O)cc1)c1cccc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_056": {
+      "ligand_id": "blind_challenge_056",
+      "formal_charge": 0,
+      "canonical_ph48_smiles": "Cc1cc(C(=O)Nc2ccccc2)c2c[nH]nc2c1",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "Cc1cc(C(=O)Nc2ccccc2)c2c[nH]nc2c1",
+        "Cc1cc(C(=O)Nc2ccccc2)c2cn[nH]c2c1"
+      ]
+    },
+    "blind_challenge_059": {
+      "ligand_id": "blind_challenge_059",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1ccc2[nH]cnc2c1",
+      "tautomer_classes": [
+        "benzimidazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1ccc2[nH]cnc2c1",
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1ccc2nc[nH]c2c1"
+      ]
+    },
+    "blind_challenge_061": {
+      "ligand_id": "blind_challenge_061",
+      "formal_charge": 0,
+      "canonical_ph48_smiles": "Nc1cccc(NC(=O)c2cccc3[nH]ncc23)c1",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "Nc1cccc(NC(=O)c2cccc3[nH]ncc23)c1",
+        "Nc1cccc(NC(=O)c2cccc3n[nH]cc23)c1"
+      ]
+    },
+    "blind_challenge_072": {
+      "ligand_id": "blind_challenge_072",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1ccc2[nH]ncc2c1",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1ccc2[nH]ncc2c1",
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1ccc2n[nH]cc2c1"
+      ]
+    },
+    "blind_challenge_075": {
+      "ligand_id": "blind_challenge_075",
+      "formal_charge": 0,
+      "canonical_ph48_smiles": "O=C(Nc1ccccc1O)c1cccc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccccc1O)c1cccc2[nH]ncc12",
+        "O=C(Nc1ccccc1O)c1cccc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_077": {
+      "ligand_id": "blind_challenge_077",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "[NH3+]Cc1cccc(NC(=O)c2cccc3[nH]ncc23)c1",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "[NH3+]Cc1cccc(NC(=O)c2cccc3[nH]ncc23)c1",
+        "[NH3+]Cc1cccc(NC(=O)c2cccc3n[nH]cc23)c1"
+      ]
+    },
+    "blind_challenge_083": {
+      "ligand_id": "blind_challenge_083",
+      "formal_charge": 0,
+      "canonical_ph48_smiles": "O=C(O)c1cccc(NC(=O)c2cccc3[nH]ncc23)c1",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(O)c1cccc(NC(=O)c2cccc3[nH]ncc23)c1",
+        "O=C(O)c1cccc(NC(=O)c2cccc3n[nH]cc23)c1"
+      ]
+    },
+    "blind_challenge_094": {
+      "ligand_id": "blind_challenge_094",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "c1cc(C[NH+]2CCC(c3c[nH]c4cccnc34)CC2)c2[nH]ncc2c1",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "c1cc(C[NH+]2CCC(c3c[nH]c4cccnc34)CC2)c2[nH]ncc2c1",
+        "c1cc(C[NH+]2CCC(c3c[nH]c4cccnc34)CC2)c2n[nH]cc2c1"
+      ]
+    },
+    "blind_challenge_102": {
+      "ligand_id": "blind_challenge_102",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "c1cc(C[NH+]2CCC(c3c[nH]c4cccnc34)CC2)c2cn[nH]c2c1",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "c1cc(C[NH+]2CCC(c3c[nH]c4cccnc34)CC2)c2cn[nH]c2c1",
+        "c1cc(C[NH+]2CCC(c3c[nH]c4cccnc34)CC2)c2c[nH]nc2c1"
+      ]
+    },
+    "blind_challenge_108": {
+      "ligand_id": "blind_challenge_108",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(NCCc1ccn[nH]1)c1cccc2c1NC(=O)[C@]1(CCC[NH2+]1)C2",
+      "tautomer_classes": [
+        "pyrazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(NCCc1ccn[nH]1)c1cccc2c1NC(=O)[C@]1(CCC[NH2+]1)C2",
+        "O=C(NCCc1cc[nH]n1)c1cccc2c1NC(=O)[C@]1(CCC[NH2+]1)C2"
+      ]
+    },
+    "blind_challenge_135": {
+      "ligand_id": "blind_challenge_135",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "[NH3+]Cc1cccc(NC(=O)c2nc(=O)cc(NC(=O)OCc3ccccc3)[nH]2)c1",
+      "tautomer_classes": [
+        "pyridone_hydroxypyridine"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "[NH3+]Cc1cccc(NC(=O)c2nc(=O)cc(NC(=O)OCc3ccccc3)[nH]2)c1",
+        "[NH3+]Cc1cccc(NC(=O)c2nc(O)cc(NC(=O)OCc3ccccc3)n2)c1"
+      ]
+    },
+    "blind_challenge_183": {
+      "ligand_id": "blind_challenge_183",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1ccc([C@H]2CC[NH2+]C2)cc1)c1cc(Cl)cc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccc([C@H]2CC[NH2+]C2)cc1)c1cc(Cl)cc2[nH]ncc12",
+        "O=C(Nc1ccc([C@H]2CC[NH2+]C2)cc1)c1cc(Cl)cc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_185": {
+      "ligand_id": "blind_challenge_185",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cccc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cccc2[nH]ncc12",
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cccc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_189": {
+      "ligand_id": "blind_challenge_189",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "[NH3+][C@H]1CCc2cc(NC(=O)c3cc(Cl)cc4[nH]ncc34)ccc21",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "[NH3+][C@H]1CCc2cc(NC(=O)c3cc(Cl)cc4[nH]ncc34)ccc21",
+        "[NH3+][C@H]1CCc2cc(NC(=O)c3cc(Cl)cc4n[nH]cc34)ccc21"
+      ]
+    },
+    "blind_challenge_192": {
+      "ligand_id": "blind_challenge_192",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(NCc1ccc(F)cc1)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(NCc1ccc(F)cc1)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+        "O=C(NCc1ccc(F)cc1)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_196": {
+      "ligand_id": "blind_challenge_196",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1nccc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1nccc2[nH]ncc12",
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1nccc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_197": {
+      "ligand_id": "blind_challenge_197",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "N#C[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "N#C[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2[nH]ncc12",
+        "N#C[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_200": {
+      "ligand_id": "blind_challenge_200",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)OCC[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccc2c(c1)OCC[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+        "O=C(Nc1ccc2c(c1)OCC[NH2+]C2)c1cc(Cl)cc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_203": {
+      "ligand_id": "blind_challenge_203",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "Cc1n[nH]c2nc(Cl)cc(C(=O)Nc3ccc4c(c3)C[NH2+]C4)c12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "Cc1n[nH]c2nc(Cl)cc(C(=O)Nc3ccc4c(c3)C[NH2+]C4)c12",
+        "Cc1[nH]nc2nc(Cl)cc(C(=O)Nc3ccc4c(c3)C[NH2+]C4)c12"
+      ]
+    },
+    "blind_challenge_204": {
+      "ligand_id": "blind_challenge_204",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1ccc(F)c2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1ccc(F)c2[nH]ncc12",
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1ccc(F)c2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_205": {
+      "ligand_id": "blind_challenge_205",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1c(Br)cc(Cl)c2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1c(Br)cc(Cl)c2[nH]ncc12",
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1c(Br)cc(Cl)c2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_207": {
+      "ligand_id": "blind_challenge_207",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "Cc1ccc(C(=O)Nc2ccc3c(c2)C[NH2+]C3)c2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "Cc1ccc(C(=O)Nc2ccc3c(c2)C[NH2+]C3)c2[nH]ncc12",
+        "Cc1ccc(C(=O)Nc2ccc3c(c2)C[NH2+]C3)c2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_209": {
+      "ligand_id": "blind_challenge_209",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)nc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)nc2[nH]ncc12",
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)nc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_210": {
+      "ligand_id": "blind_challenge_210",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Br)cc2[nH]c([C@H]3CCOC3)nc12",
+      "tautomer_classes": [
+        "benzimidazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Br)cc2[nH]c([C@H]3CCOC3)nc12",
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Br)cc2nc([C@H]3CCOC3)[nH]c12"
+      ]
+    },
+    "blind_challenge_240": {
+      "ligand_id": "blind_challenge_240",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "[NH3+]Cc1cccc(NC(=O)c2cc(Cl)cc3[nH]ncc23)c1",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "[NH3+]Cc1cccc(NC(=O)c2cc(Cl)cc3[nH]ncc23)c1",
+        "[NH3+]Cc1cccc(NC(=O)c2cc(Cl)cc3n[nH]cc23)c1"
+      ]
+    },
+    "blind_challenge_249": {
+      "ligand_id": "blind_challenge_249",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(O)nc(C2CC2)c1",
+      "tautomer_classes": [
+        "pyridone_hydroxypyridine"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(O)nc(C2CC2)c1",
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(C2CC2)[nH]c(=O)c1"
+      ]
+    },
+    "blind_challenge_251": {
+      "ligand_id": "blind_challenge_251",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "C=CC[C@H]1[NH2+]Cc2cc(NC(=O)c3cc(Cl)cc4[nH]ncc34)ccc21",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "C=CC[C@H]1[NH2+]Cc2cc(NC(=O)c3cc(Cl)cc4[nH]ncc34)ccc21",
+        "C=CC[C@H]1[NH2+]Cc2cc(NC(=O)c3cc(Cl)cc4n[nH]cc34)ccc21"
+      ]
+    },
+    "blind_challenge_255": {
+      "ligand_id": "blind_challenge_255",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2[nH+]c[nH]c2c1)c1cc(F)cc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccc2[nH+]c[nH]c2c1)c1cc(F)cc2[nH]ncc12",
+        "O=C(Nc1ccc2[nH+]c[nH]c2c1)c1cc(F)cc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_258": {
+      "ligand_id": "blind_challenge_258",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "C[NH+]1Cc2cc(NC(=O)c3cc(Cl)cc4[nH]ncc34)ccc2C1(C)C",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "C[NH+]1Cc2cc(NC(=O)c3cc(Cl)cc4[nH]ncc34)ccc2C1(C)C",
+        "C[NH+]1Cc2cc(NC(=O)c3cc(Cl)cc4n[nH]cc34)ccc2C1(C)C"
+      ]
+    },
+    "blind_challenge_263": {
+      "ligand_id": "blind_challenge_263",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "[NH3+]C[C@H]1CC[C@@H](NC(=O)c2cc(Cl)cc3[nH]ncc23)CC1",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "[NH3+]C[C@H]1CC[C@@H](NC(=O)c2cc(Cl)cc3[nH]ncc23)CC1",
+        "[NH3+]C[C@H]1CC[C@@H](NC(=O)c2cc(Cl)cc3n[nH]cc23)CC1"
+      ]
+    },
+    "blind_challenge_267": {
+      "ligand_id": "blind_challenge_267",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Br)cc2[nH]c([C@H]3CCCO3)nc12",
+      "tautomer_classes": [
+        "benzimidazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Br)cc2[nH]c([C@H]3CCCO3)nc12",
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Br)cc2nc([C@H]3CCCO3)[nH]c12"
+      ]
+    },
+    "blind_challenge_269": {
+      "ligand_id": "blind_challenge_269",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "C=CC[C@H]1[NH2+]Cc2cc(NC(=O)c3cc(F)cc4[nH]ncc34)ccc21",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "C=CC[C@H]1[NH2+]Cc2cc(NC(=O)c3cc(F)cc4[nH]ncc34)ccc21",
+        "C=CC[C@H]1[NH2+]Cc2cc(NC(=O)c3cc(F)cc4n[nH]cc34)ccc21"
+      ]
+    },
+    "blind_challenge_270": {
+      "ligand_id": "blind_challenge_270",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1cc2c(cc1Br)C[NH2+]C2)c1cc(F)cc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1cc2c(cc1Br)C[NH2+]C2)c1cc(F)cc2[nH]ncc12",
+        "O=C(Nc1cc2c(cc1Br)C[NH2+]C2)c1cc(F)cc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_273": {
+      "ligand_id": "blind_challenge_273",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "CCOCC1(c2nc3c(C(=O)Nc4ccc5c(c4)C[NH2+]C5)cc(Cl)cc3[nH]2)CC1",
+      "tautomer_classes": [
+        "benzimidazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "CCOCC1(c2nc3c(C(=O)Nc4ccc5c(c4)C[NH2+]C5)cc(Cl)cc3[nH]2)CC1",
+        "CCOCC1(c2nc3cc(Cl)cc(C(=O)Nc4ccc5c(c4)C[NH2+]C5)c3[nH]2)CC1"
+      ]
+    },
+    "blind_challenge_275": {
+      "ligand_id": "blind_challenge_275",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]c(COc3ccccn3)nc12",
+      "tautomer_classes": [
+        "benzimidazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]c(COc3ccccn3)nc12",
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2nc(COc3ccccn3)[nH]c12"
+      ]
+    },
+    "blind_challenge_276": {
+      "ligand_id": "blind_challenge_276",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]c(-c3cnccc3O)nc12",
+      "tautomer_classes": [
+        "benzimidazole",
+        "pyridone_hydroxypyridine"
+      ],
+      "n_tautomers": 4,
+      "tautomers": [
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]c(-c3cnccc3O)nc12",
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]c(-c3c[nH]ccc3=O)nc12",
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2nc(-c3c[nH]ccc3=O)[nH]c12",
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2nc(-c3cnccc3O)[nH]c12"
+      ]
+    },
+    "blind_challenge_277": {
+      "ligand_id": "blind_challenge_277",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1ccc(C2CC[NH2+]CC2)cc1)c1cc(Cl)cc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccc(C2CC[NH2+]CC2)cc1)c1cc(Cl)cc2[nH]ncc12",
+        "O=C(Nc1ccc(C2CC[NH2+]CC2)cc1)c1cc(Cl)cc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_279": {
+      "ligand_id": "blind_challenge_279",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "C[NH+]1Cc2ccc(NC(=O)c3cc(Cl)cc4[nH]ncc34)cc2C1",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "C[NH+]1Cc2ccc(NC(=O)c3cc(Cl)cc4[nH]ncc34)cc2C1",
+        "C[NH+]1Cc2ccc(NC(=O)c3cc(Cl)cc4n[nH]cc34)cc2C1"
+      ]
+    },
+    "blind_challenge_280": {
+      "ligand_id": "blind_challenge_280",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]CC2)c1cc(Cl)cc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccc2c(c1)C[NH2+]CC2)c1cc(Cl)cc2[nH]ncc12",
+        "O=C(Nc1ccc2c(c1)C[NH2+]CC2)c1cc(Cl)cc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_281": {
+      "ligand_id": "blind_challenge_281",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "Fc1cc(CNc2ccc3c(c2)C[NH2+]C3)c2cn[nH]c2c1",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "Fc1cc(CNc2ccc3c(c2)C[NH2+]C3)c2cn[nH]c2c1",
+        "Fc1cc(CNc2ccc3c(c2)C[NH2+]C3)c2c[nH]nc2c1"
+      ]
+    },
+    "blind_challenge_286": {
+      "ligand_id": "blind_challenge_286",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1cc2c(c(C3=CC[C@H](O)CC3)c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1cc2c(c(C3=CC[C@H](O)CC3)c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+        "O=C(Nc1cc2c(c(C3=CC[C@H](O)CC3)c1)C[NH2+]C2)c1cc(Cl)cc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_287": {
+      "ligand_id": "blind_challenge_287",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "C=CC[C@H]1[NH2+]Cc2cc(N[C@H](C(=O)NC(C)C)c3cc(Cl)cc4[nH]ncc34)ccc21",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "C=CC[C@H]1[NH2+]Cc2cc(N[C@H](C(=O)NC(C)C)c3cc(Cl)cc4[nH]ncc34)ccc21",
+        "C=CC[C@H]1[NH2+]Cc2cc(N[C@H](C(=O)NC(C)C)c3cc(Cl)cc4n[nH]cc34)ccc21"
+      ]
+    },
+    "blind_challenge_289": {
+      "ligand_id": "blind_challenge_289",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "CC(C)NC(=O)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2cn[nH]c12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "CC(C)NC(=O)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2cn[nH]c12",
+        "CC(C)NC(=O)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2c[nH]nc12"
+      ]
+    },
+    "blind_challenge_291": {
+      "ligand_id": "blind_challenge_291",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1cc2c(cc1C1CC1)C[NH2+]C2)c1cc(F)cc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1cc2c(cc1C1CC1)C[NH2+]C2)c1cc(F)cc2[nH]ncc12",
+        "O=C(Nc1cc2c(cc1C1CC1)C[NH2+]C2)c1cc(F)cc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_293": {
+      "ligand_id": "blind_challenge_293",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH+](CC(F)F)C2)c1cc(Cl)cc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccc2c(c1)C[NH+](CC(F)F)C2)c1cc(Cl)cc2[nH]ncc12",
+        "O=C(Nc1ccc2c(c1)C[NH+](CC(F)F)C2)c1cc(Cl)cc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_297": {
+      "ligand_id": "blind_challenge_297",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "C[C@@H]([NH3+])c1ccc(NC(=O)c2cc(Cl)cc3[nH]ncc23)cc1",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "C[C@@H]([NH3+])c1ccc(NC(=O)c2cc(Cl)cc3[nH]ncc23)cc1",
+        "C[C@@H]([NH3+])c1ccc(NC(=O)c2cc(Cl)cc3n[nH]cc23)cc1"
+      ]
+    },
+    "blind_challenge_299": {
+      "ligand_id": "blind_challenge_299",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "CCOCCC[NH+]1Cc2ccc(NC(=O)c3cc(Cl)cc4[nH]ncc34)cc2C1",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "CCOCCC[NH+]1Cc2ccc(NC(=O)c3cc(Cl)cc4[nH]ncc34)cc2C1",
+        "CCOCCC[NH+]1Cc2ccc(NC(=O)c3cc(Cl)cc4n[nH]cc34)cc2C1"
+      ]
+    },
+    "blind_challenge_301": {
+      "ligand_id": "blind_challenge_301",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "[NH3+][C@H]1CCc2ccc(NC(=O)c3cc(Cl)cc4[nH]ncc34)cc21",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "[NH3+][C@H]1CCc2ccc(NC(=O)c3cc(Cl)cc4[nH]ncc34)cc21",
+        "[NH3+][C@H]1CCc2ccc(NC(=O)c3cc(Cl)cc4n[nH]cc34)cc21"
+      ]
+    },
+    "blind_challenge_303": {
+      "ligand_id": "blind_challenge_303",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(=O)[nH]c2c(F)cccc12",
+      "tautomer_classes": [
+        "pyridone_hydroxypyridine"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(=O)[nH]c2c(F)cccc12",
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(O)nc2c(F)cccc12"
+      ]
+    },
+    "blind_challenge_304": {
+      "ligand_id": "blind_challenge_304",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "[NH3+][C@H]1Cc2ccc(NC(=O)c3cc(Cl)cc4[nH]ncc34)cc2C1",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "[NH3+][C@H]1Cc2ccc(NC(=O)c3cc(Cl)cc4[nH]ncc34)cc2C1",
+        "[NH3+][C@H]1Cc2ccc(NC(=O)c3cc(Cl)cc4n[nH]cc34)cc2C1"
+      ]
+    },
+    "blind_challenge_305": {
+      "ligand_id": "blind_challenge_305",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "[NH3+]Cc1ccc(NC(=O)c2cc(Cl)cc3[nH]ncc23)cc1F",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "[NH3+]Cc1ccc(NC(=O)c2cc(Cl)cc3[nH]ncc23)cc1F",
+        "[NH3+]Cc1ccc(NC(=O)c2cc(Cl)cc3n[nH]cc23)cc1F"
+      ]
+    },
+    "blind_challenge_306": {
+      "ligand_id": "blind_challenge_306",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "[NH3+][C@H]1CCCc2ccc(NC(=O)c3cc(Cl)cc4[nH]ncc34)cc21",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "[NH3+][C@H]1CCCc2ccc(NC(=O)c3cc(Cl)cc4[nH]ncc34)cc21",
+        "[NH3+][C@H]1CCCc2ccc(NC(=O)c3cc(Cl)cc4n[nH]cc34)cc21"
+      ]
+    },
+    "blind_challenge_307": {
+      "ligand_id": "blind_challenge_307",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "CNC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "CNC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2[nH]ncc12",
+        "CNC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_308": {
+      "ligand_id": "blind_challenge_308",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "COCCC[NH+]1Cc2ccc(NC(=O)c3cc(Cl)cc4[nH]ncc34)cc2C1",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "COCCC[NH+]1Cc2ccc(NC(=O)c3cc(Cl)cc4[nH]ncc34)cc2C1",
+        "COCCC[NH+]1Cc2ccc(NC(=O)c3cc(Cl)cc4n[nH]cc34)cc2C1"
+      ]
+    },
+    "blind_challenge_309": {
+      "ligand_id": "blind_challenge_309",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Br)cc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Br)cc2[nH]ncc12",
+        "O=C(Nc1ccc2c(c1)C[NH2+]C2)c1cc(Br)cc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_310": {
+      "ligand_id": "blind_challenge_310",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "CNC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "CNC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+        "CNC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_313": {
+      "ligand_id": "blind_challenge_313",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "C[NH2+]Cc1ccc(NC(=O)c2cc(Cl)cc3[nH]ncc23)cc1",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "C[NH2+]Cc1ccc(NC(=O)c2cc(Cl)cc3[nH]ncc23)cc1",
+        "C[NH2+]Cc1ccc(NC(=O)c2cc(Cl)cc3n[nH]cc23)cc1"
+      ]
+    },
+    "blind_challenge_314": {
+      "ligand_id": "blind_challenge_314",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "CC[NH2+]Cc1ccc(NC(=O)c2cc(Cl)cc3[nH]ncc23)cc1",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "CC[NH2+]Cc1ccc(NC(=O)c2cc(Cl)cc3[nH]ncc23)cc1",
+        "CC[NH2+]Cc1ccc(NC(=O)c2cc(Cl)cc3n[nH]cc23)cc1"
+      ]
+    },
+    "blind_challenge_315": {
+      "ligand_id": "blind_challenge_315",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(NCc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(NCc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+        "O=C(NCc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_316": {
+      "ligand_id": "blind_challenge_316",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "Cc1ccc(NC(=O)c2cc(Cl)cc3[nH]ncc23)cc1C[NH3+]",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "Cc1ccc(NC(=O)c2cc(Cl)cc3[nH]ncc23)cc1C[NH3+]",
+        "Cc1ccc(NC(=O)c2cc(Cl)cc3n[nH]cc23)cc1C[NH3+]"
+      ]
+    },
+    "blind_challenge_339": {
+      "ligand_id": "blind_challenge_339",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "Cc1cnccc1-c1cc(NC(=O)c2cc(F)cc3[nH]ncc23)cc2c1C[NH2+]C2",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "Cc1cnccc1-c1cc(NC(=O)c2cc(F)cc3[nH]ncc23)cc2c1C[NH2+]C2",
+        "Cc1cnccc1-c1cc(NC(=O)c2cc(F)cc3n[nH]cc23)cc2c1C[NH2+]C2"
+      ]
+    },
+    "blind_challenge_340": {
+      "ligand_id": "blind_challenge_340",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "C=C[C@H]1[NH2+]Cc2cc(NC(=O)c3cc(F)cc4[nH]ncc34)ccc21",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "C=C[C@H]1[NH2+]Cc2cc(NC(=O)c3cc(F)cc4[nH]ncc34)ccc21",
+        "C=C[C@H]1[NH2+]Cc2cc(NC(=O)c3cc(F)cc4n[nH]cc34)ccc21"
+      ]
+    },
+    "blind_challenge_364": {
+      "ligand_id": "blind_challenge_364",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "CC1=C(c2cc(NC(=O)c3cc(Cl)cc4[nH]ncc34)cc3c2C[NH2+]C3)CCC1=O",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "CC1=C(c2cc(NC(=O)c3cc(Cl)cc4[nH]ncc34)cc3c2C[NH2+]C3)CCC1=O",
+        "CC1=C(c2cc(NC(=O)c3cc(Cl)cc4n[nH]cc34)cc3c2C[NH2+]C3)CCC1=O"
+      ]
+    },
+    "blind_challenge_365": {
+      "ligand_id": "blind_challenge_365",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(NCC(F)F)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(F)cc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(NCC(F)F)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(F)cc2[nH]ncc12",
+        "O=C(NCC(F)F)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(F)cc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_366": {
+      "ligand_id": "blind_challenge_366",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1cc2c(cc1Br)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1cc2c(cc1Br)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+        "O=C(Nc1cc2c(cc1Br)C[NH2+]C2)c1cc(Cl)cc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_367": {
+      "ligand_id": "blind_challenge_367",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "CNC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2[nH]c(C(F)(F)F)nc12",
+      "tautomer_classes": [
+        "benzimidazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "CNC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2[nH]c(C(F)(F)F)nc12",
+        "CNC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cccc2nc(C(F)(F)F)[nH]c12"
+      ]
+    },
+    "blind_challenge_368": {
+      "ligand_id": "blind_challenge_368",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+][C@H]2C[C@H](O)CO)c1cc(F)cc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccc2c(c1)C[NH2+][C@H]2C[C@H](O)CO)c1cc(F)cc2[nH]ncc12",
+        "O=C(Nc1ccc2c(c1)C[NH2+][C@H]2C[C@H](O)CO)c1cc(F)cc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_369": {
+      "ligand_id": "blind_challenge_369",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "CNC(=O)[C@H](Nc1cc(Cl)cc2[nH]ncc12)c1ccc2c(c1)C[NH2+]C2",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "CNC(=O)[C@H](Nc1cc(Cl)cc2[nH]ncc12)c1ccc2c(c1)C[NH2+]C2",
+        "CNC(=O)[C@H](Nc1cc(Cl)cc2n[nH]cc12)c1ccc2c(c1)C[NH2+]C2"
+      ]
+    },
+    "blind_challenge_372": {
+      "ligand_id": "blind_challenge_372",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(NCC(F)F)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(NCC(F)F)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+        "O=C(NCC(F)F)[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_375": {
+      "ligand_id": "blind_challenge_375",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "CC(C)NC(=O)[C@H](Nc1ccc2c(c1)C[NH+](C)C2(C)C)c1cc(Cl)cc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "CC(C)NC(=O)[C@H](Nc1ccc2c(c1)C[NH+](C)C2(C)C)c1cc(Cl)cc2[nH]ncc12",
+        "CC(C)NC(=O)[C@H](Nc1ccc2c(c1)C[NH+](C)C2(C)C)c1cc(Cl)cc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_382": {
+      "ligand_id": "blind_challenge_382",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1cc2c(c(-c3ccnnc3)c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1cc2c(c(-c3ccnnc3)c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+        "O=C(Nc1cc2c(c(-c3ccnnc3)c1)C[NH2+]C2)c1cc(Cl)cc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_383": {
+      "ligand_id": "blind_challenge_383",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(Nc1ccc2c(c1)C[NH2+][C@H]2CCO)c1cc(F)cc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(Nc1ccc2c(c1)C[NH2+][C@H]2CCO)c1cc(F)cc2[nH]ncc12",
+        "O=C(Nc1ccc2c(c1)C[NH2+][C@H]2CCO)c1cc(F)cc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_384": {
+      "ligand_id": "blind_challenge_384",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "Cc1cc(-c2cc(F)cc(C(=O)Nc3ccc4c(c3)C[NH2+]C4)c2)[nH]n1",
+      "tautomer_classes": [
+        "pyrazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "Cc1cc(-c2cc(F)cc(C(=O)Nc3ccc4c(c3)C[NH2+]C4)c2)[nH]n1",
+        "Cc1cc(-c2cc(F)cc(C(=O)Nc3ccc4c(c3)C[NH2+]C4)c2)n[nH]1"
+      ]
+    },
+    "blind_challenge_387": {
+      "ligand_id": "blind_challenge_387",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "O=C(O)CCCc1cc(NC(=O)c2cc(F)cc3[nH]ncc23)cc2c1C[NH2+]C2",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C(O)CCCc1cc(NC(=O)c2cc(F)cc3[nH]ncc23)cc2c1C[NH2+]C2",
+        "O=C(O)CCCc1cc(NC(=O)c2cc(F)cc3n[nH]cc23)cc2c1C[NH2+]C2"
+      ]
+    },
+    "blind_challenge_389": {
+      "ligand_id": "blind_challenge_389",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "CNC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]c(-c3ccccc3)nc12",
+      "tautomer_classes": [
+        "benzimidazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "CNC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]c(-c3ccccc3)nc12",
+        "CNC(=O)[C@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2nc(-c3ccccc3)[nH]c12"
+      ]
+    },
+    "blind_challenge_394": {
+      "ligand_id": "blind_challenge_394",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "OCC#C[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "OCC#C[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2[nH]ncc12",
+        "OCC#C[C@@H](Nc1ccc2c(c1)C[NH2+]C2)c1cc(Cl)cc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_395": {
+      "ligand_id": "blind_challenge_395",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "[NH3+][C@@H]1CC[C@H](c2ccc(NC(=O)c3cc(Cl)cc4[nH]ncc34)cc2)C1",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "[NH3+][C@@H]1CC[C@H](c2ccc(NC(=O)c3cc(Cl)cc4[nH]ncc34)cc2)C1",
+        "[NH3+][C@@H]1CC[C@H](c2ccc(NC(=O)c3cc(Cl)cc4n[nH]cc34)cc2)C1"
+      ]
+    },
+    "blind_challenge_397": {
+      "ligand_id": "blind_challenge_397",
+      "formal_charge": 1,
+      "canonical_ph48_smiles": "Cc1cc(C[NH3+])cc(NC(=O)c2cc(Cl)cc3[nH]ncc23)c1",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "Cc1cc(C[NH3+])cc(NC(=O)c2cc(Cl)cc3[nH]ncc23)c1",
+        "Cc1cc(C[NH3+])cc(NC(=O)c2cc(Cl)cc3n[nH]cc23)c1"
+      ]
+    }
+  },
+  "deprot_protomer_state_targets": {
+    "blind_challenge_083": {
+      "ligand_id": "blind_challenge_083",
+      "formal_charge_deprot": -1,
+      "smiles_deprot": "O=C([O-])c1cccc(NC(=O)c2cccc3[nH]ncc23)c1",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C([O-])c1cccc(NC(=O)c2cccc3[nH]ncc23)c1",
+        "O=C([O-])c1cccc(NC(=O)c2cccc3n[nH]cc23)c1"
+      ]
+    },
+    "blind_challenge_255": {
+      "ligand_id": "blind_challenge_255",
+      "formal_charge_deprot": 0,
+      "smiles_deprot": "O=C(Nc1ccc2nc[nH]c2c1)c1cc(F)cc2[nH]ncc12",
+      "tautomer_classes": [
+        "benzimidazole",
+        "indazole"
+      ],
+      "n_tautomers": 4,
+      "tautomers": [
+        "O=C(Nc1ccc2nc[nH]c2c1)c1cc(F)cc2[nH]ncc12",
+        "O=C(Nc1ccc2[nH]cnc2c1)c1cc(F)cc2[nH]ncc12",
+        "O=C(Nc1ccc2[nH]cnc2c1)c1cc(F)cc2n[nH]cc12",
+        "O=C(Nc1ccc2nc[nH]c2c1)c1cc(F)cc2n[nH]cc12"
+      ]
+    },
+    "blind_challenge_387": {
+      "ligand_id": "blind_challenge_387",
+      "formal_charge_deprot": 0,
+      "smiles_deprot": "O=C([O-])CCCc1cc(NC(=O)c2cc(F)cc3[nH]ncc23)cc2c1C[NH2+]C2",
+      "tautomer_classes": [
+        "indazole"
+      ],
+      "n_tautomers": 2,
+      "tautomers": [
+        "O=C([O-])CCCc1cc(NC(=O)c2cc(F)cc3[nH]ncc23)cc2c1C[NH2+]C2",
+        "O=C([O-])CCCc1cc(NC(=O)c2cc(F)cc3n[nH]cc23)cc2c1C[NH2+]C2"
+      ]
+    }
+  }
+}

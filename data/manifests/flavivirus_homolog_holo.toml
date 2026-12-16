@@ -1,0 +1,18 @@
+name = "flavivirus-ns2b-ns3-homolog-holo"
+version = "0.1.0"
+
+[[source]]
+id = "rcsb"
+as_of = 2026-12-09
+
+[source.select]
+ids_file = "flavivirus_homolog_pdb_ids.txt"
+record_sets = [
+  "entries",
+  "polymer_entities",
+  "assemblies",
+  "binding_affinities",
+  "citations",
+  "files",
+]
+files = ["mmcif", "sf_cif", "validation_cif", "ccd_cif"]

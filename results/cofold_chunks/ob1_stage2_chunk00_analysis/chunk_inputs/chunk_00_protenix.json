@@ -1,0 +1,2211 @@
+[
+  {
+    "name": "blind_challenge_002_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "O=C(Nc1ccc2c(c1)CNC2)c1cccn2nccc12",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_004_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "O=C(Nc1ccc2c(c1)CNC2)c1nccc2cc[nH]c12",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_008_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "O=C(Nc1ccc2c(c1)NCC2)c1cccc2cc[nH]c12",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_010_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "O=C(Nc1ccc2c(c1)CNC2)c1cccc2ccnn12",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_011_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "O=C(Nc1ccc2c(c1)CCN2)c1cccc2cc[nH]c12",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_014_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "c1cc([C@@H]2CCCNC2)on1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_015_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "c1cncc([C@@H]2CNCCN2)c1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_016_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "c1ccc(-c2nc(NCc3ccco3)c3ccccc3n2)nc1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_017_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "c1ccc2[nH]c([C@@H]3CCNC3)nc2c1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_018_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "c1cnc(N2CCNCC2)nc1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_019_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CC(C)C[C@H](NC(=O)[C@@H](C)c1ccccn1)c1nc2ccccc2[nH]1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_020_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CNC(=O)C[C@H]1CCCN1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_021_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "O=C(NCCc1ncc[nH]1)c1cc(Br)cc2[nH]cnc12",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_022_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "Oc1cc2ccccc2n1C1CNC1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_023_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "O=C(Cc1c[nH]c2ccccc12)NCc1ccc(N2CCCC2)nc1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_024_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "O=C(NCCc1c[nH]cn1)c1cc(-c2ccccc2)nc2ccccc12",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_025_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "c1nc([C@@H]2CCCNC2)n2c1CCCC2",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_026_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "Cc1ncc(C)c(N)n1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_027_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "O=C1Nc2ccc(Cl)cc2C1=O",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_028_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "Nc1nc2ccc(Cl)cc2s1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_029_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "Nc1nc2ccccc2s1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_030_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "c1ccc(-n2ccnc2)cc1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_032_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CC(=O)c1c[nH]c2cc(F)ccc12",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_033_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "O=C1Nc2ccccc2C1=O",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_034_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "O=C(O)Cc1ccccc1O",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_039_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "NC(=O)c1cc(Cl)ccc1N",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_040_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "Oc1ccc(-n2ccnc2)cc1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_041_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "Cc1cc2nc[nH]c2cc1C",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_043_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "Nc1nc2ccc(F)cc2s1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_044_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "c1cc(-c2ncc[nH]2)ccn1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_048_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "Cc1c[nH]c2cccnc12",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_049_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "Fc1ccc(-c2cc[nH]n2)nc1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_050_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "c1ccc(CNc2ccc3c(n2)CNC3)cc1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_051_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "Cc1ccccc1CNc1ccc2c(c1)CNC2",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_052_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "NS(=O)(=O)c1cccc(CNc2ccc3c(c2)CNC3)c1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_053_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "O=C(O)c1cccc(CNc2ccc3c(c2)CNC3)c1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_055_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "c1ccc(CNc2ccc3c(c2)CNC3)cc1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_056_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "Cc1cc(C(=O)Nc2ccccc2)c2c[nH]nc2c1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_062_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "Cn1c(O)cc2c(C(=O)Nc3ccc4c(c3)CNC4)cccc21",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_063_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "O=C(Nc1ccc2c(c1)CNC2)c1cnc2[nH]ccc2c1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_064_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "Clc1ccccc1CNc1ccc2c(c1)CNC2",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_065_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CN1Cc2ccc(NC(=O)c3cccc4[nH]c(O)cc34)cc2C1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_066_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "CN1Cc2ccc(NCc3ccccc3)cc2C1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_067_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "O=C(Nc1ccc2c(c1)CN(CC(F)F)C2)c1ccc2[nH]ccc2c1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_068_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "O=C(Nc1ccc2c(c1)CNC2)c1ccc2[nH]cc(C3CCNCC3)c2c1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_073_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "O=C(Nc1ccc2c(c1)CNC2)c1ccc2[nH]ccc2n1",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "name": "blind_challenge_074_195aa",
+    "modelSeeds": [
+      101,
+      202,
+      303,
+      404,
+      505,
+      606,
+      707,
+      808,
+      909,
+      1010
+    ],
+    "sequences": [
+      {
+        "proteinChain": {
+          "sequence": "DMYIERAGDITWEKDAEVTGNSPRLDVALDESGDFSLVE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_A/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "proteinChain": {
+          "sequence": "GETTDGVYRVMTRRLLGSTQVGVGVMQEGVFHTMWHVTKGAALRSGEGRLDPYWGDVKQDLVSYCGPWKLDAAWDGLSEVQLLAVPPGERAKNIQTLPGIFKTKDGDIGAVALDYPAGTSGSPILDKCGRVIGLYGNGVVIKNGSYVSAITQGKRE",
+          "count": 1,
+          "msa": {
+            "precomputed_msa_dir": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B",
+            "pairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/pairing.a3m",
+            "unpairedMsaPath": "/content/ob1_repo/analysis_v2/01_holo_library/msa_cache_195aa/chain_B/non_pairing.a3m",
+            "pairing_db": "uniref100"
+          }
+        }
+      },
+      {
+        "ligand": {
+          "ligand": "Brc1cccc(CNc2ccc3c(c2)CNC3)c1",
+          "count": 1
+        }
+      }
+    ]
+  }
+]
