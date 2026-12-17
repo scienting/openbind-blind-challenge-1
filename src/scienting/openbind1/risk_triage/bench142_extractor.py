@@ -17,6 +17,7 @@ from typing import Any
 import gemmi
 import numpy as np
 import pandas as pd
+from numpy.typing import NDArray
 from rdkit import Chem, DataStructs
 from rdkit.Chem import rdMolDescriptors
 
@@ -55,6 +56,29 @@ from scienting.openbind1.risk_triage.pocket_lddt import (
     project_receptor_to_cache,
 )
 from scienting.openbind1.risk_triage.types import GninaOracleConfig
+
+
+def compute_permutation_p_value(
+    perm_stats: NDArray[np.float64],
+    observed: float,
+) -> float:
+    """Return Phipson & Smyth (2010) Monte Carlo permutation p-value ``(b + 1) / (B + 1)``.
+
+    Args:
+        perm_stats: 1D array of null permutation test statistics.
+        observed: Observed test statistic evaluated on unpermuted labels.
+
+    Returns:
+        Strictly positive finite-sample permutation p-value in ``(0, 1]``.
+
+    Raises:
+        ValueError: If ``perm_stats`` is not a non-empty 1D array.
+    """
+    if perm_stats.ndim != 1 or len(perm_stats) == 0:
+        msg = f"perm_stats must be a non-empty 1D array, got shape {perm_stats.shape}"
+        raise ValueError(msg)
+    # Phipson & Smyth (2010), Stat. Appl. Genet. Mol. Biol. 9(1):39: (b + 1) / (B + 1)
+    return float((int(np.sum(perm_stats >= observed)) + 1) / (len(perm_stats) + 1))
 
 
 def _bench142_worker(args: tuple[Any, ...]) -> dict[str, Any]:
@@ -323,7 +347,8 @@ def run_bench142_oof_extraction(
             },
         },
         "combined_perm_null_mean_auroc": float(np.mean(p_aucs)),
-        "combined_perm_p_value": float(np.mean(p_aucs >= rc_m["auroc"])),
+        # Phipson & Smyth (2010): (b + 1) / (B + 1) prevents zero permutation p-values
+        "combined_perm_p_value": compute_permutation_p_value(p_aucs, float(rc_m["auroc"])),
         "rho_lp_oof": safe_spearman(mu_lp_oof, yl),
     }
     out_report_json.parent.mkdir(parents=True, exist_ok=True)

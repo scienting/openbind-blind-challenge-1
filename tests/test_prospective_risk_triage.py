@@ -27,6 +27,7 @@ from scienting.openbind1.risk_triage import (
     build_strict_murcko_folds,
     classify_prospective_tier,
     compute_heavy_physical_geometry,
+    compute_permutation_p_value,
     eval_holo_kernel_for_target,
     extract_ca_map,
     extract_protein_heavy,
@@ -230,6 +231,17 @@ def test_monotone_glm_constraints_non_dead_relu_and_murcko_bootstrap() -> None:
     assert b0_bt.shape == (40,) and b_bt.shape == (40, p)
     assert np.all(np.isfinite(b0_bt)) and np.all(np.isfinite(b_bt))
     assert np.all(b_bt >= -1e-12) and np.all(b_bt[:, 3] <= 1.0 + 1e-12)
+
+    # Phipson & Smyth (2010) permutation p-value: (b + 1) / (B + 1) is strictly positive
+    null_1000 = np.full(1000, 0.50, dtype=np.float64)
+    p_zero_hits = compute_permutation_p_value(null_1000, 0.902)
+    assert p_zero_hits == pytest.approx(1.0 / 1001.0, rel=0.0, abs=1e-15)
+    assert p_zero_hits > 0.0
+    p_partial = compute_permutation_p_value(np.array([0.4, 0.6, 0.9, 0.95], dtype=np.float64), 0.9)
+    assert p_partial == pytest.approx(3.0 / 5.0, rel=0.0, abs=1e-15)
+    assert compute_permutation_p_value(null_1000, 0.50) == pytest.approx(1.0, rel=0.0, abs=1e-15)
+    with pytest.raises(ValueError, match="non-empty 1D"):
+        compute_permutation_p_value(np.array([], dtype=np.float64), 0.5)
 
 
 def test_track2_bootstrap_bessel_calibration_engine_split_and_mnar_monotonicity() -> None:

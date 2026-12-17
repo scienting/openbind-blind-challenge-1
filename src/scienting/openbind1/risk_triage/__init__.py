@@ -4,7 +4,10 @@
 
 from __future__ import annotations
 
-from scienting.openbind1.risk_triage.bench142_extractor import run_bench142_oof_extraction
+from scienting.openbind1.risk_triage.bench142_extractor import (
+    compute_permutation_p_value,
+    run_bench142_oof_extraction,
+)
 from scienting.openbind1.risk_triage.blind400_extractor import run_blind400_diagnostic_extraction
 from scienting.openbind1.risk_triage.calibration import (
     bootstrap_murcko_logistic_replicates,
@@ -115,6 +118,7 @@ __all__ = [
     "compute_bss",
     "compute_ece",
     "compute_heavy_physical_geometry",
+    "compute_permutation_p_value",
     "compute_pocket_mask_for_ligand",
     "compute_raw_signal_diagnostics",
     "deterministic_pam_kmedoids",
