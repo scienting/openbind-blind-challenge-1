@@ -17,15 +17,15 @@
     ]
   },
   "summary": {
-    "total_entries": 462,
+    "total_entries": 463,
     "counts_by_storage_class": {
-      "git_tracked": 431,
-      "release_asset": 9,
-      "generated_on_demand": 22
+      "git_tracked": 434,
+      "release_asset": 8,
+      "generated_on_demand": 21
     },
     "counts_by_stage": {
       "01": 24,
-      "02": 17,
+      "02": 18,
       "03": 226,
       "04": 12,
       "05": 15,
@@ -35,8 +35,8 @@
       "09": 3,
       "10": 9
     },
-    "git_tracked_total_bytes": 13950034,
-    "release_asset_total_bytes": 292900808
+    "git_tracked_total_bytes": 26551329,
+    "release_asset_total_bytes": 280997255
   },
   "checkpoints": [
     {
@@ -401,12 +401,21 @@
     },
     {
       "stage": "02",
+      "rule": "export_molstar_channels",
+      "path": "results/molstar/channels/solvent_channels_summary.json",
+      "storage_class": "git_tracked",
+      "sha256": "a4d2ad379dd74beff8c3e4d719170cef65db36a5bf27332b1fad8e761d9eee2c",
+      "bytes": 3807,
+      "description": "P4_3 2 2 7H2O crystal solvent-channel percolation and pocket-access geometry summary."
+    },
+    {
+      "stage": "02",
       "rule": "export_molstar_{ensembles,pocket_features,density,channels}",
       "path": "results/molstar/**",
       "storage_class": "generated_on_demand",
       "sha256": null,
       "bytes": null,
-      "description": "Styled Mol* (.mvsx) scenes, trimmed CCP4 density maps, solvent channels, and manifests from all 4 Stage-02 export_molstar_* rules (~19 MB)."
+      "description": "Styled Mol* (.mvsx) scenes, trimmed CCP4 density maps, solvent channels, and manifests from all 4 Stage-02 export_molstar_* rules (~19 MB; solvent_channels_summary.json is git_tracked)."
     },
     {
       "stage": "03",
@@ -4037,6 +4046,15 @@
     },
     {
       "stage": "08",
+      "rule": "assemble_base",
+      "path": "results/releases/base_assembly.telemetry.json",
+      "storage_class": "git_tracked",
+      "sha256": "41451b54949b0c986620da138b93fa3de64cdd45bd94ef913db20601ae6e3052",
+      "bytes": 693935,
+      "description": "Intermediate 400-target Stage-08 base assembly telemetry JSON (CORE v2.2 + Hybrid cascade)."
+    },
+    {
+      "stage": "08",
       "rule": "build_submission",
       "path": "results/releases/submission.telemetry.json",
       "storage_class": "git_tracked",
@@ -4046,18 +4064,9 @@
     },
     {
       "stage": "08",
-      "rule": "assemble_base",
-      "path": "results/releases/base_assembly.zip",
-      "storage_class": "release_asset",
-      "sha256": "2eeebd3e9144550c325564008370b1c067013c27962b3028dacce31f55ce3dd4",
-      "bytes": 11904652,
-      "description": "Intermediate 400-target Stage-08 base assembly archive (CORE v2.2 + Hybrid cascade)."
-    },
-    {
-      "stage": "08",
       "rule": "build_submission",
       "path": "results/releases/submission.zip",
-      "storage_class": "release_asset",
+      "storage_class": "git_tracked",
       "sha256": "730f804fb3f55df0946fe764bf98e893deb75f4ede63c3f4e6174609ac5e5b72",
       "bytes": 11903553,
       "description": "Final 400-target certified OpenBind Blind Challenge 1 submission archive (S10)."
@@ -4065,11 +4074,11 @@
     {
       "stage": "08",
       "rule": "assemble_base",
-      "path": "results/releases/base_assembly.telemetry.json",
-      "storage_class": "generated_on_demand",
-      "sha256": null,
-      "bytes": null,
-      "description": "Intermediate 400-target Stage-08 base assembly telemetry JSON regenerated in replay."
+      "path": "results/releases/base_assembly.zip",
+      "storage_class": "release_asset",
+      "sha256": "2eeebd3e9144550c325564008370b1c067013c27962b3028dacce31f55ce3dd4",
+      "bytes": 11904652,
+      "description": "Intermediate 400-target Stage-08 base assembly archive (CORE v2.2 + Hybrid cascade)."
     },
     {
       "stage": "08",

@@ -2,7 +2,7 @@
 
 This guide traces the exact commands behind [Scienting](https://scient.ing/)'s final [OpenBind Blind Challenge 1](https://huggingface.co/spaces/openadmet/openbind-blind-challenge-1) submission (`results/releases/submission.zip`, `sha256: 730f804fb3f5...`, `73.0%` / `146/200` public-200 success, `400/400` [PoseBusters](https://github.com/maabuu/posebusters) `v0.6.5`).
 Read [`stages/README.md`](stages/README.md) for equations, design guardrails, and physical caveats at each stage.
-Check [`CHECKPOINTS.md`](CHECKPOINTS.md), [`data/README.md`](data/README.md), [`results/README.md`](results/README.md), and [`results/audit/checkpoint_manifest.json`](results/audit/checkpoint_manifest.json) for all `462` checkpoint digests.
+Check [`CHECKPOINTS.md`](CHECKPOINTS.md), [`data/README.md`](data/README.md), [`results/README.md`](results/README.md), and [`results/audit/checkpoint_manifest.json`](results/audit/checkpoint_manifest.json) for all `463` checkpoint digests.
 
 ## 0. Environment Setup, Modes, and Prerequisites
 
@@ -11,10 +11,10 @@ The workflow in [`workflow/Snakefile`](workflow/Snakefile) runs in two explicit 
 
 | Mode / Workflow Target | Prerequisites on Disk | Runtime Environment | Scope |
 |---|---|---|---|
-| **Fresh-clone offline checks** (`check-all`, manifest, `verify-provenance`, `dag-check-gpu`) | Git clone only (zero external archives) | Local `pixi run -e dev` | Lint, strict `mypy`, `215` tests (`~40 s`), `462` checkpoint checks, `195-aa` MSA hashes, and `38`-job `full_gpu` DAG. |
+| **Fresh-clone offline checks** (`check-all`, manifest, `verify-provenance`, `dag-check-gpu`, live `verify`) | Git clone only (`submission.zip` tracked in Git) | Local `pixi run -e dev` | Lint, strict `mypy`, `215` tests (`~40 s`), `463` checkpoint checks, `195-aa` MSA hashes, live `submission.zip` certification, and `38`-job `full_gpu` DAG. |
 | **`mode=replay`** (default, CPU-only) | `7` external input release assets (`track1_physics_trunk.zip` + `6` chunk tarballs) | Local `pixi run -e dev` or `containers/core_cpu.sif` | Verifies inputs, runs Stage-08 assembly (`base_assembly.zip` -> `submission.zip`), and clears Stage-09 gates. |
 | **`mode=full_gpu`** (end-to-end) | Public Stage-07 weights at `/weights` + network for Stage-01 `provsnap` | `--use-singularity` (`core_cpu.sif`, `physics_soak.sif`, `cofold.sif`) | Fetches `955` raw files, rebuilds Stages `02`–`07`, runs generalized Stage-08 assembly, and certifies outputs. |
-| **Opt-in Stage-10 audits** | `submission.zip` (`risk-triage-audit` also needs `logs/09_verification_passed.ok`, companion archives, and all `154` `receptors_154/*.pdb`) | `pixi run -e dev` (`pocket_prior`, `stage0_gate`) or `pixi run -e gnina-audit` (`risk-triage-audit`) | Runs `GATE-001`, soft receptor-state prior, or post-hoc zero-leaderboard risk triage. |
+| **Opt-in Stage-10 audits** | Tracked `submission.zip` (`risk-triage-audit` also needs `logs/09_verification_passed.ok`, companion archives, and all `154` `receptors_154/*.pdb`) | `pixi run -e dev` (`pocket_prior`, `stage0_gate`) or `pixi run -e gnina-audit` (`risk-triage-audit`) | Runs `GATE-001`, soft receptor-state prior, or post-hoc zero-leaderboard risk triage. |
 
 ### Fresh-Clone Offline Smoke Checks (Zero External Archives)
 
@@ -27,7 +27,7 @@ pixi install --locked -e dev
 # Run ruff, strict mypy, and all 215 offline pytest items (~40 s):
 pixi run -e dev check-all
 
-# Verify all 462 Stage 01-10 checkpoint entries and tracked SHA-256 digests:
+# Verify all 463 Stage 01-10 checkpoint entries and tracked SHA-256 digests:
 pixi run -e dev python scripts/build_checkpoint_manifest.py --check
 
 # Verify Stage-01 lockfile presence and offline 195-aa MSA SHA-256 hashes (< 2 s):
@@ -39,7 +39,8 @@ pixi run -e dev dag-check-gpu
 
 ### Companion Release Assets and Replay Boundary
 
-In `mode=replay`, Snakemake consumes **`7`** external input release assets (`results/releases/track1_physics_trunk.zip` and `6` raw co-folding chunk tarballs) to reproduce the other **`2`** release assets (`base_assembly.zip` and `submission.zip`, `9` archives total in [`CHECKPOINTS.md`](CHECKPOINTS.md)).
+In `mode=replay`, Snakemake consumes **`7`** external input release assets (`results/releases/track1_physics_trunk.zip` and `6` raw co-folding chunk tarballs) to reproduce `base_assembly.zip` (the `8`th external `release_asset`) and Git-tracked [`results/releases/submission.zip`](results/releases/submission.zip).
+GitHub Releases mirrors all `9` archives listed in [`CHECKPOINTS.md`](CHECKPOINTS.md).
 Download those `7` input archives from GitHub Releases into their relative paths before inspecting the replay DAG; `pixi run -e dev dag-check` fails with `MissingInputException` on a fresh clone:
 
 ```bash
@@ -50,7 +51,7 @@ pixi run -e dev dag-check
 One post-freeze boundary applies on `HEAD`.
 Post-submission gate hardening unconditionally added Proline-aware peptide (`|d_pep - ideal| <= 0.15 Å`), `omega`, and `ILE`/`THR` `CB` checks to `gates.check_protein_bond_integrity`.
 Because `scripts/select_and_assemble.py` calls that gate in Policy `(a)`, rebuilding `base_assembly.zip` from raw chunk tarballs on `HEAD` rejects `blind_challenge_294` and `blind_challenge_339` directly instead of matching the pre-hardening archive (`2eeebd3e...`).
-To replay `apply_hygiene_rules` and `build_submission` byte-identically against `2eeebd3e...` on `HEAD`, place pinned `base_assembly.zip` and its telemetry on disk (see [`stages/08_assembly/README.md`](stages/08_assembly/README.md)).
+To replay `apply_hygiene_rules` and `build_submission` byte-identically against `2eeebd3e...` on `HEAD`, place pinned `base_assembly.zip` on disk alongside Git-tracked [`base_assembly.telemetry.json`](results/releases/base_assembly.telemetry.json) (see [`stages/08_assembly/README.md`](stages/08_assembly/README.md)).
 
 ### Local Pixi vs. Apptainer Execution (HPC)
 
@@ -230,10 +231,10 @@ Calling `scienting-openbind1 verify --posebusters` runs **MDAnalysis-free** `val
 That CLI skips Gate 2 (isolated official `MDAnalysis`) and Gate 6 (banned receptors and locked-122 drift); see [`stages/09_verification/README.md`](stages/09_verification/README.md) for full `MDAnalysis` re-verification via `scripts/package_and_verify_submission.py`.
 
 ```bash
-# Run the full Stage-09 verification gate via Snakemake (requires submission.zip on disk):
+# Run the full Stage-09 verification gate via Snakemake (submission.zip is tracked in Git):
 pixi run -e dev snakemake --cores 12 logs/09_verification_passed.ok
 
-# Live MDAnalysis-free re-check (gemmi + RDKit + PoseBusters PB-27) on submission.zip:
+# Live MDAnalysis-free re-check (gemmi + RDKit + PoseBusters PB-27) on tracked submission.zip:
 pixi run -e dev scienting-openbind1 verify --posebusters results/releases/submission.zip
 
 # Run static checks, all 215 pytest items (10/10 OST 2.12.0 parity), and the manifest audit:
@@ -248,7 +249,7 @@ pixi run -e dev python scripts/build_checkpoint_manifest.py --check
 **Rules:** [`workflow/rules/10_audits.smk`](workflow/rules/10_audits.smk) · **Docs:** [`stages/10_audits/README.md`](stages/10_audits/README.md)
 
 All three Stage-10 audits stay disabled by default in [`config/workflow.yaml`](config/workflow.yaml) so canonical replay stays byte-identical.
-Live regeneration requires `results/releases/submission.zip` on disk.
+Because [`results/releases/submission.zip`](results/releases/submission.zip) is tracked in Git, `pocket_prior` and `stage0_gate` run directly on a fresh clone.
 Always pass Snakemake **`-f`** here—never `-F`—so Snakemake forces only the single audit rule instead of rebuilding Stages `01`–`09`.
 
 The third audit (`risk-triage-audit`) executes strictly post-hoc downstream of `logs/09_verification_passed.ok` inside the isolated `gnina-audit` Pixi environment with zero leaderboard access (`sys.addaudithook`).
@@ -257,7 +258,7 @@ Ensure `logs/09_verification_passed.ok` (from `replay`), companion Stage-06/07/0
 Mind the threshold: risk triage flags failures at `BiSyRMSD >= 2.0 Å` or `lDDT-PLI <= 0.80`, looser than the official `< 1.5 Å` leaderboard cutoff.
 
 ```bash
-# Soft Tyr161/Asp129 receptor-state prior audit (forces only this rule; needs submission.zip):
+# Soft Tyr161/Asp129 receptor-state prior audit (forces only this rule):
 pixi run -e dev snakemake -f --cores 4 results/audit/pocket_prior_summary.json
 
 # GATE-001 Stage-0 archive check (fail-closed without --metrics-json; see stages/10_audits/README.md):

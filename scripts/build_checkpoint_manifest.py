@@ -8,9 +8,11 @@ Indexes every Stage 01-10 pipeline checkpoint across three storage classes:
 - ``git_tracked``: Every concrete file under ``data/`` and ``results/`` (excluding
   ``.gitkeep`` placeholders, Markdown documentation ``*.md``, and
   ``results/audit/checkpoint_manifest.json`` itself), with exact SHA-256 and byte size.
-- ``release_asset``: All 9 large immutable companion release archives (Track-1 physics
-  trunk, 6 dual-engine raw co-fold tarballs, Stage-08 base assembly, and final
-  submission archive), pinned by exact SHA-256 and byte size.
+- ``release_asset``: All 8 large external companion release archives (Track-1 physics
+  trunk, 6 dual-engine raw co-fold tarballs, and Stage-08 base assembly), pinned by
+  exact SHA-256 and byte size. The final certified submission archive
+  (``results/releases/submission.zip``) is tracked directly in Git and mirrored on
+  GitHub Releases.
 - ``generated_on_demand``: Reproducible raw exports, full receptor/soak directories,
   Mol* visualizations, and intermediate replay telemetry/archives (``sha256: null``,
   ``bytes: null``).
@@ -263,6 +265,11 @@ EXACT_TRACKED_META: dict[str, tuple[str, str, str]] = {
         "analyze_raw_structures",
         "Summary crystallographic statistics JSON across the ZIKV protease corpus.",
     ),
+    "results/molstar/channels/solvent_channels_summary.json": (
+        "02",
+        "export_molstar_channels",
+        "P4_3 2 2 7H2O crystal solvent-channel percolation and pocket-access geometry summary.",
+    ),
     # Stage 03: Categorized mmCIF catalog, clean S1 holo library, Bench-142, 154-receptor std
     "data/holo_library/mmcif_categorized/CATALOG.csv": (
         "03",
@@ -429,11 +436,22 @@ EXACT_TRACKED_META: dict[str, tuple[str, str, str]] = {
         "scripts/select_and_assemble.py --validate-batch0 and read by Stage-08 "
         "apply_hygiene_rules.",
     ),
-    # Stage 08: Submission assembly telemetry
+    # Stage 08: Submission assembly archive and telemetry
+    "results/releases/base_assembly.telemetry.json": (
+        "08",
+        "assemble_base",
+        "Intermediate 400-target Stage-08 base assembly telemetry JSON "
+        "(CORE v2.2 + Hybrid cascade).",
+    ),
     "results/releases/submission.telemetry.json": (
         "08",
         "build_submission",
         "Canonical 400-target submission telemetry, 7 patches, and 4-way certification.",
+    ),
+    "results/releases/submission.zip": (
+        "08",
+        "build_submission",
+        "Final 400-target certified OpenBind Blind Challenge 1 submission archive (S10).",
     ),
     # Stage 09: Certification and provenance audits
     "results/audit/MODEL_PROVENANCE.json": (
@@ -598,17 +616,6 @@ RELEASE_ASSETS: tuple[CheckpointSpec, ...] = (
             "Intermediate 400-target Stage-08 base assembly archive (CORE v2.2 + Hybrid cascade)."
         ),
     ),
-    CheckpointSpec(
-        stage="08",
-        rule="build_submission",
-        path="results/releases/submission.zip",
-        storage_class="release_asset",
-        sha256="730f804fb3f55df0946fe764bf98e893deb75f4ede63c3f4e6174609ac5e5b72",
-        size_bytes=11903553,
-        description=(
-            "Final 400-target certified OpenBind Blind Challenge 1 submission archive (S10)."
-        ),
-    ),
 )
 
 # Reproducible artifacts generated locally on demand (never tracked in Git).
@@ -665,7 +672,8 @@ GENERATED_ON_DEMAND: tuple[CheckpointSpec, ...] = (
         size_bytes=None,
         description=(
             "Styled Mol* (.mvsx) scenes, trimmed CCP4 density maps, solvent channels, "
-            "and manifests from all 4 Stage-02 export_molstar_* rules (~19 MB)."
+            "and manifests from all 4 Stage-02 export_molstar_* rules (~19 MB; "
+            "solvent_channels_summary.json is git_tracked)."
         ),
     ),
     CheckpointSpec(
@@ -781,17 +789,6 @@ GENERATED_ON_DEMAND: tuple[CheckpointSpec, ...] = (
         size_bytes=None,
         description=(
             "Stage-07 6-chunk dual-engine raw co-fold tarball SHA-256 verification sentinel."
-        ),
-    ),
-    CheckpointSpec(
-        stage="08",
-        rule="assemble_base",
-        path="results/releases/base_assembly.telemetry.json",
-        storage_class="generated_on_demand",
-        sha256=None,
-        size_bytes=None,
-        description=(
-            "Intermediate 400-target Stage-08 base assembly telemetry JSON regenerated in replay."
         ),
     ),
     CheckpointSpec(

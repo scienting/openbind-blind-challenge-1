@@ -1,6 +1,6 @@
 # Data Directory Guide
 
-This directory holds the inputs, lockfiles, offline MSAs, crystallographic priors, triage tables, and benchmark fixtures used across Stages `01`–`05`. Lightweight inputs and curated tables live in Git, so CPU replay (`mode=replay`) runs offline out of the box. Raw exports and full receptor mirrors stay gitignored and regenerate under `mode=full_gpu`. See [`CHECKPOINTS.md`](../CHECKPOINTS.md) for the `462`-entry SHA-256 index and [`WALKTHROUGH.md`](../WALKTHROUGH.md) for execution commands.
+This directory holds the inputs, lockfiles, offline MSAs, crystallographic priors, triage tables, and benchmark fixtures used across Stages `01`–`05`. Lightweight inputs and curated tables live in Git, so CPU replay (`mode=replay`) runs offline out of the box. Raw exports and full receptor mirrors stay gitignored and regenerate under `mode=full_gpu`. See [`CHECKPOINTS.md`](../CHECKPOINTS.md) for the `463`-entry SHA-256 index and [`WALKTHROUGH.md`](../WALKTHROUGH.md) for execution commands.
 
 ## Directory Map
 

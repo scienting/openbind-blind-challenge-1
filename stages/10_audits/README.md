@@ -39,7 +39,7 @@ Mind the failure threshold. Risk triage defines failure at **`BiSyRMSD >= 2.0 Å
 
 ## Reproduction
 
-Live Stage-10 regeneration requires `results/releases/submission.zip` on disk. Use Snakemake `-f` rather than `-F` so Snakemake forces only the target audit rule instead of rebuilding Stages 01–09. Complete `pixi run -e dev replay` first so `logs/09_verification_passed.ok` exists before running `gnina-audit`.
+Because [`results/releases/submission.zip`](../../results/releases/submission.zip) is tracked in Git, `pocket_prior` and `stage0_gate` run directly on a fresh clone. Use Snakemake `-f` rather than `-F` so Snakemake forces only the target audit rule instead of rebuilding Stages 01–09. Complete `pixi run -e dev replay` first so `logs/09_verification_passed.ok` exists before running `gnina-audit`.
 
 ```bash
 # Run the soft receptor-state prior audit (forces only this target rule):

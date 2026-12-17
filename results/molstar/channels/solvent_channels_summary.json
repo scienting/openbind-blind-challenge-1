@@ -1,0 +1,173 @@
+{
+  "pdb_id": "7H2O",
+  "spacegroup": "P 43 2 2",
+  "unit_cell_a_b_c_angstrom": [
+    42.593,
+    42.593,
+    216.311
+  ],
+  "unit_cell_angles_deg": [
+    90.0,
+    90.0,
+    90.0
+  ],
+  "grid_shape": [
+    90,
+    90,
+    480
+  ],
+  "grid_spacing_a": 0.5,
+  "connectivity": 26,
+  "pocket_search_radius_a": 3.5,
+  "pocket_search_radius_voxels": 7,
+  "pocket_anchor_source": "bound_orthosteric_ligand:UWD",
+  "pocket_voxel": [
+    72,
+    11,
+    445
+  ],
+  "n_symmetry_mate_copies": 14,
+  "isosurface_contours_a": {
+    "water_channel": 1.4,
+    "ligand_highway": 3.0
+  },
+  "mvsx_file": "10_p4322_solvent_channels.mvsx",
+  "mvsx_bytes": 4075299,
+  "max_channel_clearance_radius_a": 10.46,
+  "critical_bulk_percolation_radius_a": 5.65,
+  "critical_bulk_percolation_diameter_a": 11.3,
+  "critical_pocket_access_radius_a": 3.55,
+  "critical_pocket_access_diameter_a": 7.1,
+  "probe_profile": [
+    {
+      "probe_radius_a": 1.4,
+      "channel_diameter_a": 2.8,
+      "open_volume_pct": 30.31,
+      "percolating_volume_pct": 30.27,
+      "percolates": true,
+      "percolation_axes": [
+        true,
+        true,
+        true
+      ],
+      "pocket_reachable_from_bulk": true
+    },
+    {
+      "probe_radius_a": 2.0,
+      "channel_diameter_a": 4.0,
+      "open_volume_pct": 22.27,
+      "percolating_volume_pct": 22.25,
+      "percolates": true,
+      "percolation_axes": [
+        true,
+        true,
+        true
+      ],
+      "pocket_reachable_from_bulk": true
+    },
+    {
+      "probe_radius_a": 2.5,
+      "channel_diameter_a": 5.0,
+      "open_volume_pct": 17.09,
+      "percolating_volume_pct": 17.09,
+      "percolates": true,
+      "percolation_axes": [
+        true,
+        true,
+        true
+      ],
+      "pocket_reachable_from_bulk": true
+    },
+    {
+      "probe_radius_a": 3.0,
+      "channel_diameter_a": 6.0,
+      "open_volume_pct": 12.96,
+      "percolating_volume_pct": 12.57,
+      "percolates": true,
+      "percolation_axes": [
+        true,
+        true,
+        true
+      ],
+      "pocket_reachable_from_bulk": true
+    },
+    {
+      "probe_radius_a": 3.5,
+      "channel_diameter_a": 7.0,
+      "open_volume_pct": 9.64,
+      "percolating_volume_pct": 9.41,
+      "percolates": true,
+      "percolation_axes": [
+        true,
+        true,
+        false
+      ],
+      "pocket_reachable_from_bulk": true
+    },
+    {
+      "probe_radius_a": 4.0,
+      "channel_diameter_a": 8.0,
+      "open_volume_pct": 7.1,
+      "percolating_volume_pct": 7.04,
+      "percolates": true,
+      "percolation_axes": [
+        true,
+        true,
+        false
+      ],
+      "pocket_reachable_from_bulk": false
+    },
+    {
+      "probe_radius_a": 4.5,
+      "channel_diameter_a": 9.0,
+      "open_volume_pct": 5.22,
+      "percolating_volume_pct": 5.21,
+      "percolates": true,
+      "percolation_axes": [
+        true,
+        true,
+        false
+      ],
+      "pocket_reachable_from_bulk": false
+    },
+    {
+      "probe_radius_a": 5.0,
+      "channel_diameter_a": 10.0,
+      "open_volume_pct": 3.81,
+      "percolating_volume_pct": 3.81,
+      "percolates": true,
+      "percolation_axes": [
+        true,
+        true,
+        false
+      ],
+      "pocket_reachable_from_bulk": false
+    },
+    {
+      "probe_radius_a": 5.5,
+      "channel_diameter_a": 11.0,
+      "open_volume_pct": 2.7,
+      "percolating_volume_pct": 2.7,
+      "percolates": true,
+      "percolation_axes": [
+        true,
+        true,
+        false
+      ],
+      "pocket_reachable_from_bulk": false
+    },
+    {
+      "probe_radius_a": 6.0,
+      "channel_diameter_a": 12.0,
+      "open_volume_pct": 1.9,
+      "percolating_volume_pct": 0.0,
+      "percolates": false,
+      "percolation_axes": [
+        false,
+        false,
+        false
+      ],
+      "pocket_reachable_from_bulk": false
+    }
+  ]
+}

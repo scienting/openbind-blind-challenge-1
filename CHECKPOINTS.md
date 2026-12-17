@@ -1,6 +1,6 @@
 # Stage 01–10 Pipeline Checkpoints
 
-Master ledger of all `462` checkpoints across Stages `01`–`10` in the OpenBind Blind Challenge 1 workflow.
+Master ledger of all `463` checkpoints across Stages `01`–`10` in the OpenBind Blind Challenge 1 workflow.
 It mirrors [`results/audit/checkpoint_manifest.json`](results/audit/checkpoint_manifest.json), built and verified offline by [`scripts/build_checkpoint_manifest.py`](scripts/build_checkpoint_manifest.py).
 Browse directory layouts in [`data/README.md`](data/README.md) and [`results/README.md`](results/README.md); find execution commands in [`WALKTHROUGH.md`](WALKTHROUGH.md) and stage guides under [`stages/`](stages/README.md).
 
@@ -10,10 +10,10 @@ Every entry in [`results/audit/checkpoint_manifest.json`](results/audit/checkpoi
 
 | Storage Class | Entries | Total Bytes | Footprint | Tracking & Verification |
 |---|---:|---:|---|---|
-| `git_tracked` | `431` | `13,950,034` | `13.95 MB` (`13.30 MiB`) | Committed under `data/` and `results/`; SHA-256 and byte sizes verified on disk. |
-| `release_asset` | `9` | `292,900,808` | `292.90 MB` (`279.33 MiB`) | Large immutable `.zip`/`.tar.gz` archives on GitHub Releases; pinned by 64-hex SHA-256 and bytes. |
-| `generated_on_demand` | `22` | — | Regenerated locally | Raw exports, full receptor/soak mirrors, Mol\* scenes, and replay intermediates (`sha256: null`). |
-| **Total** | **`462`** | **`306,850,842`** | **`306.85 MB` (`292.64 MiB`)** | Verified offline by `pixi run -e dev python scripts/build_checkpoint_manifest.py --check`. |
+| `git_tracked` | `434` | `26,551,329` | `26.55 MB` (`25.32 MiB`) | Committed under `data/` and `results/`; SHA-256 and byte sizes verified on disk. |
+| `release_asset` | `8` | `280,997,255` | `281.00 MB` (`267.98 MiB`) | Large external `.zip`/`.tar.gz` archives on GitHub Releases; pinned by 64-hex SHA-256 and bytes. |
+| `generated_on_demand` | `21` | — | Regenerated locally | Raw exports, full receptor/soak mirrors, Mol\* scenes, and replay intermediates (`sha256: null`). |
+| **Total** | **`463`** | **`307,548,584`** | **`307.55 MB` (`293.30 MiB`)** | Verified offline by `pixi run -e dev python scripts/build_checkpoint_manifest.py --check`. |
 
 The `git_tracked` set covers 100% of Git-tracked files under `data/` and `results/` except `.gitkeep` placeholders, Markdown guides (`*.md`), and `results/audit/checkpoint_manifest.json` itself.
 
@@ -22,20 +22,22 @@ The `git_tracked` set covers 100% of Git-tracked files under `data/` and `result
 | Stage | Rules | Docs | Total | Tracked | Release | On-Demand | Primary Artifacts |
 |---|---|---|---:|---:|---:|---:|---|
 | [**01**](#stage-01--input-acquisition-and-offline-msa-provenance) | [`01_data.smk`](workflow/rules/01_data.smk) | [`01`](stages/01_data/README.md) | `24` | `20` | `0` | `4` | [`provsnap`](https://github.com/scienting/provsnap) locks, `195-aa` MSA cache, `7H2O`, `29HN`, Blind-400 CSV |
-| [**02**](#stage-02--native-frame-structure-analysis-and-mol-exports) | [`02_structure_analysis.smk`](workflow/rules/02_structure_analysis.smk) | [`02`](stages/02_structure_analysis/README.md) | `17` | `16` | `0` | `1` | `15` processed Parquets, `crystallographic_stats.json`, Mol\* scenes |
+| [**02**](#stage-02--native-frame-structure-analysis-and-mol-exports) | [`02_structure_analysis.smk`](workflow/rules/02_structure_analysis.smk) | [`02`](stages/02_structure_analysis/README.md) | `18` | `17` | `0` | `1` | `15` processed Parquets, `crystallographic_stats.json`, `solvent_channels_summary.json`, Mol\* scenes |
 | [**03**](#stage-03--closed-p4_3-2-2-holo-library-and-zikv-bench-142) | [`03_holo_library.smk`](workflow/rules/03_holo_library.smk) | [`03`](stages/03_holo_library/README.md) | `226` | `223` | `0` | `3` | `CATALOG.csv`, `187` S1 ligands, receptors, `ZIKV-Bench-142`, `10` OpenStructure (OST `2.12.0`) parity JSONs |
 | [**04**](#stage-04--blind-400-triage-splits-receptor-mapping-and-ligand-prep) | [`04_triage_and_splits.smk`](workflow/rules/04_triage_and_splits.smk) | [`04`](stages/04_triage_and_splits/README.md) | `12` | `12` | `0` | `0` | Blind-400 triage & routing map, `benchmark_splits.json`, compatibility & `pH 4.8` prep audit |
 | [**05**](#stage-05--conserved-waters-mscs-hotspots-protomers-and-soak-shells) | [`05_soak_and_hotspots.smk`](workflow/rules/05_soak_and_hotspots.smk) | [`05`](stages/05_soak_and_hotspots/README.md) | `15` | `13` | `0` | `2` | `154`-receptor waters, `131`-DMSO hotspots, `175` protomers, `7` soak shells, 6-span wall |
 | [**06**](#stage-06--track-1-semiempirical-qm-trunk) | [`06_physics_trunk.smk`](workflow/rules/06_physics_trunk.smk) | [`06`](stages/06_physics_trunk/README.md) | `4` | `0` | `1` | `3` | `track1_physics_trunk.zip` (`cQM-IntCycle` frozen trunk) |
 | [**07**](#stage-07--dual-engine-co-folding-and-a5-fragment-merges) | [`07_cofolding.smk`](workflow/rules/07_cofolding.smk) | [`07`](stages/07_cofolding/README.md) | `146` | `138` | `6` | `2` | `6` co-fold chunk tarballs (`5,560` CIFs) & manifests, `81` `A5` SDFs, Batch-0 validation |
-| [**08**](#stage-08--core-v22-consensus-selection-and-submission-assembly) | [`08_assembly.smk`](workflow/rules/08_assembly.smk) | [`08`](stages/08_assembly/README.md) | `6` | `1` | `2` | `3` | `base_assembly.zip`, `submission.zip`, `submission.telemetry.json` |
+| [**08**](#stage-08--core-v22-consensus-selection-and-submission-assembly) | [`08_assembly.smk`](workflow/rules/08_assembly.smk) | [`08`](stages/08_assembly/README.md) | `6` | `3` | `1` | `2` | `submission.zip`, `submission.telemetry.json`, `base_assembly.telemetry.json`, `base_assembly.zip` |
 | [**09**](#stage-09--independent-certification-and-provenance-audits) | [`09_verification.smk`](workflow/rules/09_verification.smk) | [`09`](stages/09_verification/README.md) | `3` | `2` | `0` | `1` | `MODEL_PROVENANCE.json`, `submission_leaderboard.json`, verification sentinel |
 | [**10**](#stage-10-opt-in--falsification-and-receptor-state-prior-audits) | [`10_audits.smk`](workflow/rules/10_audits.smk) | [`10`](stages/10_audits/README.md) | `9` | `6` | `0` | `3` | `stage0_verdict.json`, `pocket_prior_summary.json`, `blind400_prospective_risk_triage.csv` |
 
-## Companion Release Assets (`9` External Archives)
+## Companion Release Assets (`8` External Archives)
 
-Git ignores these nine large binary archives (`.gitignore`); GitHub Releases distributes them alongside the repository.
-Both [`results/audit/checkpoint_manifest.json`](results/audit/checkpoint_manifest.json) and [`results/audit/MODEL_PROVENANCE.json`](results/audit/MODEL_PROVENANCE.json) pin all nine 64-character SHA-256 digests, while [`config/workflow.yaml`](config/workflow.yaml) pins the three `.zip` archives and [`results/cofold_chunks/SHA256SUMS.txt`](results/cofold_chunks/SHA256SUMS.txt) pins the six co-fold tarballs (plus `18` chunk JSONs).
+Git ignores these eight large binary archives (`.gitignore`); GitHub Releases distributes them alongside the repository.
+GitHub Releases also mirrors the certified final archive [`results/releases/submission.zip`](results/releases/submission.zip) (`sha256: 730f804fb3f5`, `11,903,553` bytes), which is now tracked directly in Git under Stage `08`.
+Both [`results/audit/checkpoint_manifest.json`](results/audit/checkpoint_manifest.json) and [`results/audit/MODEL_PROVENANCE.json`](results/audit/MODEL_PROVENANCE.json) pin all nine archive 64-character SHA-256 digests.
+[`config/workflow.yaml`](config/workflow.yaml) pins the three `.zip` archives, while [`results/cofold_chunks/SHA256SUMS.txt`](results/cofold_chunks/SHA256SUMS.txt) pins the six co-fold tarballs plus `18` chunk JSONs.
 The `ob1_stage2_chunk0*` prefix preserves historical Stage-2 Colab naming verbatim so tarball digests match `SHA256SUMS.txt` byte-for-byte.
 Here, those chunks form Stage `07`.
 
@@ -49,10 +51,9 @@ Here, those chunks form Stage `07`.
 | `07` | `run_cofold_chunk` | `results/cofold_chunks/ob1_stage2_chunk04_analysis/ob1_stage2_chunk04_raw_cofold_outputs.tar.gz` | `c1e2b767daf7` | `43,402,030` | Chunk `04` raw co-fold CIF tarball (`47 × 20` poses). |
 | `07` | `run_cofold_chunk` | `results/cofold_chunks/ob1_stage2_chunk05_analysis/ob1_stage2_chunk05_raw_cofold_outputs.tar.gz` | `fca9582c903c` | `39,649,998` | Chunk `05` raw co-fold CIF tarball (`43 × 20` poses). |
 | `08` | `assemble_base` | `results/releases/base_assembly.zip` | `2eeebd3e9144` | `11,904,652` | Stage-08 400-target base assembly (`CORE v2.2` + Hybrid cascade). |
-| `08` | `build_submission` | `results/releases/submission.zip` | `730f804fb3f5` | `11,903,553` | Final 400-target certified OpenBind Blind Challenge 1 submission. |
 
 For byte-exact CPU replay (`mode=replay`), download `track1_physics_trunk.zip` and the six `ob1_stage2_chunk0{0..5}_raw_cofold_outputs.tar.gz` tarballs into the relative paths above, or rebuild them under `mode=full_gpu`.
-Skip `base_assembly.zip` and `submission.zip` unless certifying Stage `08` directly.
+Skip `base_assembly.zip` unless replaying Stage `08` hygiene against the frozen pre-hardening base directly.
 
 ## Selective Receptor Tracking Policy
 
@@ -94,7 +95,7 @@ See [`data/README.md`](data/README.md#why-four-receptor-paths-exist-dataholo_lib
 
 ### Stage 02 — Native-Frame Structure Analysis and Mol\* Exports
 
-**Rules:** [`workflow/rules/02_structure_analysis.smk`](workflow/rules/02_structure_analysis.smk) · **Docs:** [`stages/02_structure_analysis/README.md`](stages/02_structure_analysis/README.md) · **Manifest Entries:** `17` (`16 git_tracked`, `1 generated_on_demand`)
+**Rules:** [`workflow/rules/02_structure_analysis.smk`](workflow/rules/02_structure_analysis.smk) · **Docs:** [`stages/02_structure_analysis/README.md`](stages/02_structure_analysis/README.md) · **Manifest Entries:** `18` (`17 git_tracked`, `1 generated_on_demand`)
 
 | Class | Rule | Path | SHA-256 (12) | Bytes | Description |
 |---|---|---|---:|---:|---|
@@ -114,7 +115,8 @@ See [`data/README.md`](data/README.md#why-four-receptor-paths-exist-dataholo_lib
 | `git_tracked` | `analyze_raw_structures` | [`solvent_cosolvent_inventory.parquet`](data/processed/solvent_cosolvent_inventory.parquet) | `e60c90a1560b` | `17,974` | Orthosteric DMSO, sulfate, and cosolvent inventory. |
 | `git_tracked` | `analyze_raw_structures` | [`zikv_entries_catalog.parquet`](data/processed/zikv_entries_catalog.parquet) | `c719aa7cb34b` | `13,824` | Master RCSB catalog of ZIKV depositions with release dates. |
 | `git_tracked` | `analyze_raw_structures` | [`results/audit/crystallographic_stats.json`](results/audit/crystallographic_stats.json) | `dba5367b92c8` | `16,083` | Summary crystallographic statistics JSON for reports. |
-| `generated_on_demand` | `export_molstar_{ensembles,pocket_features,density,channels}` | `results/molstar/**` | — | — | Styled Mol\* `.mvsx` scenes, CCP4 maps, and channels (`~19 MB`). |
+| `git_tracked` | `export_molstar_channels` | [`results/molstar/channels/solvent_channels_summary.json`](results/molstar/channels/solvent_channels_summary.json) | `a4d2ad379dd7` | `3,807` | `P4_3 2 2` `7H2O` solvent-channel percolation and pocket-access geometry summary. |
+| `generated_on_demand` | `export_molstar_{ensembles,pocket_features,density,channels}` | `results/molstar/**` | — | — | Styled Mol\* `.mvsx` scenes, CCP4 maps, and channels (`~19 MB`; JSON summary tracked above). |
 
 ### Stage 03 — Closed `P4_3 2 2` Holo Library and `ZIKV-Bench-142`
 
@@ -204,14 +206,14 @@ See [`data/README.md`](data/README.md#why-four-receptor-paths-exist-dataholo_lib
 
 ### Stage 08 — `CORE v2.2` Consensus Selection and Submission Assembly
 
-**Rules:** [`workflow/rules/08_assembly.smk`](workflow/rules/08_assembly.smk) · **Docs:** [`stages/08_assembly/README.md`](stages/08_assembly/README.md) · **Manifest Entries:** `6` (`1 git_tracked`, `2 release_asset`, `3 generated_on_demand`)
+**Rules:** [`workflow/rules/08_assembly.smk`](workflow/rules/08_assembly.smk) · **Docs:** [`stages/08_assembly/README.md`](stages/08_assembly/README.md) · **Manifest Entries:** `6` (`3 git_tracked`, `1 release_asset`, `2 generated_on_demand`)
 
 | Class | Rule | Path | SHA-256 (12) | Bytes | Description |
 |---|---|---|---:|---:|---|
+| `git_tracked` | `assemble_base` | [`results/releases/base_assembly.telemetry.json`](results/releases/base_assembly.telemetry.json) | `41451b54949b` | `693,935` | Intermediate `400`-target Stage-08 base assembly telemetry (`CORE v2.2` + Hybrid cascade). |
 | `git_tracked` | `build_submission` | [`results/releases/submission.telemetry.json`](results/releases/submission.telemetry.json) | `dc0fcdb200da` | `711,046` | Canonical `400`-target telemetry, `7` patches, and 4-way certification. |
+| `git_tracked` | `build_submission` | [`results/releases/submission.zip`](results/releases/submission.zip) | `730f804fb3f5` | `11,903,553` | Final `400`-target certified submission archive (also mirrored on GitHub Releases). |
 | `release_asset` | `assemble_base` | `results/releases/base_assembly.zip` | `2eeebd3e9144` | `11,904,652` | Stage-08 `400`-target base assembly (`CORE v2.2` + Hybrid cascade). |
-| `release_asset` | `build_submission` | `results/releases/submission.zip` | `730f804fb3f5` | `11,903,553` | Final `400`-target certified submission archive. |
-| `generated_on_demand` | `assemble_base` | `results/releases/base_assembly.telemetry.json` | — | — | Intermediate base assembly telemetry regenerated during replay. |
 | `generated_on_demand` | `apply_hygiene_rules` | `results/releases/hygiene_stage/hygiene_rules_ab.zip` | — | — | Intermediate Stage-08 hygiene Rules `(a)+(b)` archive. |
 | `generated_on_demand` | `apply_hygiene_rules` | `results/releases/hygiene_stage/hygiene_rules_ab_summary.json` | — | — | Stage-08 hygiene Rules `(a)+(b)` diagnostic & Batch-0 summary. |
 
@@ -249,7 +251,7 @@ Run the offline checkpoint verifier anytime without containers or network access
 Pass `-F` (`--forceall`) when regenerating tracked Stage 02–05 or Stage 10 targets on a fresh clone so Snakemake does not skip existing files.
 
 ```bash
-# 1. Verify all 462 manifest entries (431 git_tracked digests/sizes, .gitignore hygiene, and 9 release_asset specs):
+# 1. Verify all 463 manifest entries (434 git_tracked digests/sizes, .gitignore hygiene, and 8 release_asset specs):
 pixi run -e dev python scripts/build_checkpoint_manifest.py --check
 
 # 2. Verify downloaded Stage-06 Track-1 trunk and Stage-07 6-chunk co-fold digests via Snakemake:

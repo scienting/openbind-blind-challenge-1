@@ -6,7 +6,8 @@ Enforces repository-wide reproducibility invariants across Stages 01-10:
   1. ``results/audit/checkpoint_manifest.json`` schema, storage-class counts, and exact
      byte-size + SHA-256 verification for 100% of ``git_tracked`` checkpoints (and 0
      undocumented or gitignored checkpoints under ``data/`` and ``results/``).
-  2. Cross-consistency of all 9 ``release_asset`` SHA-256 digests and byte counts across
+  2. Cross-consistency of all 8 ``release_asset`` entries and git-tracked
+     ``results/releases/submission.zip`` SHA-256 digests and byte counts across
      ``checkpoint_manifest.json``, ``MODEL_PROVENANCE.json``, ``SHA256SUMS.txt``, and
      ``config/workflow.yaml`` (plus exact SHA-256 verification of all 18 tracked chunk JSONs).
   3. CLI verification via ``scripts/build_checkpoint_manifest.py --check``.
@@ -140,11 +141,11 @@ def test_checkpoint_manifest_schema_and_sha256_integrity() -> None:
     summary = manifest["summary"]
     checkpoints = manifest["checkpoints"]
     assert isinstance(checkpoints, list)
-    assert summary["total_entries"] == len(checkpoints) == 462
+    assert summary["total_entries"] == len(checkpoints) == 463
     assert summary["counts_by_storage_class"] == {
-        "git_tracked": 431,
-        "release_asset": 9,
-        "generated_on_demand": 22,
+        "git_tracked": 434,
+        "release_asset": 8,
+        "generated_on_demand": 21,
     }
     counts_by_stage = summary["counts_by_stage"]
     assert tuple(sorted(counts_by_stage.keys())) == STAGE_IDS
@@ -224,32 +225,34 @@ def test_checkpoint_manifest_schema_and_sha256_integrity() -> None:
 
 
 def test_release_assets_match_provenance_workflow_and_sha256sums() -> None:
-    """Verify all 9 release_asset entries match MODEL_PROVENANCE, SHA256SUMS, and workflow.yaml."""
+    """Verify all 8 release_asset entries and submission.zip match provenance and SHA256SUMS."""
     manifest = _load_manifest()
+    all_by_path = {entry["path"]: entry for entry in manifest["checkpoints"]}
     release_by_path = {
         entry["path"]: entry
         for entry in manifest["checkpoints"]
         if entry["storage_class"] == "release_asset"
     }
-    assert len(release_by_path) == 9
+    assert len(release_by_path) == 8
 
     prov = json.loads(MODEL_PROVENANCE_PATH.read_text(encoding="utf-8"))
     wf_cfg = yaml.safe_load(WORKFLOW_YAML_PATH.read_text(encoding="utf-8"))
 
     # 1. Cross-check 3 zip archives against MODEL_PROVENANCE.json and config/workflow.yaml
     archive_pairs = (
-        ("track1_physics_trunk", "track1_physics_zip", "track1_physics_sha256"),
-        ("base_assembly", "base_assembly_zip", "base_assembly_sha256"),
-        ("submission", "submission_zip", "submission_sha256"),
+        ("track1_physics_trunk", "track1_physics_zip", "track1_physics_sha256", "release_asset"),
+        ("base_assembly", "base_assembly_zip", "base_assembly_sha256", "release_asset"),
+        ("submission", "submission_zip", "submission_sha256", "git_tracked"),
     )
-    for prov_key, wf_path_key, wf_sha_key in archive_pairs:
+    for prov_key, wf_path_key, wf_sha_key, expected_storage in archive_pairs:
         p_rec = prov["pipeline_archives"][prov_key]
         rel = p_rec["path"]
         assert wf_cfg["anchors"][wf_path_key] == rel
         assert wf_cfg["anchors"][wf_sha_key] == p_rec["sha256"]
-        assert rel in release_by_path, f"Release asset missing from manifest: {rel}"
-        assert release_by_path[rel]["sha256"] == p_rec["sha256"]
-        assert release_by_path[rel]["bytes"] == p_rec["bytes"]
+        assert rel in all_by_path, f"Archive missing from manifest: {rel}"
+        assert all_by_path[rel]["storage_class"] == expected_storage
+        assert all_by_path[rel]["sha256"] == p_rec["sha256"]
+        assert all_by_path[rel]["bytes"] == p_rec["bytes"]
 
     # 2. Cross-check 6 cofold chunk tarballs against MODEL_PROVENANCE.json and SHA256SUMS.txt
     prov_tarballs = prov["colab_execution_provenance"]["stage2_chunks_tarballs"]
@@ -545,6 +548,15 @@ def test_tracked_checkpoint_schema_contracts() -> None:
     )
     assert {"schema_version", "reference_frame_7h2o", "dataset_curation_funnel"}.issubset(stats)
 
+    channels = json.loads(
+        (
+            REPO_ROOT / "results" / "molstar" / "channels" / "solvent_channels_summary.json"
+        ).read_text(encoding="utf-8")
+    )
+    assert channels["pdb_id"] == "7H2O"
+    assert channels["critical_bulk_percolation_diameter_a"] == 11.3
+    assert channels["critical_pocket_access_diameter_a"] == 7.1
+
     # Stage 03: mmCIF catalog, S1 holo catalog + 187 SDFs, 154 rank table, trimmed80 wall.
     mmcif_cat = pl.read_csv(REPO_ROOT / "data/holo_library/mmcif_categorized/CATALOG.csv")
     assert len(mmcif_cat) == 243
@@ -634,6 +646,12 @@ def test_tracked_checkpoint_schema_contracts() -> None:
     )
     assert a5["summary"]["n_flagged"] == len(a5["entries"]) == 114
     assert a5["summary"]["n_all_hygiene_pass"] == 81
+
+    base_tel = json.loads(
+        (REPO_ROOT / "results/releases/base_assembly.telemetry.json").read_text(encoding="utf-8")
+    )
+    assert base_tel["summary"]["n_targets"] == 400
+    assert base_tel["sha256"] == "2eeebd3e9144550c325564008370b1c067013c27962b3028dacce31f55ce3dd4"
 
     sub = json.loads(
         (REPO_ROOT / "results/releases/submission.telemetry.json").read_text(encoding="utf-8")

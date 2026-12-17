@@ -42,7 +42,7 @@ All `36` tracked Python scripts under `scripts/` fall into three roles: `30` Sna
 | Stage | Script | Purpose |
 |---|---|---|
 | **01** | [`fetch_zikv_pdb_ids.py`](fetch_zikv_pdb_ids.py) | Query RCSB Search API v2 to verify (`--check`) or regenerate `data/manifests/zikv_pdb_ids.txt`. |
-| **01**–**10** | [`build_checkpoint_manifest.py`](build_checkpoint_manifest.py) | Deterministically build or verify (`--check`) all `462` entries in `results/audit/checkpoint_manifest.json`. |
+| **01**–**10** | [`build_checkpoint_manifest.py`](build_checkpoint_manifest.py) | Deterministically build or verify (`--check`) all `463` entries in `results/audit/checkpoint_manifest.json`. |
 | **10** | [`install_gnina_audit_binary.py`](install_gnina_audit_binary.py) | Download and SHA-256-verify upstream `gnina v1.3.3` into the isolated opt-in `gnina-audit` Pixi environment (`pixi run -e gnina-audit install-gnina`). |
 | **10** | [`package_and_verify_submission.py`](package_and_verify_submission.py) | Opt-in verdict-gated submission packager and verifier obeying `results/audit/stage0_verdict.json`. |
 

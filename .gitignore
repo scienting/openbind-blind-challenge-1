@@ -53,12 +53,15 @@ results/cofold_chunks/**/stage2_poses.csv
 results/cofold_chunks/**/gpu_sys_metrics.jsonl
 results/releases/*.zip
 results/releases/**/*.zip
-results/releases/base_assembly.telemetry.json
+!results/releases/submission.zip
 results/releases/track1_physics_trunk.telemetry.json
 results/releases/hygiene_stage/
 results/audit/risk_triage_cache/
 results/molstar/*
 !results/molstar/.gitkeep
+!results/molstar/channels/
+results/molstar/channels/*
+!results/molstar/channels/solvent_channels_summary.json
 
 # Local env & OS files
 .env
