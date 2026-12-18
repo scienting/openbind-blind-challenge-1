@@ -141,11 +141,11 @@ def test_checkpoint_manifest_schema_and_sha256_integrity() -> None:
     summary = manifest["summary"]
     checkpoints = manifest["checkpoints"]
     assert isinstance(checkpoints, list)
-    assert summary["total_entries"] == len(checkpoints) == 463
+    assert summary["total_entries"] == len(checkpoints) == 472
     assert summary["counts_by_storage_class"] == {
-        "git_tracked": 434,
+        "git_tracked": 441,
         "release_asset": 8,
-        "generated_on_demand": 21,
+        "generated_on_demand": 23,
     }
     counts_by_stage = summary["counts_by_stage"]
     assert tuple(sorted(counts_by_stage.keys())) == STAGE_IDS
@@ -534,10 +534,14 @@ def test_markdown_local_relative_link_integrity() -> None:
 
 def test_tracked_checkpoint_schema_contracts() -> None:
     """Validate required columns, keys, and row counts across canonical Stage 01-10 checkpoints."""
-    # Stage 02: All 15 processed Parquet tables exist and are non-empty.
-    parquets = sorted((REPO_ROOT / "data" / "processed").glob("*.parquet"))
-    assert len(parquets) == 15
-    for pq_path in parquets:
+    # Stage 02: All 15 crystallographic processed Parquet tables exist and are non-empty,
+    # alongside the 6 Stage-10 post-mortem Parquet tables (21 total under data/processed/).
+    all_parquets = sorted((REPO_ROOT / "data" / "processed").glob("*.parquet"))
+    stage02_parquets = [p for p in all_parquets if not p.name.startswith("postmortem_")]
+    postmortem_parquets = [p for p in all_parquets if p.name.startswith("postmortem_")]
+    assert len(stage02_parquets) == 15
+    assert len(postmortem_parquets) == 6
+    for pq_path in all_parquets:
         df_pq = pl.read_parquet(pq_path)
         assert len(df_pq) > 0, f"Empty processed parquet: {pq_path.name}"
 
@@ -688,6 +692,18 @@ def test_tracked_checkpoint_schema_contracts() -> None:
     rt_csv = REPO_ROOT / "results/audit/blind400_prospective_risk_triage.csv"
     assert len(pl.read_csv(rt_csv)) == 400
     assert _sha256_file(rt_csv) == rt_man["preregistered_csv_sha256"]
+
+    pm_sum = json.loads(
+        (REPO_ROOT / "results/audit/postmortem_summary.json").read_text(encoding="utf-8")
+    )
+    assert pm_sum["scorer_parity"]["parity_verified"] is True
+    assert pm_sum["scorer_parity"]["binary_counts"]["pass_official"]["local"] == 290
+    assert len(pl.read_parquet(REPO_ROOT / "data/processed/postmortem_per_target.parquet")) == 400
+    assert (
+        len(pl.read_parquet(REPO_ROOT / "data/processed/postmortem_unblinded_crystals.parquet"))
+        == 400
+    )
+    assert len(pl.read_parquet(REPO_ROOT / "data/processed/postmortem_leaderboard.parquet")) == 56
 
 
 def test_colab_notebooks_free_of_pii_and_legacy_paths() -> None:

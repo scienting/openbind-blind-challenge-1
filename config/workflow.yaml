@@ -47,6 +47,9 @@ opt_in_audits:
   enable_stage0_gate: false
   enable_pocket_prior_audit: false
   enable_prospective_risk_triage: false
+  enable_postmortem_analysis: false
   stage0_gate_config: "config/stage0_gate.yaml"
   gnina_bin: ""
   gnina_ld_library_path: ""
+  unblinded_structures_dir: "data/raw/structure-dataset-unblinded"
+  full_leaderboard_csv: "data/raw/structure_leaderboard_rpahli8m.csv"

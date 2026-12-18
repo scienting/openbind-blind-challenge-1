@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
 import tomllib
 from pathlib import Path
 
@@ -35,6 +36,8 @@ ACTIVE_RAW_DATASETS: tuple[str, ...] = (
     "flavivirus_homolog_holo",
     "zikv_ccd",
 )
+
+OPTIONAL_POSTMORTEM_RAW_DIRS: frozenset[str] = frozenset({"structure-dataset-unblinded"})
 
 EXPECTED_TOTAL_RAW_FILES: int = 955
 
@@ -76,9 +79,44 @@ def test_zero_active_v2_references_to_blocked_or_unpinned_datasets() -> None:
 def test_raw_directory_contains_only_clean_locked_exports() -> None:
     """Assert no quarantined/blocked raw directories exist under data/raw/."""
     present_dirs = {p.name for p in RAW_ROOT.iterdir() if p.is_dir()}
-    assert present_dirs == set(ACTIVE_RAW_DATASETS), (
-        f"Unexpected directories in data/raw/: {sorted(present_dirs)}"
+    required_dirs = set(ACTIVE_RAW_DATASETS)
+    allowed_dirs = required_dirs | OPTIONAL_POSTMORTEM_RAW_DIRS
+    assert required_dirs.issubset(present_dirs), (
+        f"Missing active raw datasets in data/raw/: {sorted(required_dirs - present_dirs)}"
     )
+    assert present_dirs.issubset(allowed_dirs), (
+        f"Unexpected directories in data/raw/: {sorted(present_dirs - allowed_dirs)}"
+    )
+
+
+def test_postmortem_raw_inputs_strictly_gitignored() -> None:
+    """Assert unblinded post-mortem structures and leaderboard CSV are gitignored and untracked."""
+    protected_paths = (
+        "data/raw/structure-dataset-unblinded",
+        "data/raw/structure-dataset-unblinded/blind_challenge_001.pdb",
+        "data/raw/structure_leaderboard_rpahli8m.csv",
+    )
+    ignore_proc = subprocess.run(
+        ["git", "check-ignore", "--stdin"],
+        cwd=REPO_ROOT,
+        input="\n".join(protected_paths) + "\n",
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert ignore_proc.returncode == 0, (
+        f"Expected all post-mortem raw inputs to be gitignored; stderr={ignore_proc.stderr!r}"
+    )
+    ignored = {line.strip() for line in ignore_proc.stdout.splitlines() if line.strip()}
+    missing_ignores = sorted(set(protected_paths) - ignored)
+    assert not missing_ignores, f"Post-mortem raw inputs not gitignored: {missing_ignores}"
+
+    tracked = subprocess.check_output(
+        ["git", "ls-files", "--", *protected_paths],
+        cwd=REPO_ROOT,
+        text=True,
+    ).splitlines()
+    assert not tracked, f"Post-mortem raw inputs must never be tracked in Git: {tracked}"
 
 
 @pytest.mark.skipif(

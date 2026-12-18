@@ -19,6 +19,9 @@ logs/
 # Large downloaded or generated artifacts (recreated by Snakemake)
 data/raw/*
 !data/raw/.gitkeep
+# Explicit guard for unblinded post-mortem challenge structures and leaderboard CSVs
+data/raw/structure-dataset-unblinded/
+data/raw/structure_leaderboard*.csv
 data/holo_library/mmcif_categorized/*
 !data/holo_library/mmcif_categorized/CATALOG.csv
 data/holo_library/receptors_154/*.pdb

@@ -68,6 +68,9 @@ V2_FROZEN_STAGE1_ARTIFACTS: frozenset[str] = frozenset(
     }
 )
 
+# Optional local unblinded post-mortem raw input dirs (strictly gitignored, no provsnap lock).
+OPTIONAL_POSTMORTEM_RAW_DIRS: frozenset[str] = frozenset({"structure-dataset-unblinded"})
+
 
 def _is_whitelisted_results_doc(filename: str) -> bool:
     """Return True if a top-level file in results/ is a canonical tracked report."""
@@ -210,6 +213,18 @@ def audit_raw_exports(
         rel = sub.relative_to(repo_root).as_posix()
         file_count = sum(1 for p in sub.rglob("*") if p.is_file())
         snap_lock = sub / "snapshot.lock"
+        if sub.name in OPTIONAL_POSTMORTEM_RAW_DIRS:
+            exports.append(
+                {
+                    "path": rel,
+                    "file_count": file_count,
+                    "has_snapshot_lock": False,
+                    "category": "local_unblinded_postmortem_input",
+                    "status": "ok",
+                    "issues": [],
+                }
+            )
+            continue
         rec: dict[str, Any] = {
             "path": rel,
             "file_count": file_count,

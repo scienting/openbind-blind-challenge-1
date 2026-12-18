@@ -500,6 +500,48 @@ EXACT_TRACKED_META: dict[str, tuple[str, str, str]] = {
         "Cryptographic pre-registration manifest and summary for the Blind-400 prospective "
         "failure-risk triage audit (leaderboard_file_accessed=0; strictly diagnostic).",
     ),
+    "data/processed/postmortem_per_target.parquet": (
+        "10",
+        "run_postmortem_analysis",
+        "Post-mortem 400-target evaluation, error decomposition, stereo audit, pre-registered "
+        "confidence/PI residuals, pocket-state match, and failure taxonomy.",
+    ),
+    "data/processed/postmortem_unblinded_crystals.parquet": (
+        "10",
+        "run_postmortem_analysis",
+        "Coordinate-free post-mortem crystallographic quality, P4_3 2 2 lattice, symmetry-mate "
+        "contact, bridging-water, and 7H2O-frame pocket plasticity table (400 crystals).",
+    ),
+    "data/processed/postmortem_confidence_calibration.parquet": (
+        "10",
+        "run_postmortem_analysis",
+        "Post-mortem discrimination, calibration, Brier/BSS, ECE, and Murcko-bootstrap CI table "
+        "across thresholds (1.5 A & 2.0 A), strata, and confidence predictors.",
+    ),
+    "data/processed/postmortem_risk_coverage.parquet": (
+        "10",
+        "run_postmortem_analysis",
+        "Post-mortem selective-prediction risk-coverage curves, AURC, and excess E-AURC "
+        "comparing prospective risk, co-fold confidence, GNINA/Vina, and chemical baselines.",
+    ),
+    "data/processed/postmortem_stratified_breakdown.parquet": (
+        "10",
+        "run_postmortem_analysis",
+        "Post-mortem multi-dimensional accuracy, geometry, and calibration breakdown across "
+        "tracks, engines, policies, chemistry, triage tiers, and crystal confounders.",
+    ),
+    "data/processed/postmortem_leaderboard.parquet": (
+        "10",
+        "run_postmortem_analysis",
+        "Cleaned 56-entry final Blind-400 leaderboard with explicit SE columns, open-code and "
+        "metric ranks, CLD equivalence, and deltas vs scient.ing.",
+    ),
+    "results/audit/postmortem_summary.json": (
+        "10",
+        "run_postmortem_analysis",
+        "Post-mortem master audit ledger pinning cryptographic anchors, official scorer parity, "
+        "confidence calibration, pocket-prior validation, failure taxonomy, and leaderboard.",
+    ),
 }
 
 # Pinned large external companion release assets (Stages 06, 07, 08).
@@ -855,6 +897,30 @@ GENERATED_ON_DEMAND: tuple[CheckpointSpec, ...] = (
         description=(
             "Intermediate post-hoc GNINA+Vina feature Parquets, JSONL resume caches, and "
             "5,520-CIF Track-2 LOSO diagnostic cache (strictly diagnostic, never candidate poses)."
+        ),
+    ),
+    CheckpointSpec(
+        stage="10",
+        rule="run_postmortem_analysis",
+        path="data/raw/structure-dataset-unblinded/**",
+        storage_class="generated_on_demand",
+        sha256=None,
+        size_bytes=None,
+        description=(
+            "Local gitignored 400-crystal unblinded experimental XChem P4_3 2 2 reference PDBs "
+            "(read-only input for opt-in Stage-10 post-mortem analysis; never committed)."
+        ),
+    ),
+    CheckpointSpec(
+        stage="10",
+        rule="run_postmortem_analysis",
+        path="data/raw/structure_leaderboard*.csv",
+        storage_class="generated_on_demand",
+        sha256=None,
+        size_bytes=None,
+        description=(
+            "Local gitignored full 56-entry Blind-400 leaderboard CSV "
+            "(read-only input for opt-in Stage-10 post-mortem analysis; never committed)."
         ),
     ),
 )

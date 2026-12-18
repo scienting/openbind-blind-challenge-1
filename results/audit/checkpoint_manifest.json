@@ -17,11 +17,11 @@
     ]
   },
   "summary": {
-    "total_entries": 463,
+    "total_entries": 472,
     "counts_by_storage_class": {
-      "git_tracked": 434,
+      "git_tracked": 441,
       "release_asset": 8,
-      "generated_on_demand": 21
+      "generated_on_demand": 23
     },
     "counts_by_stage": {
       "01": 24,
@@ -33,9 +33,9 @@
       "07": 146,
       "08": 6,
       "09": 3,
-      "10": 9
+      "10": 18
     },
-    "git_tracked_total_bytes": 26552093,
+    "git_tracked_total_bytes": 27054605,
     "release_asset_total_bytes": 280997255
   },
   "checkpoints": [
@@ -4112,8 +4112,8 @@
       "rule": "manual_release_record",
       "path": "results/audit/submission_leaderboard.json",
       "storage_class": "git_tracked",
-      "sha256": "a029d8c6b7c1f7c3ed0aed275e1b108c25b824c8076ef53c0963fd16f1c78fab",
-      "bytes": 1753,
+      "sha256": "8d1fcf4d7a64c1d58e6171ec290645446bd9c4ea79f8bceb42019f637c85ac76",
+      "bytes": 2631,
       "description": "Final Blind Challenge 1 Blind-400 standings and live Public-200 leaderboard metrics for submission.zip (curated Stage-09 evaluation record)."
     },
     {
@@ -4124,6 +4124,60 @@
       "sha256": null,
       "bytes": null,
       "description": "Stage-09 archive certification, pytest suite, and static checks sentinel."
+    },
+    {
+      "stage": "10",
+      "rule": "run_postmortem_analysis",
+      "path": "data/processed/postmortem_confidence_calibration.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "1cf0fe359bf4b9d32150c73fcf234204ac08b7e9c313f706a838044bb71a8165",
+      "bytes": 30038,
+      "description": "Post-mortem discrimination, calibration, Brier/BSS, ECE, and Murcko-bootstrap CI table across thresholds (1.5 A & 2.0 A), strata, and confidence predictors."
+    },
+    {
+      "stage": "10",
+      "rule": "run_postmortem_analysis",
+      "path": "data/processed/postmortem_leaderboard.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "85d93035155a736c18823b2fc1dc9a3bba94cf34acc7bebf27fc7d93c2c592e8",
+      "bytes": 21631,
+      "description": "Cleaned 56-entry final Blind-400 leaderboard with explicit SE columns, open-code and metric ranks, CLD equivalence, and deltas vs scient.ing."
+    },
+    {
+      "stage": "10",
+      "rule": "run_postmortem_analysis",
+      "path": "data/processed/postmortem_per_target.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "09cf167162bd67c0f9f06d1182de2c19fc18e346e787176923e1a28780eddaf3",
+      "bytes": 266327,
+      "description": "Post-mortem 400-target evaluation, error decomposition, stereo audit, pre-registered confidence/PI residuals, pocket-state match, and failure taxonomy."
+    },
+    {
+      "stage": "10",
+      "rule": "run_postmortem_analysis",
+      "path": "data/processed/postmortem_risk_coverage.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "dc0f6400fd9d2165423f32ac52ff7d249bcd6486d55c6660394e79e742cb428f",
+      "bytes": 13244,
+      "description": "Post-mortem selective-prediction risk-coverage curves, AURC, and excess E-AURC comparing prospective risk, co-fold confidence, GNINA/Vina, and chemical baselines."
+    },
+    {
+      "stage": "10",
+      "rule": "run_postmortem_analysis",
+      "path": "data/processed/postmortem_stratified_breakdown.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "0977a547631223e5c3542f7745369c49324ba3ab2f620dbb9ce3705b96ac2182",
+      "bytes": 16598,
+      "description": "Post-mortem multi-dimensional accuracy, geometry, and calibration breakdown across tracks, engines, policies, chemistry, triage tiers, and crystal confounders."
+    },
+    {
+      "stage": "10",
+      "rule": "run_postmortem_analysis",
+      "path": "data/processed/postmortem_unblinded_crystals.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "a735ecf2f09ad3fc96dad07ab87ba4e179c59d2ad14a6f420550950e483200b1",
+      "bytes": 84828,
+      "description": "Coordinate-free post-mortem crystallographic quality, P4_3 2 2 lattice, symmetry-mate contact, bridging-water, and 7H2O-frame pocket plasticity table (400 crystals)."
     },
     {
       "stage": "10",
@@ -4172,12 +4226,39 @@
     },
     {
       "stage": "10",
+      "rule": "run_postmortem_analysis",
+      "path": "results/audit/postmortem_summary.json",
+      "storage_class": "git_tracked",
+      "sha256": "d25aa3e7e915cf685f1013acd037c362aaefa62666f2214812aba02febadf341",
+      "bytes": 68968,
+      "description": "Post-mortem master audit ledger pinning cryptographic anchors, official scorer parity, confidence calibration, pocket-prior validation, failure taxonomy, and leaderboard."
+    },
+    {
+      "stage": "10",
       "rule": "run_stage0_gate_audit",
       "path": "results/audit/stage0_verdict.json",
       "storage_class": "git_tracked",
       "sha256": "dec52d0ee3f3a987b81c7f5c02f8843715a8caebdeb890e89ef3f7db9533ed68",
       "bytes": 4751,
       "description": "Opt-in GATE-001 Stage-0 falsification verdict confirming NO-GO for rescoring."
+    },
+    {
+      "stage": "10",
+      "rule": "run_postmortem_analysis",
+      "path": "data/raw/structure-dataset-unblinded/**",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Local gitignored 400-crystal unblinded experimental XChem P4_3 2 2 reference PDBs (read-only input for opt-in Stage-10 post-mortem analysis; never committed)."
+    },
+    {
+      "stage": "10",
+      "rule": "run_postmortem_analysis",
+      "path": "data/raw/structure_leaderboard*.csv",
+      "storage_class": "generated_on_demand",
+      "sha256": null,
+      "bytes": null,
+      "description": "Local gitignored full 56-entry Blind-400 leaderboard CSV (read-only input for opt-in Stage-10 post-mortem analysis; never committed)."
     },
     {
       "stage": "10",

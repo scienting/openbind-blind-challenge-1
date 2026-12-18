@@ -171,3 +171,69 @@ rule run_prospective_risk_triage_audit:
             --out-manifest {output.manifest_json} \
             --workers {threads}
         """
+
+
+rule run_postmortem_analysis:
+    """Evaluate certified submission against local unblinded crystals and full leaderboard.
+
+    Strictly opt-in post-mortem audit: raw unblinded crystal and leaderboard paths are supplied
+    via ``params`` from ``config["opt_in_audits"]`` so gitignored files never enter static
+    ``mode="replay"`` inputs.
+    """
+    input:
+        submission_zip=config["anchors"]["submission_zip"],
+        submission_tel="results/releases/submission.telemetry.json",
+        risk_triage_csv="results/audit/blind400_prospective_risk_triage.csv",
+        risk_manifest_json="results/audit/blind400_prospective_risk_manifest.json",
+        pocket_prior_parquet="results/audit/blind400_pocket_prior.parquet",
+        blind_triage_csv="data/triage/blind400_triage.csv",
+        starting_map_csv="data/triage/blind400_starting_structure_map.csv",
+        ligand_prep_csv="data/triage/ligand_prep_telemetry.csv",
+        blind_physicochem_parquet="data/processed/blind400_physicochemical.parquet",
+        protomer_pairs_json="data/triage/protomer_pairs_175.json",
+        ring_nh_tautomers_json="data/triage/ring_nh_tautomers_blind400.json",
+        a5_manifest_json="results/poses/a5_merges_blind400/a5_merges_blind400_manifest.json",
+        ref_7h2o_pdb="data/holo_library/ref_7h2o_canonical.pdb",
+        submission_leaderboard_json="results/audit/submission_leaderboard.json",
+    output:
+        per_target="data/processed/postmortem_per_target.parquet",
+        unblinded_crystals="data/processed/postmortem_unblinded_crystals.parquet",
+        confidence_calibration="data/processed/postmortem_confidence_calibration.parquet",
+        risk_coverage="data/processed/postmortem_risk_coverage.parquet",
+        stratified_breakdown="data/processed/postmortem_stratified_breakdown.parquet",
+        leaderboard="data/processed/postmortem_leaderboard.parquet",
+        summary_json="results/audit/postmortem_summary.json",
+    params:
+        unblinded_dir=config.get("opt_in_audits", {}).get(
+            "unblinded_structures_dir", "data/raw/structure-dataset-unblinded"
+        ),
+        leaderboard_csv=config.get("opt_in_audits", {}).get(
+            "full_leaderboard_csv", "data/raw/structure_leaderboard_rpahli8m.csv"
+        ),
+        processed_dir="data/processed",
+    threads: CPU_WORKERS
+    container:
+        CORE_CPU_IMG
+    shell:
+        """
+        python scripts/run_postmortem_analysis.py \
+            --unblinded-dir "{params.unblinded_dir}" \
+            --leaderboard-csv "{params.leaderboard_csv}" \
+            --submission-zip {input.submission_zip} \
+            --submission-telemetry {input.submission_tel} \
+            --risk-triage-csv {input.risk_triage_csv} \
+            --risk-manifest-json {input.risk_manifest_json} \
+            --pocket-prior-parquet {input.pocket_prior_parquet} \
+            --blind-triage-csv {input.blind_triage_csv} \
+            --starting-map-csv {input.starting_map_csv} \
+            --ligand-prep-csv {input.ligand_prep_csv} \
+            --blind-physicochem-parquet {input.blind_physicochem_parquet} \
+            --protomer-pairs-json {input.protomer_pairs_json} \
+            --ring-nh-tautomers-json {input.ring_nh_tautomers_json} \
+            --a5-manifest-json {input.a5_manifest_json} \
+            --ref-7h2o-pdb {input.ref_7h2o_pdb} \
+            --submission-leaderboard-json {input.submission_leaderboard_json} \
+            --processed-dir {params.processed_dir} \
+            --out-summary-json {output.summary_json} \
+            --workers {threads}
+        """

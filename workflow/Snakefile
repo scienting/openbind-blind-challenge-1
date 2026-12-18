@@ -34,6 +34,7 @@ OPT_IN_AUDITS = config.get("opt_in_audits", {})
 ENABLE_STAGE0_GATE = bool(OPT_IN_AUDITS.get("enable_stage0_gate", False))
 ENABLE_POCKET_PRIOR_AUDIT = bool(OPT_IN_AUDITS.get("enable_pocket_prior_audit", False))
 ENABLE_PROSPECTIVE_RISK_TRIAGE = bool(OPT_IN_AUDITS.get("enable_prospective_risk_triage", False))
+ENABLE_POSTMORTEM_ANALYSIS = bool(OPT_IN_AUDITS.get("enable_postmortem_analysis", False))
 
 include: "rules/01_data.smk"
 include: "rules/02_structure_analysis.smk"
@@ -55,6 +56,8 @@ def _opt_in_targets() -> list[str]:
         targets.append("results/audit/pocket_prior_summary.json")
     if ENABLE_PROSPECTIVE_RISK_TRIAGE:
         targets.append("results/audit/blind400_prospective_risk_manifest.json")
+    if ENABLE_POSTMORTEM_ANALYSIS:
+        targets.append("results/audit/postmortem_summary.json")
     return targets
 
 

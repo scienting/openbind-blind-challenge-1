@@ -1,6 +1,6 @@
 # Stage 01–10 Pipeline Checkpoints
 
-Master ledger of all `463` checkpoints across Stages `01`–`10` in the OpenBind Blind Challenge 1 workflow.
+Master ledger of all `472` checkpoints across Stages `01`–`10` in the OpenBind Blind Challenge 1 workflow.
 It mirrors [`results/audit/checkpoint_manifest.json`](results/audit/checkpoint_manifest.json), built and verified offline by [`scripts/build_checkpoint_manifest.py`](scripts/build_checkpoint_manifest.py).
 Browse directory layouts in [`data/README.md`](data/README.md) and [`results/README.md`](results/README.md); find execution commands in [`WALKTHROUGH.md`](WALKTHROUGH.md) and stage guides under [`stages/`](stages/README.md).
 
@@ -10,10 +10,10 @@ Every entry in [`results/audit/checkpoint_manifest.json`](results/audit/checkpoi
 
 | Storage Class | Entries | Total Bytes | Footprint | Tracking & Verification |
 |---|---:|---:|---|---|
-| `git_tracked` | `434` | `26,552,093` | `26.55 MB` (`25.32 MiB`) | Committed under `data/` and `results/`; SHA-256 and byte sizes verified on disk. |
+| `git_tracked` | `441` | `27,054,605` | `27.05 MB` (`25.80 MiB`) | Committed under `data/` and `results/`; SHA-256 and byte sizes verified on disk. |
 | `release_asset` | `8` | `280,997,255` | `281.00 MB` (`267.98 MiB`) | Large external `.zip`/`.tar.gz` archives on GitHub Releases; pinned by 64-hex SHA-256 and bytes. |
-| `generated_on_demand` | `21` | — | Regenerated locally | Raw exports, full receptor/soak mirrors, Mol\* scenes, and replay intermediates (`sha256: null`). |
-| **Total** | **`463`** | **`307,549,348`** | **`307.55 MB` (`293.30 MiB`)** | Verified offline by `pixi run -e dev python scripts/build_checkpoint_manifest.py --check`. |
+| `generated_on_demand` | `23` | — | Regenerated locally | Raw exports, local unblinded post-mortem inputs, full receptor/soak mirrors, Mol\* scenes, and replay intermediates (`sha256: null`). |
+| **Total** | **`472`** | **`308,051,860`** | **`308.05 MB` (`293.78 MiB`)** | Verified offline by `pixi run -e dev python scripts/build_checkpoint_manifest.py --check`. |
 
 The `git_tracked` set covers 100% of Git-tracked files under `data/` and `results/` except `.gitkeep` placeholders, Markdown guides (`*.md`), and `results/audit/checkpoint_manifest.json` itself.
 
@@ -30,7 +30,7 @@ The `git_tracked` set covers 100% of Git-tracked files under `data/` and `result
 | [**07**](#stage-07--dual-engine-co-folding-and-a5-fragment-merges) | [`07_cofolding.smk`](workflow/rules/07_cofolding.smk) | [`07`](stages/07_cofolding/README.md) | `146` | `138` | `6` | `2` | `6` co-fold chunk tarballs (`5,560` CIFs) & manifests, `81` `A5` SDFs, Batch-0 validation |
 | [**08**](#stage-08--core-v22-consensus-selection-and-submission-assembly) | [`08_assembly.smk`](workflow/rules/08_assembly.smk) | [`08`](stages/08_assembly/README.md) | `6` | `3` | `1` | `2` | `submission.zip`, `submission.telemetry.json`, `base_assembly.telemetry.json`, `base_assembly.zip` |
 | [**09**](#stage-09--independent-certification-and-provenance-audits) | [`09_verification.smk`](workflow/rules/09_verification.smk) | [`09`](stages/09_verification/README.md) | `3` | `2` | `0` | `1` | `MODEL_PROVENANCE.json`, `submission_leaderboard.json`, verification sentinel |
-| [**10**](#stage-10-opt-in--falsification-and-receptor-state-prior-audits) | [`10_audits.smk`](workflow/rules/10_audits.smk) | [`10`](stages/10_audits/README.md) | `9` | `6` | `0` | `3` | `stage0_verdict.json`, `pocket_prior_summary.json`, `blind400_prospective_risk_triage.csv` |
+| [**10**](#stage-10-opt-in--falsification-and-receptor-state-prior-audits) | [`10_audits.smk`](workflow/rules/10_audits.smk) | [`10`](stages/10_audits/README.md) | `18` | `13` | `0` | `5` | `stage0_verdict.json`, `pocket_prior_summary.json`, `blind400_prospective_risk_triage.csv`, `6` `postmortem_*.parquet` tables, `postmortem_summary.json` |
 
 ## Companion Release Assets (`8` External Archives)
 
@@ -224,14 +224,14 @@ See [`data/README.md`](data/README.md#why-four-receptor-paths-exist-dataholo_lib
 | Class | Rule | Path | SHA-256 (12) | Bytes | Description |
 |---|---|---|---:|---:|---|
 | `git_tracked` | `manual_release_record` | [`results/audit/MODEL_PROVENANCE.json`](results/audit/MODEL_PROVENANCE.json) | `f5ec28dd840c` | `13,390` | Master provenance pinning weights, MSAs, [`provsnap`](https://github.com/scienting/provsnap) locks, and archives. |
-| `git_tracked` | `manual_release_record` | [`results/audit/submission_leaderboard.json`](results/audit/submission_leaderboard.json) | `a029d8c6b7c1` | `1,753` | Final Blind-400 standings (`72.50%`, `290/400`, rank `18/51`, Tier 4) and live public-200 snapshot (`73.0%`, rank `17/97`). |
+| `git_tracked` | `manual_release_record` | [`results/audit/submission_leaderboard.json`](results/audit/submission_leaderboard.json) | `8d1fcf4d7a64` | `2,631` | Final Blind-400 standings (`72.50%`, `290/400`, rank `18/51`, `#3` Open-Code, `#5` `LDDT-LP`, full continuous means), live public-200 (`73.0%`), and implied hidden-200 metrics. |
 | `generated_on_demand` | `verification_gate` | `logs/09_verification_passed.ok` | — | — | Stage-09 archive certification, `pytest`, and static checks sentinel. |
 
 Under `inclusion_policy`, Git also tracks [`results/SUBMISSION_CERTIFICATION.md`](results/SUBMISSION_CERTIFICATION.md) and [`results/audit/checkpoint_manifest.json`](results/audit/checkpoint_manifest.json) outside the manifest (`*.md` and self-reference exclusions).
 
 ### Stage 10 (Opt-In) — Falsification and Receptor-State Prior Audits
 
-**Rules:** [`workflow/rules/10_audits.smk`](workflow/rules/10_audits.smk) · **Docs:** [`stages/10_audits/README.md`](stages/10_audits/README.md) · **Manifest Entries:** `9` (`6 git_tracked`, `3 generated_on_demand`)
+**Rules:** [`workflow/rules/10_audits.smk`](workflow/rules/10_audits.smk) · **Docs:** [`stages/10_audits/README.md`](stages/10_audits/README.md) · **Manifest Entries:** `18` (`13 git_tracked`, `5 generated_on_demand`)
 
 | Class | Rule | Path | SHA-256 (12) | Bytes | Description |
 |---|---|---|---:|---:|---|
@@ -241,9 +241,18 @@ Under `inclusion_policy`, Git also tracks [`results/SUBMISSION_CERTIFICATION.md`
 | `git_tracked` | `extract_gnina_vina_loso_diagnostics` | [`results/audit/bench142_gnina_oof_report.json`](results/audit/bench142_gnina_oof_report.json) | `bca59b1457c3` | `3,027` | Post-hoc CPU GNINA+Vina strict Murcko OOF validation (`ZIKV-Bench-142`, `AUROC 0.902`). |
 | `git_tracked` | `run_prospective_risk_triage_audit` | [`results/audit/blind400_prospective_risk_triage.csv`](results/audit/blind400_prospective_risk_triage.csv) | `4919c89eb835` | `156,741` | Pre-registered zero-leaderboard Blind-400 prospective failure-risk triage (`400` targets). |
 | `git_tracked` | `run_prospective_risk_triage_audit` | [`results/audit/blind400_prospective_risk_manifest.json`](results/audit/blind400_prospective_risk_manifest.json) | `1169991c727b` | `14,325` | Cryptographic pre-registration manifest for Blind-400 prospective risk triage (`0` leaderboard reads). |
+| `git_tracked` | `run_postmortem_analysis` | [`data/processed/postmortem_per_target.parquet`](data/processed/postmortem_per_target.parquet) | `09cf167162bd` | `266,327` | Post-mortem `400`-target evaluation, error decomposition, stereo audit, risk/PI residuals, and failure taxonomy. |
+| `git_tracked` | `run_postmortem_analysis` | [`data/processed/postmortem_unblinded_crystals.parquet`](data/processed/postmortem_unblinded_crystals.parquet) | `a735ecf2f09a` | `84,828` | Coordinate-free crystallographic metadata, symmetry-mate contacts, bridging waters, and `7H2O`-frame pocket plasticity (`400` crystals). |
+| `git_tracked` | `run_postmortem_analysis` | [`data/processed/postmortem_confidence_calibration.parquet`](data/processed/postmortem_confidence_calibration.parquet) | `1cf0fe359bf4` | `30,038` | Discrimination, calibration, Brier/BSS, ECE, and Murcko-bootstrap CIs across thresholds (`1.5 Å` & `2.0 Å`), strata, and predictors. |
+| `git_tracked` | `run_postmortem_analysis` | [`data/processed/postmortem_risk_coverage.parquet`](data/processed/postmortem_risk_coverage.parquet) | `dc0f6400fd9d` | `13,244` | Selective-prediction risk-coverage curves, `AURC`, and excess `E-AURC` across confidence predictors. |
+| `git_tracked` | `run_postmortem_analysis` | [`data/processed/postmortem_stratified_breakdown.parquet`](data/processed/postmortem_stratified_breakdown.parquet) | `0977a5476312` | `16,598` | Multi-dimensional accuracy, geometry, and calibration breakdown across tracks, engines, policies, chemistry, and crystal confounders. |
+| `git_tracked` | `run_postmortem_analysis` | [`data/processed/postmortem_leaderboard.parquet`](data/processed/postmortem_leaderboard.parquet) | `85d93035155a` | `21,631` | Cleaned `56`-entry final Blind-400 leaderboard with explicit SE columns, open-code/metric ranks, and CLD equivalence. |
+| `git_tracked` | `run_postmortem_analysis` | [`results/audit/postmortem_summary.json`](results/audit/postmortem_summary.json) | `d25aa3e7e915` | `68,968` | Post-mortem master audit ledger pinning cryptographic anchors, official scorer parity, calibration, pocket-prior validation, and leaderboard summary. |
 | `generated_on_demand` | `run_stage0_gate_audit` | `results/releases/S8.zip` | — | — | Optional Submission-8 baseline archive for Stage-10 `GATE-001` (unused in replay). |
 | `generated_on_demand` | `run_stage0_gate_audit` | `data/validation/unseen17/**` | — | — | Optional post-cutoff `unseen17` validation cache for Stage-10 `GATE-001`. |
 | `generated_on_demand` | `extract_gnina_vina_loso_diagnostics` | `results/audit/risk_triage_cache/**` | — | — | Intermediate post-hoc GNINA+Vina feature Parquets, JSONL resume caches, and `5,520`-CIF Track-2 LOSO cache. |
+| `generated_on_demand` | `run_postmortem_analysis` | `data/raw/structure-dataset-unblinded/**` | — | — | Local gitignored `400`-crystal unblinded experimental XChem `P4_3 2 2` reference PDBs (read-only post-mortem input; never committed). |
+| `generated_on_demand` | `run_postmortem_analysis` | `data/raw/structure_leaderboard*.csv` | — | — | Local gitignored full `56`-entry Blind-400 leaderboard CSV (read-only post-mortem input; never committed). |
 
 ## Verification and Regeneration Commands
 
@@ -251,7 +260,7 @@ Run the offline checkpoint verifier anytime without containers or network access
 Pass `-F` (`--forceall`) when regenerating tracked Stage 02–05 or Stage 10 targets on a fresh clone so Snakemake does not skip existing files.
 
 ```bash
-# 1. Verify all 463 manifest entries (434 git_tracked digests/sizes, .gitignore hygiene, and 8 release_asset specs):
+# 1. Verify all 472 manifest entries (441 git_tracked digests/sizes, .gitignore hygiene, and 8 release_asset specs):
 pixi run -e dev python scripts/build_checkpoint_manifest.py --check
 
 # 2. Verify downloaded Stage-06 Track-1 trunk and Stage-07 6-chunk co-fold digests via Snakemake:
