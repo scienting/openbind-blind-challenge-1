@@ -463,8 +463,8 @@ EXACT_TRACKED_META: dict[str, tuple[str, str, str]] = {
     "results/audit/submission_leaderboard.json": (
         "09",
         "manual_release_record",
-        "Final Blind Challenge 1 public-200 leaderboard metrics for submission.zip "
-        "(curated Stage-09 evaluation record).",
+        "Final Blind Challenge 1 Blind-400 standings and live Public-200 leaderboard metrics "
+        "for submission.zip (curated Stage-09 evaluation record).",
     ),
     # Stage 10: Opt-in GATE-001 Stage-0 and soft pocket-prior audits
     "results/audit/stage0_verdict.json": (

@@ -10,10 +10,10 @@ Every entry in [`results/audit/checkpoint_manifest.json`](results/audit/checkpoi
 
 | Storage Class | Entries | Total Bytes | Footprint | Tracking & Verification |
 |---|---:|---:|---|---|
-| `git_tracked` | `434` | `26,551,329` | `26.55 MB` (`25.32 MiB`) | Committed under `data/` and `results/`; SHA-256 and byte sizes verified on disk. |
+| `git_tracked` | `434` | `26,552,093` | `26.55 MB` (`25.32 MiB`) | Committed under `data/` and `results/`; SHA-256 and byte sizes verified on disk. |
 | `release_asset` | `8` | `280,997,255` | `281.00 MB` (`267.98 MiB`) | Large external `.zip`/`.tar.gz` archives on GitHub Releases; pinned by 64-hex SHA-256 and bytes. |
 | `generated_on_demand` | `21` | — | Regenerated locally | Raw exports, full receptor/soak mirrors, Mol\* scenes, and replay intermediates (`sha256: null`). |
-| **Total** | **`463`** | **`307,548,584`** | **`307.55 MB` (`293.30 MiB`)** | Verified offline by `pixi run -e dev python scripts/build_checkpoint_manifest.py --check`. |
+| **Total** | **`463`** | **`307,549,348`** | **`307.55 MB` (`293.30 MiB`)** | Verified offline by `pixi run -e dev python scripts/build_checkpoint_manifest.py --check`. |
 
 The `git_tracked` set covers 100% of Git-tracked files under `data/` and `results/` except `.gitkeep` placeholders, Markdown guides (`*.md`), and `results/audit/checkpoint_manifest.json` itself.
 
@@ -224,7 +224,7 @@ See [`data/README.md`](data/README.md#why-four-receptor-paths-exist-dataholo_lib
 | Class | Rule | Path | SHA-256 (12) | Bytes | Description |
 |---|---|---|---:|---:|---|
 | `git_tracked` | `manual_release_record` | [`results/audit/MODEL_PROVENANCE.json`](results/audit/MODEL_PROVENANCE.json) | `f5ec28dd840c` | `13,390` | Master provenance pinning weights, MSAs, [`provsnap`](https://github.com/scienting/provsnap) locks, and archives. |
-| `git_tracked` | `manual_release_record` | [`results/audit/submission_leaderboard.json`](results/audit/submission_leaderboard.json) | `4d44b102110f` | `989` | Final public-200 leaderboard snapshot (`73.0%`, rank `17/97`). |
+| `git_tracked` | `manual_release_record` | [`results/audit/submission_leaderboard.json`](results/audit/submission_leaderboard.json) | `a029d8c6b7c1` | `1,753` | Final Blind-400 standings (`72.50%`, `290/400`, rank `18/51`, Tier 4) and live public-200 snapshot (`73.0%`, rank `17/97`). |
 | `generated_on_demand` | `verification_gate` | `logs/09_verification_passed.ok` | — | — | Stage-09 archive certification, `pytest`, and static checks sentinel. |
 
 Under `inclusion_policy`, Git also tracks [`results/SUBMISSION_CERTIFICATION.md`](results/SUBMISSION_CERTIFICATION.md) and [`results/audit/checkpoint_manifest.json`](results/audit/checkpoint_manifest.json) outside the manifest (`*.md` and self-reference exclusions).

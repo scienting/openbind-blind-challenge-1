@@ -35,7 +35,7 @@
       "09": 3,
       "10": 9
     },
-    "git_tracked_total_bytes": 26551329,
+    "git_tracked_total_bytes": 26552093,
     "release_asset_total_bytes": 280997255
   },
   "checkpoints": [
@@ -4112,9 +4112,9 @@
       "rule": "manual_release_record",
       "path": "results/audit/submission_leaderboard.json",
       "storage_class": "git_tracked",
-      "sha256": "4d44b102110fcbbf1aa960caf5bec052f0cd11c1428eedb8c13d0b011d347cd4",
-      "bytes": 989,
-      "description": "Final Blind Challenge 1 public-200 leaderboard metrics for submission.zip (curated Stage-09 evaluation record)."
+      "sha256": "a029d8c6b7c1f7c3ed0aed275e1b108c25b824c8076ef53c0963fd16f1c78fab",
+      "bytes": 1753,
+      "description": "Final Blind Challenge 1 Blind-400 standings and live Public-200 leaderboard metrics for submission.zip (curated Stage-09 evaluation record)."
     },
     {
       "stage": "09",

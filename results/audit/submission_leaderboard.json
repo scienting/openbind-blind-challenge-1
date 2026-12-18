@@ -32,5 +32,33 @@
     "bisy_rmsd_successes_200": 147,
     "lddt_lp_mean": 0.980288,
     "lddt_lp_std": 0.001487
+  },
+  "final_blind_400_metrics": {
+    "published_date": "2026-12-18",
+    "source_url": "https://openbind.uk/news/wrapping-up-the-first-openbind-blind-challenge-the-final-zika-ns2b-ns3-leaderboard/",
+    "rank_eligible_participants": "18/51",
+    "rank_all_final_entries": "18/56",
+    "tier": "Tier 4",
+    "success_rate_pct": 72.5,
+    "hits": 290,
+    "total": 400,
+    "se_pp": 2.23,
+    "wilson_ci95_pct": [
+      67.93,
+      76.65
+    ],
+    "clopper_pearson_ci95_pct": [
+      67.84,
+      76.82
+    ],
+    "implied_hidden_200_hits": 144,
+    "implied_hidden_200_success_rate_pct": 72.0,
+    "official_baselines_all_400_pct": {
+      "OpenBind-0": 60.25,
+      "AlphaFold3": 50.0,
+      "gnina": 42.75,
+      "Boltz-2": 28.75,
+      "smina": 23.25
+    }
   }
 }

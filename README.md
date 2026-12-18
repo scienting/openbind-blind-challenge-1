@@ -6,57 +6,155 @@
 [![Snakemake](https://img.shields.io/badge/Workflow-Snakemake-1A8E5F.svg)](workflow/Snakefile)
 [![PoseBusters 400/400](https://img.shields.io/badge/PoseBusters%20v0.6.5-400%2F400-brightgreen.svg)](results/SUBMISSION_CERTIFICATION.md)
 
-This repository holds the reproducible codebase, [Snakemake](https://snakemake.readthedocs.io/) workflow, and curated data for [Scienting](https://scient.ing/)'s entry in [OpenBind Blind Challenge 1](https://huggingface.co/spaces/openadmet/openbind-blind-challenge-1) (`400` blinded ligands bound to closed Zika virus NS2B–NS3 protease, `cZiPro`).
-Here, we document our modeling approach, software architecture, verification gates, and reproduction commands using the public [OpenADMET](https://openadmet.org/) / [OpenBind](https://openbind.uk/) challenge [dataset](https://huggingface.co/datasets/openadmet/openbind-blind-challenge-1).
-For full scientific analysis, ablations, and publication figures, see our separate [Model Report](https://research.scient.ing/artifacts/openbind-blind-challenge-1-model-report/), which consumes this repository as a Git submodule via `results/audit/`, `results/releases/`, and [`references.bib`](references.bib).
+This repository holds the reproducible codebase, [Snakemake](https://snakemake.readthedocs.io/) workflow, verification gates, pre-registered risk manifests, and curated data for [Scienting](https://scient.ing/)'s final submission (`S10`, [`results/releases/submission.zip`](results/releases/submission.zip)) to [OpenBind Blind Challenge 1](https://huggingface.co/spaces/openadmet/openbind-blind-challenge-1).
+The benchmark evaluated 400 blinded ligands soaked into closed Zika virus NS2B–NS3 protease (`cZiPro`).
+Across all 400 compounds in the official [December 18, 2026 standings](https://openbind.uk/news/wrapping-up-the-first-openbind-blind-challenge-the-final-zika-ns2b-ns3-leaderboard/), `S10` finished at 72.50% success (290/400, Rank 18/51 eligible teams, Tier 4).
+Live Public-200 reached 73.0% (146/200), implying 72.0% (144/200) on the more novel Hidden-200 half.
+Every complex passed PoseBusters v0.6.5 (400/400).
+Here, we document the physics-first architecture, empirical insights, falsification controls, repository layout, and reproduction commands using the public [OpenADMET](https://openadmet.org/) / [OpenBind](https://openbind.uk/) challenge [dataset](https://huggingface.co/datasets/openadmet/openbind-blind-challenge-1).
+For the full scientific essay, derivations, interactive Mol\* viewers, archival PDF/A-2b edition, and publication figures, see our companion [Model Report](https://research.scient.ing/artifacts/openbind-blind-challenge-1-model-report/) (*Reading the Crystal First: Five Days in OpenBind Blind Challenge 1*).
+That report consumes this repository via `results/audit/`, `results/releases/`, and [`references.bib`](references.bib).
 
-## Approach and Architecture
+## Final Results and Baseline Comparison
 
-Crystallographic template transfer excels whenever a close S1 analogue exists, yet stalls on novel scaffolds and fragments.
-Instead of forcing one method across every chemical regime, we partition Blind-400 into two complementary tracks:
+Final Blind-400 standings come from the [December 18, 2026 OpenBind announcement](https://openbind.uk/news/wrapping-up-the-first-openbind-blind-challenge-the-final-zika-ns2b-ns3-leaderboard/) and are archived alongside live Public-200 metrics in [`results/audit/submission_leaderboard.json`](results/audit/submission_leaderboard.json).
+Iterative `S1`–`S10` progression and continuous averages (`BiSyRMSD`, `lDDT-PLI`, and auxiliary `LDDT-LP`) come from the live Public-200 split.
+Full all-400 continuous tables and experimental crystal structures remain pending public release.
+Binary pose success requires `BiSyRMSD < 1.5 Å`, `lDDT-PLI > 0.80`, 27/27 PoseBusters v0.6.5 pass, and exact ligand stereochemistry.
+`LDDT-LP` serves strictly as an auxiliary pocket diagnostic.
 
-- **Track 1 — Semiempirical QM Physics Trunk (`122` locked targets; `124/400` Policy `(c)` shipped):** Transfers `121` high-coverage S1 targets from clean crystal templates and initializes `blind_challenge_263` from a public-RCSB composite `2mFo-DFc` density atlas. Semiempirical [`GFN2-xTB+ALPB`](https://github.com/grimme-lab/xtb) refinement (`B:HIS51 = HIP`, `+1`) covers `103` `cQM-IntCycle` (`v8_sub1`) and `19` baseline `v6` locked complexes; two `v8_sub1` reverts (`blind_challenge_192`, `blind_challenge_372`) bring Policy `(c)` to `124` (`105` cQM + `19` `v6`).
-- **Track 2 — Template-Free Dual-Engine Co-Folding and Hybrid Assembly (`278` remaining targets):** Generates `20` poses per target (`5,560` raw mmCIFs) from un-fine-tuned, template-free [`Protenix-v1`](https://github.com/bytedance/Protenix) and [`OpenBind-0`](https://github.com/aqlaboratory/openfold-3) (`OpenFold3`). Both engines run on a trimmed `195-aa` core with offline SHA-256-locked MSAs. Stage 08 ranks pools via `Tyr161`-gated `CORE v2.2` consensus (adapted from [Broster et al., 2026](https://arxiv.org/abs/2611.27058)) and cascades receptors through Hybrid `(a)/(b1)/(b2)/(c)`. All `73` soaked complexes (`56` `(b1)` + `17` `(b2)`) use Stage-08's [RDKit](https://www.rdkit.org/) `MMFF94s` frozen-shell solver (`E2`, `B:HIS51 = HID` in frozen replay).
+| Metric | Final Certified Submission (`S10`, `results/releases/submission.zip`) |
+|---|---|
+| **Final Blind-400 Success Rate (Dec 18, 2026)** | **72.50% (290/400)** (1σ SE = 2.23 pp; 95% Wilson [67.93%, 76.65%]; Clopper-Pearson [67.84%, 76.82%]) |
+| **Final Blind-400 Standing** | **Rank 18/51 eligible teams** (18/56 with 5 baselines; **Tier 4**, tied at 72.50% with `Golden_Eagle` and `TIPR-AI`; Tier 1 winner `stardust` reached 83.25%, 333/400) |
+| **Implied Hidden-200 Success Rate** | **72.0% (144/200)** (Clopper-Pearson [65.23%, 78.10%]; -1.0 pp vs. live Public-200, narrower than the -1.9 pp field average across 56 entries) |
+| **Live Public-200 Success Rate (`S10`)** | **73.0% (146/200)** (Rank 17/97 live entries at close; 1σ SE = 3.14 pp; 95% Wilson [66.46%, 78.68%]) |
+| **Live Public-200 Pure-Physics Trunk (`S5`, 0 GPUs)** | **71.5% (143/200)** (Rank 21/93; +39.5 pp over Day-1 apo `S1` at 32.0%; +12.0 pp over live `OpenBind-0`) |
+| **Mean `BiSyRMSD` (Public-200)** | **1.5286 ± 0.1482 Å** (147/200 < 1.5 Å; tightened from 1.718 Å at `S5`) |
+| **Mean `lDDT-PLI` (Public-200)** | **0.8586 ± 0.0151** (0.85855 exact; 157/200 > 0.80; up from 0.8348 at `S5`) |
+| **Mean `LDDT-LP` (Public-200, auxiliary)** | **0.9803 ± 0.0015** (0.980288 exact; up from 0.9772 at `S5`; outside binary success) |
+| **[PoseBusters](https://github.com/maabuu/posebusters) (`redock`) & Stereo** | **200/200 live (400/400 offline; 0/400 CIP or *E*/*Z* inversions)** |
+| **Archive SHA-256** | `730f804fb3f5...` (11,903,553 bytes) |
+
+Across all 400 compounds, `S10` (72.50%) beats every official organizer baseline by double digits; however, baseline training cutoffs and sampling budgets differ sharply.
+Against `OpenBind-0` (60.25%, 241/400, Rank 28/56, identical 2025-06-30 cutoff), `S10` leads by +12.25 pp (+49 complexes).
+`AlphaFold 3` (50.00%, 2021-09-30 cutoff, 7/154 closed `P4_3 2 2` holos) and `Boltz-2` (28.75%, 2023-06-01 cutoff, 14/154 holos) ran five samples with minimal ZIKV exposure.
+Docking baselines `gnina` (42.75%) and `smina` (23.25%) trailed further without co-folded pocket adaptation.
+Stereochemical gating mattered directly at final scoring.
+Adding explicit ligand stereochemistry checks between the interim and final leaderboards cut standalone `OpenBind-0` by -4.75 pp (65.00% to 60.25%) and `AlphaFold 3` by -4.25 pp (54.25% to 50.00%).
+Our IUPAC-2013 CIP and *E*/*Z* gate (0/400 inversions) insulated `S10` completely.
+Live and full standings agreed closely across all 56 final entries (Spearman ρ = 0.98).
+Holding 72.0% on Hidden-200 (-1.0 pp vs. -1.9 pp field mean) indicates minimal overfitting across our nine live branch queries.
+
+Inspect [`CHECKPOINTS.md`](CHECKPOINTS.md) and [`results/audit/checkpoint_manifest.json`](results/audit/checkpoint_manifest.json) for the Stage 01–10 cryptographic catalog.
+Read [`results/SUBMISSION_CERTIFICATION.md`](results/SUBMISSION_CERTIFICATION.md) for the 400/400 offline structural certification and Stage-08 +7 refinement audit.
+
+## Approach and Core Insights
+
+Physics extrapolates; machine learning rarely does.
+Statistical co-folders interpolate remarkably well inside their training distribution, yet break physical constraints once chemistry, protonation, or crystal packing shifts out of distribution.
+Blind-400 complexes come from soaking ligands into preformed `P4_3 2 2` crystals averaging 1.80 ± 0.34 Å resolution across 167 depositions, not aqueous co-crystallization at pH 7.4.
+Enforcing those crystallographic and physical-chemistry boundaries before touching a GPU drove almost the entire accuracy gain in this campaign.
+
+### Reading the `P4_3 2 2` Crystal First (Stages 02–05)
+
+Before placing a single pose, we mapped where soaked ligands can physically diffuse through the crystal lattice.
+Periodic 26-connected percolation on `7H2O` ([`results/molstar/channels/solvent_channels_summary.json`](results/molstar/channels/solvent_channels_summary.json)) reveals an 11.3 Å soaking highway in the *a*–*b* plane narrowing to a 7.1 Å orthosteric aperture, with a 6.1 Å *c*-axis pinch-off.
+Across the asymmetric unit, 58 of 195 residues (29.7%) contact 9 symmetry mates within 4.5 Å, sealing off both the open `Ala125` (`8RS6`) and `Trp50/Lys54` (`7IB0`) sites at 0.0 Å access.
+Inside the active cleft itself, 15.29% of experimental ligands sit within 4.0 Å of neighboring crystal copies.
+Enforcing live >= 2.35 Å `P4_3 2 2` clearance prevented every unit-cell clash across filtering, soaking, and certification (0/400 violations; tightest 2.723 Å).
+
+Buffer chemistry proved just as constraining.
+Every pH-annotated entry across the 167 closed `P4_3 2 2` depositions (163/163) was soaked in acidic mother liquor containing 20% v/v DMSO.
+Specifically, 146 sitting-drop XChem crystals sat at pH 4.8 and 17 hanging-drop crystals sat at pH 4.6–4.7.
+Zero sat at pH 7.4.
+Ordered cleft DMSO persists in 78/146 sitting-drop crystals (53.4%; 78/167 overall), supplying 131 experimental `MSCS` pharmacophore hotspots with zero blinded leakage.
+Most ligands stay cationic at either pH.
+Under our frozen pH 4.8 rules, 351/400 ligands carry positive charge, while 34/400 shift across pH (25 basic heteroaromatics plus 10 carboxylic acids, minus 1 overlap).
+Note that ZIKV lacks a direct triad NMR titration, and constant-pH MD still allows coupled `B:Asp75` and neutral-`B:His51` ambiguity.
+We ran no powered pH 4.8 vs. 7.4 ablation.
+Thus, pH 4.8 stands strictly as a verified crystallographic boundary condition.
+
+Standardizing 243 public structures down to 154 closed WT `P4_3 2 2` holos (195 aa, 1,476 heavy atoms) exposes a crisp pocket manifold.
+The catalytic triad moves by only 0.205 Å.
+By contrast, `B:Tyr161` splits across an empty gap into 71.4% compact (`7H1T`) and 28.6% expanded (`7I9N`, 1.82 Å) basins.
+Simultaneously, `B:Asp129` populates 75.3% *t* and 24.0% *g*⁻ rotamers alongside localized `B:Lys157–Gly159` β-hairpin shifts.
+In other words, the active site switches across four discrete microstates rather than a featureless continuum.
+Switching from Day-1 apo `29HN` docking (`S1`, 32.0%) to closed-holo physics with bimodal `B:Tyr161`, symmetry walls, and pH 4.8 lifted `S2` by +25.0 pp to 57.0%.
+
+### Dual-Track Hybrid Architecture: Pure Physics (`S5`) vs. Co-Folding (`S10`)
+
+Pure non-ML crystallographic physics and semiempirical QM carried our frozen `S5` trunk to 71.5% on Public-200 (143/200, Rank 21/93), with zero neural weights, zero MLIPs, and zero GPUs.
+That physics trunk already sat +12.0 pp ahead of standalone `OpenBind-0` on the live split (59.5%).
+A 2D+3D pose-cliff triage (0.909 compound and 0.837 scaffold LOO AUROC on `ZIKV-Bench-142`) then partitioned Blind-400 so diffusion variance could not degrade well-sampled crystal basins.
+We coordinate-locked 122 high-confidence close analogs onto `S5` (Track 1) and routed the remaining 278 targets to dual-engine co-folding (Track 2).
+
+Track 1 executes five deterministic stages covering ring-complete `MCS`/Morgan template search, pH 4.8 `ETKDGv3` with chiral and sp³ planarity guards, and protein-field `MMFF94s` tail sweeps inside the >= 2.35 Å wall.
+Iso-pocket [`GFN2-xTB+ALPB`](https://github.com/grimme-lab/xtb) scoring then feeds dual-`B:Tyr161` `cQM-IntCycle` over `7H1T` and `7I9N` (`B:HIS51 = HIP`, +1) for leads with >= 18 heavy atoms and `cov >= 0.80`.
+All 124 shipped Policy `(c)` complexes come verbatim from `S5`.
+They split into 105 `cQM-IntCycle` `v8_sub1` and 19 baseline `v6` poses: 122 locked at 0.000 Å drift plus two reverts (`blind_challenge_192` and `blind_challenge_372`).
+Direct clean S1 templates initialized 121 locked targets, whereas `blind_challenge_263` initialized from a public-RCSB composite 2mFo-DFc density atlas.
+
+Track 2 runs un-fine-tuned, template-free, pocket-guidance-free [`Protenix-v1`](https://github.com/bytedance/Protenix) and [`OpenBind-0`](https://github.com/aqlaboratory/openfold-3) on the 195-aa core with offline SHA-256-locked MSAs.
+Ten `Protenix-v1` seeds and five 2-sample `OpenBind-0` seeds produce 5,560 raw mmCIFs.
+Constrained in-frame RDKit chiral reconstruction repaired 706 diffusion-inverted stereocenters across 54 targets, yielding 19 rebuilt winners in `S10`.
+Raw `chain_pair_iptm(B, C)` breaks across engines.
+On fragments, `Protenix-v1` hits median 0.9602 versus 0.7750 for `OpenBind-0` (`KS = 0.9673`).
+Stage 08 therefore rescales confidence by engine and size before ranking pools with fixed a priori `CORE v2.2` consensus, adapted from [Broster et al., 2026](https://arxiv.org/abs/2611.27058).
+`CORE v2.2` pairs an `Aut(G)`-invariant Gaussian ligand kernel (`σ = 1.50 Å`) with a logistic-gated `B:Tyr161.OH` deadzone factor.
+Essentially, agreeing ligands ignore benign side-chain jitter (`[0.982, 1.000]` coupling at `d_HA = 0`), while conflicting basins decouple 8.37× to 54.6×.
+Final Track-2 winners split 177 `Protenix-v1` and 99 `OpenBind-0` across Hybrid `(a)` raw co-fold (177), `(b1)` tethered `E2` `MMFF94s` soak (56), and `(b2)` clean quadrant medoids (26 raw and 17 soaked).
+Overall, 233/276 Track-2 targets (84.4%) retain induced-fit co-folded pockets, and all 73 soaked complexes run `E2` with `B:HIS51 = HID` in frozen replay.
+
+Direct comparison of `S10` against pure-physics `S5` clarifies what co-folding actually added.
+Adding Track 2 lifted live Public-200 composite hits only modestly (+1.5 pp net, 143 to 146/200, inside sampling noise).
+Continuous accuracy tightened across all three metrics: `BiSyRMSD` (1.718 to 1.529 Å), `lDDT-PLI` (0.8348 to 0.8586), and `LDDT-LP` (0.9772 to 0.9803).
+Across all 400 blinded ligands, 73.8% (295/400) of final `S10` poses remain within 1.5 Å of `S5`, rising to 86.2% (100/116, median 0.90 Å) on unlocked high-coverage leads.
+Genuine pose switches (> 2.0 Å, 76/276 Track-2 targets) concentrate sharply in fragments (71.4%) and novel leads (68.8%).
+Global 195-aa backbones stay crystallographic at 0.268 Å median RMSD; co-folding instead adapts `B:Tyr161` (100/276, 36.2%), `B:Asp129` (60/276, 21.7%), and the `B:Lys157–Gly159` β-hairpin (131/276 > 0.75 Å).
+
+One methodological boundary separates the model report from this codebase.
+Between `S3` (69.5%) and `S5` (71.5%), we pushed pure physics via a 2-hop virtual-crystal Potts MRF.
+That graph paired `OT-SplitMCS` stitching and 8-channel signed anti-density unaries across 3,893 edges linking 205 clamped anchors and 131 latent leads.
+Discrete message passing hit a hard physical wall.
+Static-pocket re-weighting could not synthesize induced-fit shifts or de novo poses for disconnected scaffolds and <= 15 HA fragments.
+Because 0/400 final `S10` poses retain Potts-MRF coordinates, that module is intentionally omitted from this public `S10` reproduction repository.
 
 No proprietary data entered this workflow.
 We fine-tuned zero co-folding weights.
-Opt-in post-submission hardening flags (`--soak-v2`, `--core-v22-hardened`, `--his51-state hip`) stay disabled by default; see [`stages/08_assembly/README.md`](stages/08_assembly/README.md) for `E1`–`E4` + `T1` attribution and the post-freeze Policy `(a)` peptide-gate boundary.
+Opt-in post-submission hardening flags (`--soak-v2`, `--core-v22-hardened`, `--his51-state hip`, `v2_physics=True`) stay disabled by default; see [`stages/08_assembly/README.md`](stages/08_assembly/README.md) for `E1`–`E4` plus `T1` attribution and the post-freeze Policy `(a)` peptide-gate boundary.
 
-## How This Approach Differs
+### Falsification Controls and Codebase Verification
 
-Comparing against `41` reviewed public model reports from the Blind Challenge 1 leaderboard (`37` competing teams plus `4` official baselines, many of which are brief closed-code summaries rather than full source releases) highlights four engineering and physical choices in this codebase:
+Nearly every guardrail in `S10` exists because an intuitive shortcut failed controlled live or local falsification.
+First, swapping 29 poses onto relaxed apo-soaked receptors (`S4`) cut Public-200 accuracy by -1.0 pp (69.5% to 68.5%).
+Second, stacking continuum solvation onto rigid-receptor charge-aware MLIPs (`AIMNet2-wB97M`, `AIMNet2-B973c`, `OrbMol-v2`) improved top-1 accuracy in 0/6 paired controls across four benchmarks (-2.0 to -21.1 pp; individual McNemar `p > 0.05`).
+On 91 cross-docked `ZIKV-Bench-142` leads, `OrbMol-v2 + GBNeck2` fell to 9.9% versus 26.4% for AutoDock Vina (exact McNemar `p = 0.0041`).
+Third, global leave-one-out `LDDT-LP` medoid sorting (`S7`, -1.0 pp and -0.00345 `LDDT-LP`) elevated four outlier crystals (`7I9O`, `7I9Q`, `7H22`, and low-resolution redundancy exclusion `7IAD`), all now permanently banned.
+We also refused to cherry-pick partial `S8` (74.0%, 188/278 co-folded) over complete `S10` (73.0%).
+That -2/200 swing sat inside our pre-logged binomial noise band (`P(Δ <= 0) = 31.8%–40.6%`) while every continuous metric improved.
 
-- **Direct semiempirical QM paired with un-fine-tuned co-folding:** Higher-ranked entries commonly pretrained custom models, fine-tuned weights on ZIKV structures, or supplied templates and pocket hints to co-folding engines. Track 1 instead runs a direct `GFN2-xTB+ALPB` `cQM-IntCycle` end-point cycle (zero of `41` reviewed public model reports, many brief closed-code summaries, documented direct semiempirical QM). Track 2 runs strictly un-fine-tuned, template-free `Apache-2.0` `Protenix-v1` and `OpenBind-0` with offline SHA-256-pinned MSAs, alongside other open entries that also tested template-free public co-folding.
-- **Crystallographic soaking physics:** Across the `41` reviewed public model reports (spanning both docking/template and co-folding entries), only one CPU docking report (`avogadro-labs`) documented checking `P4_3 2 2` symmetry mates, and only one commercial-prep report (`j3slp`) documented protonating ligands at `pH 4.8`. Zero surveyed co-folding reports documented enforcing periodic `P4_3 2 2` clearance (`>= 2.35 Å`) or auditing all `167` soaking buffers (`pH 4.6–4.8`). Zero of the `41` reviewed public model reports documented modeling catalytic `B:HIS51` (`HIP` vs. `HID`) at `pH 4.8` or extracting crystallographic `DMSO` MSCS hotspots (`131` sites across `78` PDBs; other teams documented modeling waters or running mixed-solvent MD).
-- **Coupled `Tyr161 × Asp129` gating and a priori consensus:** `CORE v2.2` gates `Aut(G)`-invariant consensus on `B:Tyr161.OH` rotamer agreement with fixed a priori weights rather than live-leaderboard tuning. Stage 08 never grafts onto apo `29HN`. Instead, it keeps `84.4%` of induced-fit co-fold receptors, applies transactional `E2` soak relief, and bans distorted crystal templates (`7I9O`, `7I9Q`, `7H22`, `7IAD`).
-- **Backbone certification and cryptographic provenance:** Every submitted PDB clears Proline-aware peptide (`|d_pep - ideal| <= 0.15 Å`), `omega`, and `ILE`/`THR` `CB` checks after `%8.3f` PDB rounding (zero of `41` reviewed public model reports documented gating protein covalent or backbone geometry). Every file also passes dual-topology bonding and matches [OpenStructure](https://openstructure.org/) `2.12.0` within `< 5 × 10⁻⁶ Å`. Packaging pairs a `10`-stage Snakemake DAG, locked [Pixi](https://pixi.prefix.dev/) environments, [`provsnap`](https://github.com/scienting/provsnap) locks (`955/955` raw SHA-256), dual [Apptainer](https://apptainer.org/)/Docker recipes, and a `24`-module CI suite. Stage 10 adds opt-in `GATE-001` falsification and `sys.addaudithook`-guarded zero-leaderboard risk triage.
+Our pre-close survey of 41 early public model reports (37 teams plus 4 baselines before final tallying of 51 teams) shows where these gates diverge from common practice.
+Note that omission in brief closed-code cards does not prove non-use.
+Zero of those 41 reports documented direct semiempirical QM (`GFN2-xTB+ALPB`), and zero documented gating protein covalent, Proline-aware peptide, `omega`, or `ILE`/`THR` `CB` geometry after `%8.3f` PDB rounding.
+Zero surveyed co-folding reports documented live periodic `P4_3 2 2` clearance (>= 2.35 Å) or auditing pH 4.6–4.8 buffers, catalytic `B:His51`, and 131 cleft DMSO hotspots.
+Among docking and preparation reports, only `avogadro-labs` documented checking symmetry mates and `j3slp` documented protonating ligands at pH 4.8.
 
-## Final Submission Results
-
-Official public-200 evaluation metrics live in [`results/audit/submission_leaderboard.json`](results/audit/submission_leaderboard.json).
-`LDDT-LP` is an auxiliary pocket diagnostic and does not enter the binary success criterion (`BiSyRMSD < 1.5 Å`, `lDDT-PLI > 0.80`, and PoseBusters pass).
-
-| Metric | Final Submission (`results/releases/submission.zip`) |
-|---|---|
-| **Public-200 Success Rate** | **`73.0%` (`146 / 200`)** |
-| **Public-200 Leaderboard Rank** | **`17 / 97`** (`#1` among `20` `Open Code = Yes` entries; `0 / 16` higher-ranked entries publish open code) |
-| **Mean `BiSyRMSD`** | **`1.5286 ± 0.1482 Å`** (`147 / 200 < 1.5 Å`) |
-| **Mean `lDDT-PLI`** | **`0.8586 ± 0.0151`** (`0.85855` exact; `157 / 200 > 0.80`) |
-| **Mean `LDDT-LP` (auxiliary)** | **`0.9803 ± 0.0015`** (`0.980288` exact; outside binary success) |
-| **[PoseBusters](https://github.com/maabuu/posebusters) (`redock`)** | **`200 / 200` live (`400 / 400` offline)** |
-| **Archive SHA-256** | `730f804fb3f5...` (`11,903,553` bytes) |
-
-Inspect [`CHECKPOINTS.md`](CHECKPOINTS.md) and [`results/audit/checkpoint_manifest.json`](results/audit/checkpoint_manifest.json) for the Stage `01`–`10` cryptographic catalog.
-Read [`results/SUBMISSION_CERTIFICATION.md`](results/SUBMISSION_CERTIFICATION.md) for the full `400/400` offline structural certification and Stage-08 `+7` refinement audit.
+Every shipped PDB clears seven independent structural gates, verified end-to-end in Stage 09.
+Those gates enforce `PB-27` plus dual-topology bonding, isolated [MDAnalysis](https://www.mdanalysis.org/) 2.11.0 validation, and recomputed IUPAC-2013 CIP and *E*/*Z* stereochemistry.
+Every complex also clears Proline-aware peptide (`|d_pep - ideal| <= 0.15 Å`, max 1.4741 Å), `omega`, and `ILE`/`THR` `CB` checks, live `gemmi` `P4_3 2 2` clearance, zero banned receptors, and flat archive hygiene.
+Local scoring matches [OpenStructure](https://openstructure.org/) 2.12.0 tightly.
+Maximum drift stays within 2.90 × 10⁻⁶ Å on `BiSyRMSD` and 4.74 × 10⁻⁷ on `lDDT-PLI`.
+Stage 10 adds opt-in `GATE-001` falsification and `sys.addaudithook`-guarded prospective risk triage reaching `AUROC = 0.902` (Phipson–Smyth permutation `p < 0.001`, `BSS = 0.418`, `ECE = 0.056`) under `ZIKV-Bench-142` scaffold-grouped cross-validation.
 
 ## Pipeline Stages
 
-Each conceptual stage (`01` through `10`) maps one-to-one between [`workflow/rules/`](workflow/rules/) and [`stages/`](stages/README.md).
+Each conceptual stage (01 through 10) maps one-to-one between [`workflow/rules/`](workflow/rules/) and [`stages/`](stages/README.md).
 
 | Stage | Scope | Snakemake Rules | Documentation |
 |---|---|---|---|
 | **01** | [`provsnap`](https://github.com/scienting/provsnap) input acquisition, `7H2O` bootstrap, and `195-aa` MSA verification | [`workflow/rules/01_data.smk`](workflow/rules/01_data.smk) | [`stages/01_data/README.md`](stages/01_data/README.md) |
-| **02** | Native-frame structure/density/SASA/RMSF analysis and styled [Mol\*](https://molstar.org/) `.mvsx` scenes | [`workflow/rules/02_structure_analysis.smk`](workflow/rules/02_structure_analysis.smk) | [`stages/02_structure_analysis/README.md`](stages/02_structure_analysis/README.md) |
+| **02** | Native-frame structure/density/solvent-channel/SASA/RMSF analysis and styled [Mol\*](https://molstar.org/) `.mvsx` scenes | [`workflow/rules/02_structure_analysis.smk`](workflow/rules/02_structure_analysis.smk) | [`stages/02_structure_analysis/README.md`](stages/02_structure_analysis/README.md) |
 | **03** | mmCIF categorization, `154`-structure `P4_3 2 2` holo library, and `ZIKV-Bench-142` | [`workflow/rules/03_holo_library.smk`](workflow/rules/03_holo_library.smk) | [`stages/03_holo_library/README.md`](stages/03_holo_library/README.md) |
 | **04** | Blind-400 S1 chemical triage, zero-leakage splits, receptor map, and ligand prep audit | [`workflow/rules/04_triage_and_splits.smk`](workflow/rules/04_triage_and_splits.smk) | [`stages/04_triage_and_splits/README.md`](stages/04_triage_and_splits/README.md) |
 | **05** | Conserved water manifest, `131`-DMSO MSCS hotspots, `pH 4.8` protomers, and soak shells | [`workflow/rules/05_soak_and_hotspots.smk`](workflow/rules/05_soak_and_hotspots.smk) | [`stages/05_soak_and_hotspots/README.md`](stages/05_soak_and_hotspots/README.md) |
@@ -68,10 +166,10 @@ Each conceptual stage (`01` through `10`) maps one-to-one between [`workflow/rul
 
 ## Quickstart Verification and Reproduction
 
-### Local Code, Parity, and Provenance Check (`< 1 min`, Zero Containers Required)
+### Local Code, Parity, and Provenance Check (< 1 min, Zero Containers Required)
 
-Install the locked Pixi `dev` environment ([`pixi.toml`](pixi.toml), [`pixi.lock`](pixi.lock)).
-Run static checks (`ruff`, strict `mypy`), all `215` `pytest` items (including OpenStructure `2.12.0` parity), offline MSA verification, and the `463`-entry checkpoint manifest audit (`~40–45 s` total after installation):
+Install the locked [Pixi](https://pixi.prefix.dev/) `dev` environment ([`pixi.toml`](pixi.toml), [`pixi.lock`](pixi.lock)).
+Run static checks (`ruff`, strict `mypy`), all 215 `pytest` items (including OpenStructure 2.12.0 parity), offline MSA verification, and the 463-entry checkpoint manifest audit (~40–45 s total after installation):
 
 ```bash
 pixi install --locked -e dev
@@ -82,16 +180,17 @@ pixi run -e dev python scripts/build_checkpoint_manifest.py --check
 
 The Snakemake workflow supports two explicit modes in [`config/workflow.yaml`](config/workflow.yaml).
 Without `--use-singularity`, `mode=replay` and all `core_cpu` rules run locally inside Pixi `dev`.
-Full end-to-end `mode=full_gpu` runs require `--use-singularity` across all three Apptainer images (`core_cpu.sif`, `physics_soak.sif`, `cofold.sif`), because `-e dev` omits `openmm`/`ambertools`/`xtb` and Stage 07 needs isolated Python 3.12 engine environments (see [`containers/README.md`](containers/README.md)).
+Full end-to-end `mode=full_gpu` runs require `--use-singularity` across all three [Apptainer](https://apptainer.org/) images (`core_cpu.sif`, `physics_soak.sif`, `cofold.sif`), because `-e dev` omits `openmm`/`ambertools`/`xtb` and Stage 07 needs isolated Python 3.12 engine environments (see [`containers/README.md`](containers/README.md)).
 
 ### Mode 1: Byte-Exact CPU Replay (`mode=replay`, Default)
 
-Replay uses `7` companion input archives from GitHub Releases: `6` SHA-256-verified co-folding chunk tarballs (`256.81 MB` / `244.91 MiB`, `256,809,583` bytes; [`results/cofold_chunks/SHA256SUMS.txt`](results/cofold_chunks/SHA256SUMS.txt)) plus the `400`-target Track-1 trunk (`results/releases/track1_physics_trunk.zip`, `sha256: a9272c59fc0b...`, `12.28 MB` / `11.71 MiB`).
+Replay uses 7 companion archives from GitHub Releases.
+Those comprise 6 SHA-256-verified co-folding chunk tarballs (256.81 MB, 256,809,583 bytes; [`results/cofold_chunks/SHA256SUMS.txt`](results/cofold_chunks/SHA256SUMS.txt)) plus the 400-target Track-1 trunk (`results/releases/track1_physics_trunk.zip`, `sha256: a9272c59fc0b...`, 12.28 MB).
 Place those archives at the paths listed in [`CHECKPOINTS.md`](CHECKPOINTS.md), then run locally or inside `containers/core_cpu.sif`:
 
 ```bash
-pixi run -e dev snakemake -n --cores 12                       # Dry-run DAG
-pixi run -e dev replay                                        # Local Pixi CPU replay
+pixi run -e dev snakemake -n --cores 12  # Dry-run DAG
+pixi run -e dev replay  # Local Pixi CPU replay
 # Or containerized replay (see containers/README.md to build core_cpu.sif):
 pixi run -e dev snakemake --cores 12 --use-singularity --singularity-args "--bind $PWD"
 ```
@@ -102,8 +201,8 @@ See [`WALKTHROUGH.md`](WALKTHROUGH.md) and [`stages/08_assembly/README.md`](stag
 
 ### Mode 2: Full End-to-End GPU Reproduction (`mode=full_gpu`)
 
-Full reproduction fetches all `955` raw files (`~246 MB`) from [`provsnap`](https://github.com/scienting/provsnap) lockfiles, rebuilds Stages `02`–`05`, and regenerates the `400`-target `track1_physics_trunk.zip` via `GFN2-xTB+ALPB`.
-It then executes all six GPU co-folding chunks (`5,560` mmCIFs), runs generalized Stage-08 assembly, and certifies every output.
+Full reproduction fetches all 955 raw files (~246 MB) from [`provsnap`](https://github.com/scienting/provsnap) lockfiles, rebuilds Stages 02–05, and regenerates the 400-target `track1_physics_trunk.zip` via `GFN2-xTB+ALPB`.
+It then executes all six GPU co-folding chunks (5,560 mmCIFs), runs generalized Stage-08 assembly, and certifies every output.
 Mount unmodified public Stage-07 weights at `/weights` (layout and precision notes in [`containers/README.md`](containers/README.md)):
 
 ```bash
@@ -112,7 +211,7 @@ pixi run -e dev snakemake --cores 12 --resources gpu=1 --use-singularity \
   --config mode=full_gpu
 ```
 
-Three boundaries prevent bit-for-bit identity under `mode=full_gpu`.
+There are some boundaries prevent bit-for-bit identity under `mode=full_gpu`.
 First, GPU diffusion is non-deterministic, and `protenix==2.0.0` exhibits batch-order RNG coupling ([Issue `#380`](https://github.com/bytedance/Protenix/issues/380); [`stages/07_cofolding/README.md`](stages/07_cofolding/README.md)).
 Second, Track-1 `83231a3` vs. `HEAD` (`mcs_atom_indices`) provenance differs ([`stages/06_physics_trunk/README.md`](stages/06_physics_trunk/README.md)).
 Third, post-freeze Policy `(a)` peptide hardening shifts fresh base-assembly rebuilds.
@@ -152,32 +251,71 @@ Exact bit-for-bit verification of frozen releases therefore uses `mode=replay`.
 |---|---|
 | **`S1`** | Primary orthosteric specificity subpocket of closed ZIKV NS2B–NS3 protease (`cZiPro`), anchored by `B:Asp129` and `B:Tyr161`. |
 | **`P4_3 2 2`** | Dominant space group of the closed WT ZIKV protease soaking system (`154` standardized holos) whose symmetry mate borders the pocket. |
-| **`Track 1 / Track 2`** | Dual-track split: **Track 1** locks `122` high-coverage S1 targets to the `GFN2-xTB+ALPB` `cQM-IntCycle` physics trunk; **Track 2** runs dual-engine co-folding (`Protenix-v1` + `OpenBind-0`) on the `278` remaining targets. |
+| **`Track 1 / Track 2`** | Dual-track split: **Track 1** locks `122` high-coverage S1 targets to the `GFN2-xTB+ALPB` `cQM-IntCycle` trunk (`124/400` Policy `(c)` shipped with `2` reverts); **Track 2** routes `278` remaining targets through `Protenix-v1` + `OpenBind-0` (`276/400` shipped). |
 | **`v6 / v8_sub1`** | Track-1 physics archive sub-releases shipped under Policy `(c)`: `19` baseline fixed-charge `v6` poses + `105` `cQM-IntCycle` refined `v8_sub1` poses (`103` locked + `2` reverts). |
 | **`ob1_stage2_chunk0*`** | Historical Colab archive prefix preserved verbatim inside Stage 07 (`results/cofold_chunks/`) to keep immutable SHA-256 parity with `SHA256SUMS.txt` and release tarballs. |
-| **`A5`** | Crystallographic two-fragment merging candidates (`81` hygiene-passing SDFs in `results/poses/a5_merges_blind400/`), acting solely as an indirect `CORE v2.2` tie-breaker (`0/400` direct wins). |
-| **`Batch-0`** | Post-`2025-06-30` temporal out-of-distribution validation set of `5` `P4_3 2 2` crystals (`9RM4`, `9RM6`, `9RM7`, `9QS2`, `9QSP`) used for co-fold plumbing and hygiene checks. |
-| **`CORE v2.2`** | Per-pose, dual-engine Gaussian KDE consensus similarity function (adapted from Broster et al., 2026) with `Tyr161`-rotamer gating used to rank Stage-07 co-fold pools. |
+| **`A5`** | Crystallographic two-fragment merging candidates (`81` hygiene-passing SDFs in `results/poses/a5_merges_blind400/`), acting solely as an indirect `CORE v2.2` tie-breaker (`0/400` direct wins; counterfactual removal shifts only `1/70` targets materially). |
+| **`Batch-0`** | Post-`2025-06-30` temporal out-of-distribution validation set of `5` `P4_3 2 2` crystals (`9RM4`, `9RM6`, `9RM7`, `9QS2`, `9QSP`; `4/5` hits, `5/5` `LDDT-LP` wins). |
+| **`CORE v2.2`** | Per-pose, dual-engine Gaussian KDE consensus similarity function (adapted from Broster et al., 2026) with logistic `B:Tyr161`-rotamer gating and engine/size-calibrated `chain_pair_iptm(B, C)`. |
 | **`MSCS`** | Multiple Solvent Crystal Structures — here the `131`-DMSO crystallographic cosolvent hotspot map (`data/holo_library/zicpro_mscs_hotspots.json`). |
-| **`OST`** | OpenStructure (`2.12.0`), the official reference evaluator whose `BiSyRMSD`, `lDDT-PLI`, and `LDDT-LP` scores `scoring.py` matches to `< 5 × 10⁻⁶`. |
+| **`OST`** | OpenStructure (`2.12.0`), the official reference evaluator whose `BiSyRMSD`, `lDDT-PLI`, and `LDDT-LP` scores `scoring.py` matches within `< 5 × 10⁻⁶`. |
 | **`PB-27`** | The `27` non-RMSD physical validity checks from `PoseBusters v0.6.5` (`config="redock"`), passed `400/400` by `submission.zip`. |
 | **`Stage-0 / GATE-001`** | Opt-in Stage-10 pre-submission falsification audit (`results/audit/stage0_verdict.json`; "Stage-0" denotes a pre-work Go/No-Go gate, not a stage before Stage 01). |
-| **`S8 / S10`** | Submission iteration labels: `S8.zip` is an earlier baseline compared in Stage-10 `GATE-001`; `S10` is final Submission 10 (`results/releases/submission.zip`). |
+| **`S5 / S8 / S10`** | Submission iteration labels: `S5` is the frozen pure-physics milestone (`71.5%` Public-200); `S8` is the partial hybrid baseline compared in Stage-10 `GATE-001` (`74.0%`); `S10` is final certified Submission 10 (`72.50%` Blind-400, `73.0%` Public-200). |
 
-## Known Limitations
+## Known Limitations and Documented Errata
 
-- **Target- and lattice-specific priors:** Our `P4_3 2 2` symmetry wall, `pH 4.8` soak shells, `131`-DMSO MSCS hotspots, and `Tyr161 × Asp129` quadrant medoids target closed ZIKV NS2B–NS3 (`cZiPro`). Applying this workflow to another protein or crystal form requires rebuilding Stages `01`–`05` for that system.
-- **Pre-training overlap (`2025-06-30` cutoff):** Both `Protenix-v1` and `OpenBind-0` saw `137/142` (`96.5%`) of `ZIKV-Bench-142` and `149/154` closed `P4_3 2 2` holos during pre-training ([`MODEL_PROVENANCE.json`](results/audit/MODEL_PROVENANCE.json)). Only `5` post-cutoff `P4_3 2 2` crystals (`Batch-0`) and `17` total (`unseen17`) remain for local out-of-distribution checks.
-- **Frozen submission physics simplifications:** The shipped `submission.zip` used vacuum `MMFF94s` (`dielModel=1`) with `B:HIS51 = HID` during Stage-08 `E2` soaking (`73` targets) and `v1` cutout settings in Track 1 (`124` targets). Newer controls (`--soak-v2`, `--core-v22-hardened`, `--his51-state hip`, `v2_physics=True`) live in the codebase as opt-in flags rather than in the frozen archive.
-- **Unresolved failure modes:** On public-200 evaluation, `54/200` targets still miss the `< 1.5 Å` and `> 0.80` bar. Stage-10 prospective risk triage flags `89` Track-2 engine-disagreement splits and `31` shared blind spots across Blind-400 where consensus and local minimization fail to recover the bound pose.
+Several physical priors in this pipeline are specific to closed ZIKV NS2B–NS3 in `P4_3 2 2`.
+Our symmetry wall, pH 4.8 soak shells, 131-DMSO `MSCS` hotspots, and `B:Tyr161 × B:Asp129` quadrant medoids all assume that crystal system; applying this workflow to another protein or space group requires rebuilding Stages 01–05.
+In addition, both `Protenix-v1` and `OpenBind-0` share a 2025-06-30 PDB training cutoff covering 149/154 closed WT `P4_3 2 2` holos (96.75%) and 137/142 of `ZIKV-Bench-142` (96.48%, [`MODEL_PROVENANCE.json`](results/audit/MODEL_PROVENANCE.json)).
+Track 2 therefore interpolates inside a heavily sampled fold rather than demonstrating zero-shot generalization.
+Strict post-cutoff evidence rests on 5 `Batch-0` crystals (4/5 hits), 17 `unseen17` pocket-prior holdouts (16/17 accuracy), and Blind-400 (72.50%; implied Hidden-200 72.0%).
 
-## Compute, Timeline, AI Disclosure, and Acknowledgments
+Frozen `submission.zip` also retains known physics simplifications.
+Stage-08 `E2` soaking used vacuum `MMFF94s` (`dielModel=1`) with neutral `B:HIS51 = HID` across all 73 soaked targets, whereas Track-1 `v1` used salt-free `ALPB(water)` (`κ = 0`) and single-H link caps across 124 targets.
+Furthermore, pH 4.8 vs. 7.4 remained unablated, and ZIKV catalytic `B:His51` retains constant-pH MD ambiguity (`HIP` vs. `HIE`).
+Newer controls (`--soak-v2`, `--core-v22-hardened`, `--his51-state hip`, `v2_physics=True`) live in the codebase as opt-in flags rather than inside the frozen archive.
 
-- **Development sprint vs. pipeline runtime:** The five-day window (`2026-12-10 15:51:30 UTC` first validated submission to `2026-12-16 01:07 UTC` final submission) reflects human research time. It covers ideation, generating and testing hypotheses, auditing failures, and writing and rewriting code—not compute duration. Running the finished pipeline is much faster. Recorded telemetry logs `22.2` GPU-hours total across all six Stage-07 co-folding chunks on free [Google Colab](https://colab.research.google.com/) NVIDIA L4 GPUs (`3.1–4.4 h` per chunk; `3.45 GiB` peak VRAM). Running those six independent chunks in parallel finishes Stage 07 in `~4.4 h` wall-clock. All CPU stages ran on one Linux desktop (`Intel Core i9-12900K`, `16` cores / `24` threads, `32 GB` RAM, `NVIDIA GeForce RTX 3060 Ti` `8 GiB`). Prep stages take minutes: `89 s` for Stage-02 analysis, `79 s` for Stage-04 compatibility, and `5.8 min` for `A5` merges. Stage-08 CPU replay takes `~25 min` on `12` cores (`46.6 s` final release, `3.7 s` isolated `MDAnalysis`). Stage-09 offline checks finish in `~40 s`. Track-1 `GFN2-xTB+ALPB` refinement runs in parallel on the same desktop CPUs (its elapsed time is not logged in tracked telemetry).
-- **AI assistance disclosure:** We used **Gemini Neon** and **Carbon** extensively to help generate code and written documentation throughout this repository. We designed all experiments, hypotheses, scientific ideas, and modeling decisions ourselves.
-- **Due diligence and bug reports:** Even with `24` automated test modules, `7` structural release gates, and manual audits, mistakes can still slip into a codebase built at this pace. Open an issue if you spot an error, discrepancy, or broken command, and we will fix it promptly.
-- **Perspective on pose prediction:** Reaching `73.0%` (`146/200`) still leaves roughly a quarter of blinded targets unsolved. Substantial work remains in structure-based pose prediction. Lasting progress depends on physical understanding, crystallographic care, and domain expertise rather than chasing small gains through iterative A/B tuning on a public leaderboard.
-- **Acknowledgments:** At the University of Pittsburgh, we thank [Dr. Andrea Berman](https://www.bermanlabpitt.org/) and Sanjana Parimi for their experimental expertise, and [Dr. Jacob Durrant](https://durrantlab.pitt.edu/), Nacef Guessaymi, and May Ahmed for their computational expertise. We also thank the [OpenADMET](https://openadmet.org/) and [OpenBind](https://openbind.uk/) Consortium hosts for organizing [OpenBind Blind Challenge 1](https://huggingface.co/spaces/openadmet/openbind-blind-challenge-1) and releasing a well-curated public benchmark. This past week was a blast, and we had a lot of fun participating.
+Post-freeze audits also document three specific archive errata.
+First, because inter-residue protein-protein clashes were not gated, 31/400 shipped PDBs contain non-adjacent protein contacts below 2.00 Å.
+Eight distal `Protenix-v1` C-terminal contacts fall below 1.50 Å at 20.9–26.3 Å from the ligand (tightest 1.134 Å on `blind_challenge_087`).
+Five Policy `(b2)` `7ZLC` structures also carry a 1.531 Å standardization contact 10.1–13.2 Å from the ligand.
+Second, ligand strain shows a small tail.
+Five poses exceed 30 kcal/mol in vacuum `MMFF94s` (all-400 median 11.64; 95th percentile 23.21 kcal/mol).
+Two are vacuum-electrostatic artifacts (`blind_challenge_275` and `276`, dropping to 6.0–6.7 kcal/mol at `ε = 78.4`), whereas three are genuine rollback-retained distortions (`blind_challenge_122`, `133`, and `135`).
+Third, a tautomer-merging bug in frozen [`data/benchmark_142/benchmark_splits.json`](data/benchmark_142/benchmark_splits.json) left 8 equivalent pairs unmerged across folds, affecting zero Track-1 template benchmarks and 1/142 legacy baseline cases.
+
+Across all 400 blinded targets, 110 still miss the `< 1.5 Å` and `> 0.80` success bar (54/200 Public-200 and 56/200 implied Hidden-200).
+Stage-10 prospective risk triage flags those gaps ahead of crystal release on a looser 2.0 Å / 0.80 diagnostic scale, splitting Blind-400 into 217 Safe, 97 Borderline, and 86 High-Risk targets.
+Inside Track 2, triage flags 89 engine splits, 34/276 targets with zero `<= 1.5 Å` cross-engine agreement, and 31 shared co-fold blindspots.
+Note that covariate and pipeline shifts break strict exchangeability for 90% prediction intervals.
+Five frozen LOSO ledger rows also carry documented scoring artifacts (`blind_challenge_186`, `211`, and `287` chiral mismatch; `108` and `371` seed-outlier mean).
+
+## Compute, Disclosure, and Acknowledgments
+
+Roughly five part-time days spanned our Day-1 baseline (`2026-12-10 15:51 UTC`) through final certified `S10` (`2026-12-16 01:07 UTC`).
+That window reflects human research time spent on ideation, falsification, failure audits, and code hardening rather than compute duration.
+Running the finished pipeline takes roughly one day of compute.
+Recorded telemetry logs 22.2 GPU-hours across all six Stage-07 chunks on [Google Colab](https://colab.research.google.com/) NVIDIA L4 GPUs.
+Chunks ran 3.1–4.4 h each at 3.45 GiB peak VRAM, finishing in ~4.4 h wall-clock when parallelized.
+At typical Colab L4 rates (1.5–4.8 compute units/h at $9.99 per 100 units), those 22.2 h correspond to roughly $3 to $11 in cloud GPU compute.
+All CPU stages ran on one Linux desktop (`Intel Core i9-12900K`, 16 cores / 24 threads, 32 GB RAM, `NVIDIA GeForce RTX 3060 Ti` 8 GiB).
+Prep and verification finish in minutes: 89 s for Stage 02, 79 s for Stage 04, 5.8 min for `A5` merges, and ~40 s for Stage 09.
+Stage-08 replay takes ~25 min on 12 cores (46.6 s final release; 3.7 s isolated `MDAnalysis`).
+Track-1 `GFN2-xTB+ALPB` elapsed time is not logged in tracked telemetry.
+
+AI coding assistants (**Gemini Neon** and **Gemini Carbon**) accelerated software implementation, test scaffolding, and documentation workflows throughout this repository.
+Every scientific hypothesis, physical-chemistry analysis, negative-control design, modeling judgment, and final sign-off was directed and audited by the author.
+Nobody should take these results on faith.
+Despite 24 automated test modules, 7 structural release gates, and manual audits, mistakes can still slip into a codebase built at this pace.
+Open an issue if you uncover an error, methodological flaw, or broken command, and we will fix it openly.
+
+Finishing at 72.50% (290/400) still leaves 110 blinded targets, over a quarter of the benchmark, unsolved.
+Substantial work remains in structure-based pose prediction.
+Lasting progress depends on physical understanding, crystallographic care, and falsification rather than chasing small gains through iterative A/B tuning on a public leaderboard.
+
+We thank [Dr. Jacob Durrant](https://durrantlab.pitt.edu/), [Dr. Andrea Berman](https://www.bermanlabpitt.org/), May Ahmed, Nacef Guessaymi, and Sanjana Parimi (University of Pittsburgh) for years of collaboration across computational and experimental structural biology.
+We also thank the [OpenADMET](https://openadmet.org/) and [OpenBind](https://openbind.uk/) Consortium organizers for running an open, rigorous scientific benchmark.
 
 ## Licensing and Citation
 
