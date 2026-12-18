@@ -41,7 +41,7 @@ The deterministic `pytest` suite spans `24` modules—`17` root modules plus `7`
 | Module (`tests/`) | Verified Scope |
 |---|---|
 | `test_assembly_soak_relief.py` | Stage-08 `submission.zip` immutability, zero restraint-energy leak in stripped strain, screened `dielModel=2, D=4.0`, `Calib-A` torsion FAR/FRR, `--soak-v2` rollback, and Stage-10 workflow guards. |
-| `test_checkpoint_integrity.py` | `checkpoint_manifest.json` (`472` entries), `release_asset` and tracked release-archive (`track1_physics_trunk.zip`, `submission.zip`) digest parity, `.gitignore`/tracking hygiene, REUSE/SPDX and `CITATION.cff` lockstep, notebook PII checks, and zero stale-path guards. |
+| `test_checkpoint_integrity.py` | `checkpoint_manifest.json` (`473` entries), `release_asset` and tracked release-archive (`track1_physics_trunk.zip`, `submission.zip`) digest parity, `.gitignore`/tracking hygiene, REUSE/SPDX and `CITATION.cff` lockstep, notebook PII checks, and zero stale-path guards. |
 | `test_cli.py` | Package CLI smoke tests (`version`, `verify`). |
 | `test_cqm_and_protonation.py` | Track-1 `amber_prep.py` `HIP` preservation (`B:HIP47`/`B:HIP51`, `195` residues), `xtb_cutout.py` boundary charges and `.pc` format, `v2_physics` `$constrain`/`P_0*` keys, `v2_ph48`, and `optimize_water_hydrogens`. |
 | `test_gates_and_scoring.py` | `BiSyRMSD`, `lDDT-PLI`, PoseBusters, protonation, Amber-to-PDBQT, `TER`/`CONECT`/header rules, and protein-bond integrity unit tests. |

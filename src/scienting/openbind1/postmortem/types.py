@@ -46,6 +46,7 @@ class PostmortemConfig:
         unblinded_dir: Directory containing the 400 unblinded reference PDB structures.
         leaderboard_csv: Full challenge leaderboard CSV with per-team metrics and CLD groups.
         submission_zip: Archive containing the 400 submitted protein-ligand complex PDBs.
+        track1_physics_zip: Frozen 400-target Track-1 pure-physics trunk archive (``S5``).
         submission_telemetry_json: Per-target assembly and selection telemetry JSON.
         risk_triage_csv: Prospective risk-triage predictions CSV (``P_hat_fail``, tiers).
         risk_manifest_json: Prospective risk-triage manifest JSON.
@@ -70,6 +71,7 @@ class PostmortemConfig:
     unblinded_dir: Path = Path("data/raw/structure-dataset-unblinded")
     leaderboard_csv: Path = Path("data/raw/structure_leaderboard_rpahli8m.csv")
     submission_zip: Path = Path("results/releases/submission.zip")
+    track1_physics_zip: Path = Path("results/releases/track1_physics_trunk.zip")
     submission_telemetry_json: Path = Path("results/releases/submission.telemetry.json")
     risk_triage_csv: Path = Path("results/audit/blind400_prospective_risk_triage.csv")
     risk_manifest_json: Path = Path("results/audit/blind400_prospective_risk_manifest.json")

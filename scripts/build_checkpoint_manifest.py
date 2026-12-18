@@ -543,11 +543,18 @@ EXACT_TRACKED_META: dict[str, tuple[str, str, str]] = {
         "Cleaned 56-entry final Blind-400 leaderboard with explicit SE columns, open-code and "
         "metric ranks, CLD equivalence, and deltas vs scient.ing.",
     ),
+    "data/processed/postmortem_physics_vs_cofold.parquet": (
+        "10",
+        "run_postmortem_analysis",
+        "Paired 400-target pure-physics (S5) vs. hybrid co-folding (S10) counterfactual table "
+        "with direct pose-to-pose RMSD, induced-fit deltas, and 2x2 McNemar outcomes.",
+    ),
     "results/audit/postmortem_summary.json": (
         "10",
         "run_postmortem_analysis",
         "Post-mortem master audit ledger pinning cryptographic anchors, official scorer parity, "
-        "confidence calibration, pocket-prior validation, failure taxonomy, and leaderboard.",
+        "confidence calibration, pocket-prior validation, S5-vs-S10 counterfactual, and "
+        "leaderboard summary.",
     ),
 }
 

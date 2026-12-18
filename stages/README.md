@@ -2,7 +2,7 @@
 
 Each stage in the OpenBind Blind Challenge 1 workflow maps one-to-one between a Snakemake rule file under [`workflow/rules/`](../workflow/rules/) and a guide below.
 Start with [`WALKTHROUGH.md`](../WALKTHROUGH.md) for commands.
-Cryptographic digests and storage classes for all `472` artifacts live in [`CHECKPOINTS.md`](../CHECKPOINTS.md).
+Cryptographic digests and storage classes for all `473` artifacts live in [`CHECKPOINTS.md`](../CHECKPOINTS.md).
 
 ## Stage Map
 

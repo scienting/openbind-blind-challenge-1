@@ -2,7 +2,7 @@
 
 This guide traces the exact commands behind [Scienting](https://scient.ing/)'s final [OpenBind Blind Challenge 1](https://huggingface.co/spaces/openadmet/openbind-blind-challenge-1) submission (`results/releases/submission.zip`, `sha256: 730f804fb3f5...`, `73.0%` / `146/200` public-200 success, `400/400` [PoseBusters](https://github.com/maabuu/posebusters) `v0.6.5`).
 Read [`stages/README.md`](stages/README.md) for equations, design guardrails, and physical caveats at each stage.
-Check [`CHECKPOINTS.md`](CHECKPOINTS.md), [`data/README.md`](data/README.md), [`results/README.md`](results/README.md), and [`results/audit/checkpoint_manifest.json`](results/audit/checkpoint_manifest.json) for all `472` checkpoint digests.
+Check [`CHECKPOINTS.md`](CHECKPOINTS.md), [`data/README.md`](data/README.md), [`results/README.md`](results/README.md), and [`results/audit/checkpoint_manifest.json`](results/audit/checkpoint_manifest.json) for all `473` checkpoint digests.
 
 ## 0. Environment Setup, Modes, and Prerequisites
 
@@ -11,7 +11,7 @@ The workflow in [`workflow/Snakefile`](workflow/Snakefile) runs in two explicit 
 
 | Mode / Workflow Target | Prerequisites on Disk | Runtime Environment | Scope |
 |---|---|---|---|
-| **Fresh-clone offline checks** (`check-all`, manifest, `verify-provenance`, `dag-check-gpu`, live `verify`) | Git clone only (`submission.zip` and `track1_physics_trunk.zip` tracked in Git) | Local `pixi run -e dev` | Lint, strict `mypy`, `220` tests (`~40 s`), `472` checkpoint checks, `195-aa` MSA hashes, live `submission.zip` certification, and `38`-job `full_gpu` DAG. |
+| **Fresh-clone offline checks** (`check-all`, manifest, `verify-provenance`, `dag-check-gpu`, live `verify`) | Git clone only (`submission.zip` and `track1_physics_trunk.zip` tracked in Git) | Local `pixi run -e dev` | Lint, strict `mypy`, `220` tests (`~40 s`), `473` checkpoint checks, `195-aa` MSA hashes, live `submission.zip` certification, and `38`-job `full_gpu` DAG. |
 | **`mode=replay`** (default, CPU-only) | `6` external input release assets (`6` co-folding chunk tarballs; `track1_physics_trunk.zip` tracked in Git) | Local `pixi run -e dev` or `containers/core_cpu.sif` | Verifies inputs, runs Stage-08 assembly (`base_assembly.zip` -> `submission.zip`), and clears Stage-09 gates. |
 | **`mode=full_gpu`** (end-to-end) | Public Stage-07 weights at `/weights` + network for Stage-01 `provsnap` | `--use-singularity` (`core_cpu.sif`, `physics_soak.sif`, `cofold.sif`) | Fetches `955` raw files, rebuilds Stages `02`–`07`, runs generalized Stage-08 assembly, and certifies outputs. |
 | **Opt-in Stage-10 audits** | Tracked `submission.zip` (`risk-triage-audit` also needs `logs/09_verification_passed.ok`, companion archives, and all `154` `receptors_154/*.pdb`) | `pixi run -e dev` (`pocket_prior`, `stage0_gate`) or `pixi run -e gnina-audit` (`risk-triage-audit`) | Runs `GATE-001`, soft receptor-state prior, or post-hoc zero-leaderboard risk triage. |
@@ -27,7 +27,7 @@ pixi install --locked -e dev
 # Run ruff, strict mypy, and all 215 offline pytest items (~40 s):
 pixi run -e dev check-all
 
-# Verify all 472 Stage 01-10 checkpoint entries and tracked SHA-256 digests:
+# Verify all 473 Stage 01-10 checkpoint entries and tracked SHA-256 digests:
 pixi run -e dev python scripts/build_checkpoint_manifest.py --check
 
 # Verify Stage-01 lockfile presence and offline 195-aa MSA SHA-256 hashes (< 2 s):

@@ -17,9 +17,9 @@
     ]
   },
   "summary": {
-    "total_entries": 472,
+    "total_entries": 473,
     "counts_by_storage_class": {
-      "git_tracked": 442,
+      "git_tracked": 443,
       "release_asset": 7,
       "generated_on_demand": 23
     },
@@ -33,9 +33,9 @@
       "07": 146,
       "08": 6,
       "09": 3,
-      "10": 18
+      "10": 19
     },
-    "git_tracked_total_bytes": 39337625,
+    "git_tracked_total_bytes": 39538586,
     "release_asset_total_bytes": 268714235
   },
   "checkpoints": [
@@ -4155,6 +4155,15 @@
     {
       "stage": "10",
       "rule": "run_postmortem_analysis",
+      "path": "data/processed/postmortem_physics_vs_cofold.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "6032587a6beadbecc41a3d42e0c37fa31bbd8624b7b46e5faa3b4250e485c9f2",
+      "bytes": 135697,
+      "description": "Paired 400-target pure-physics (S5) vs. hybrid co-folding (S10) counterfactual table with direct pose-to-pose RMSD, induced-fit deltas, and 2x2 McNemar outcomes."
+    },
+    {
+      "stage": "10",
+      "rule": "run_postmortem_analysis",
       "path": "data/processed/postmortem_risk_coverage.parquet",
       "storage_class": "git_tracked",
       "sha256": "dc0f6400fd9d2165423f32ac52ff7d249bcd6486d55c6660394e79e742cb428f",
@@ -4229,9 +4238,9 @@
       "rule": "run_postmortem_analysis",
       "path": "results/audit/postmortem_summary.json",
       "storage_class": "git_tracked",
-      "sha256": "d25aa3e7e915cf685f1013acd037c362aaefa62666f2214812aba02febadf341",
-      "bytes": 68968,
-      "description": "Post-mortem master audit ledger pinning cryptographic anchors, official scorer parity, confidence calibration, pocket-prior validation, failure taxonomy, and leaderboard."
+      "sha256": "07a8c9ba4994750c55c3611b5f64177dc96696a14845fed731a3140c554af3af",
+      "bytes": 134232,
+      "description": "Post-mortem master audit ledger pinning cryptographic anchors, official scorer parity, confidence calibration, pocket-prior validation, S5-vs-S10 counterfactual, and leaderboard summary."
     },
     {
       "stage": "10",

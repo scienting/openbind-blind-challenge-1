@@ -18,6 +18,7 @@ from scienting.openbind1.postmortem.calibration import (
     build_stratified_breakdown_table,
     classify_failure_taxonomy,
 )
+from scienting.openbind1.postmortem.counterfactual import run_physics_vs_cofold_counterfactual
 from scienting.openbind1.postmortem.crystals import analyze_all_unblinded_crystals
 from scienting.openbind1.postmortem.evaluator import evaluate_all_targets
 from scienting.openbind1.postmortem.leaderboard import (
@@ -66,8 +67,10 @@ def _verify_cryptographic_anchors(
         raise PostmortemError(msg)
 
     lb_sha = _sha256_file(config.leaderboard_csv)
+    t1_sha = _sha256_file(config.track1_physics_zip)
     return {
         "submission_zip_sha256": sub_sha,
+        "track1_physics_zip_sha256": t1_sha,
         "risk_triage_csv_sha256": risk_sha,
         "leaderboard_csv_sha256": lb_sha,
     }
@@ -360,6 +363,9 @@ def run_postmortem_analysis(config: PostmortemConfig) -> dict[str, Any]:
     )
     df_rc = build_risk_coverage_table(df_per_target)
     df_strat = build_stratified_breakdown_table(df_per_target)
+    df_cf, cf_summary = run_physics_vs_cofold_counterfactual(
+        config=config, target_smiles=target_smiles, df_per_target=df_per_target, df_lb=df_lb
+    )
 
     config.processed_dir.mkdir(parents=True, exist_ok=True)
     df_per_target.write_parquet(config.processed_dir / "postmortem_per_target.parquet")
@@ -368,6 +374,7 @@ def run_postmortem_analysis(config: PostmortemConfig) -> dict[str, Any]:
     df_rc.write_parquet(config.processed_dir / "postmortem_risk_coverage.parquet")
     df_strat.write_parquet(config.processed_dir / "postmortem_stratified_breakdown.parquet")
     df_lb.write_parquet(config.processed_dir / "postmortem_leaderboard.parquet")
+    df_cf.write_parquet(config.processed_dir / "postmortem_physics_vs_cofold.parquet")
 
     summary = build_postmortem_summary(
         input_digests=input_digests,
@@ -380,6 +387,8 @@ def run_postmortem_analysis(config: PostmortemConfig) -> dict[str, Any]:
         df_strat=df_strat,
         df_lb=df_lb,
         lb_summary=lb_summary,
+        df_cf=df_cf,
+        cf_summary=cf_summary,
     )
     config.out_summary_json.parent.mkdir(parents=True, exist_ok=True)
     config.out_summary_json.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")

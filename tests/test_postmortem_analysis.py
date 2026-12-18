@@ -21,6 +21,8 @@ from scienting.openbind1.postmortem import (
     build_stratified_breakdown_table,
     classify_failure_taxonomy,
     evaluate_target_complex,
+    mcnemar_exact_p,
+    summarize_physics_vs_cofold,
 )
 from scienting.openbind1.postmortem import metrics as pm
 from scienting.openbind1.structure_analysis.alignment import load_reference_7h2o
@@ -81,6 +83,12 @@ def test_pure_numpy_discrimination_calibration_and_hypothesis_primitives() -> No
     assert pm.compute_kendall_tau_b(x_tie, y_tie) == pytest.approx(1.0)
     assert pm.compute_spearman_rho(x_tie, -y_tie) == pytest.approx(-1.0)
     assert pm.compute_kendall_tau_b(x_tie, -y_tie) == pytest.approx(-1.0)
+
+    # Exact McNemar two-sided binomial p-value (symmetry, boundary, and Blind-400 40 vs 18)
+    assert mcnemar_exact_p(0, 0) == pytest.approx(1.0)
+    assert mcnemar_exact_p(5, 5) == pytest.approx(1.0)
+    assert mcnemar_exact_p(40, 18) == pytest.approx(mcnemar_exact_p(18, 40), abs=1e-12)
+    assert mcnemar_exact_p(40, 18) == pytest.approx(0.005355, abs=1e-5)
 
     # Exact Wilson 95% CI on Scienting Blind-400 (290/400)
     lo, hi = pm.wilson_ci95(290, 400)
@@ -200,6 +208,7 @@ def test_materialized_postmortem_parquets_summary_parity_and_zero_leaks() -> Non
         "postmortem_risk_coverage.parquet",
         "postmortem_stratified_breakdown.parquet",
         "postmortem_leaderboard.parquet",
+        "postmortem_physics_vs_cofold.parquet",
     )
     for name in expected_parquets:
         assert (PROCESSED_DIR / name).is_file(), f"Missing materialized Parquet: {name}"
@@ -211,34 +220,48 @@ def test_materialized_postmortem_parquets_summary_parity_and_zero_leaks() -> Non
     df_rc = pl.read_parquet(PROCESSED_DIR / "postmortem_risk_coverage.parquet")
     df_st = pl.read_parquet(PROCESSED_DIR / "postmortem_stratified_breakdown.parquet")
     df_lb = pl.read_parquet(PROCESSED_DIR / "postmortem_leaderboard.parquet")
+    df_cf = pl.read_parquet(PROCESSED_DIR / "postmortem_physics_vs_cofold.parquet")
 
     assert df_pt.height == 400
     assert df_cr.height == 400
     assert df_lb.height == 56
+    assert df_cf.height == 400
     assert df_cal.height >= 200
     assert df_rc.height >= 1000
     assert df_st.height >= 70
     assert int(df_cal["n"].min()) >= 10  # type: ignore[arg-type]
     assert int(df_rc["n_total"].min()) >= 10  # type: ignore[arg-type]
 
-    # Exact official leaderboard parity on scient.ing
+    # Exact official leaderboard parity on scient.ing & paired S5 vs S10 counterfactual invariants
     assert int(df_pt["pass_official"].cast(pl.Int64).sum()) == 290
     assert int(df_pt["pass_bisy_1p5"].cast(pl.Int64).sum()) == 292
     assert int(df_pt["pass_lddt_pli"].cast(pl.Int64).sum()) == 314
     assert int((~df_pt["crystal_matches_input_stereo"]).cast(pl.Int64).sum()) == 6
+    assert int(df_cf["s5_pass_official"].cast(pl.Int64).sum()) == 268
+    assert int(df_cf["s10_pass_official"].cast(pl.Int64).sum()) == 290
+    assert int((df_cf["outcome_2x2"] == "cofold_rescued").cast(pl.Int64).sum()) == 40
+    assert int((df_cf["outcome_2x2"] == "cofold_regressed").cast(pl.Int64).sum()) == 18
+    assert int(df_cf["oracle_either_pass"].cast(pl.Int64).sum()) == 308
+    t1_cf = df_cf.filter(pl.col("selected_engine") == "track1_physics")
+    assert t1_cf.height == 124
+    assert float(t1_cf["delta_bisy_rmsd_a"].abs().max()) == pytest.approx(0.0, abs=1e-6)  # type: ignore[arg-type]
 
-    # Re-running deterministic taxonomy, risk-coverage, and stratified builders matches disk
+    # Re-running deterministic taxonomy, risk-coverage, stratified, and counterfactual builders
     assert classify_failure_taxonomy(df_pt).height == 400
     assert build_risk_coverage_table(df_pt).shape == df_rc.shape
     assert build_stratified_breakdown_table(df_pt).shape == df_st.shape
     cal_recheck, _ = build_confidence_calibration_table(df_pt, n_boot=20, n_perm=20, seed=1)
     assert cal_recheck.shape == df_cal.shape
+    cf_recheck = summarize_physics_vs_cofold(df_cf, df_lb, n_boot=50, seed=1)
+    assert cf_recheck["headline"]["all_400"]["delta_hits"] == 22
+    assert cf_recheck["leaderboard_and_split_generalization"]["oracle_rank_open_code"] == 1
 
     # Zero raw 3D coordinate columns and zero private/facility path strings in stored artifacts
     for name, df_check in (
         ("per_target", df_pt),
         ("unblinded_crystals", df_cr),
         ("leaderboard", df_lb),
+        ("physics_vs_cofold", df_cf),
     ):
         assert not any(c.endswith(("_x", "_y", "_z")) for c in df_check.columns), (
             f"Raw 3D coordinate column found in {name}"

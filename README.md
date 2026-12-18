@@ -239,7 +239,7 @@ Exact bit-for-bit verification of frozen releases therefore uses `mode=replay`.
 | File | Role |
 |---|---|
 | [`WALKTHROUGH.md`](WALKTHROUGH.md) | End-to-end execution guide across Stages `01` through `10`. |
-| [`CHECKPOINTS.md`](CHECKPOINTS.md) | Master catalog of all `472` checkpoints (`442` `git_tracked` = `39.34 MB`, `7` `release_asset` = `268.71 MB`, `23` `generated_on_demand`). |
+| [`CHECKPOINTS.md`](CHECKPOINTS.md) | Master catalog of all `473` checkpoints (`443` `git_tracked` = `39.54 MB`, `7` `release_asset` = `268.71 MB`, `23` `generated_on_demand`). |
 | [`pyproject.toml`](pyproject.toml), [`pixi.toml`](pixi.toml), [`pixi.lock`](pixi.lock) | Package metadata, reproducible Pixi environments (`default`/`prep`, `dev`, `physics`, opt-in `gnina-audit`), and locked dependencies. |
 | [`references.bib`](references.bib), [`CITATION.cff`](CITATION.cff) | Verified primary BibTeX bibliography and machine-readable repository citation metadata. |
 | [`LICENSE`](LICENSE), [`NOTICE`](NOTICE), [`LICENSE-DATA`](LICENSE-DATA), [`REUSE.toml`](REUSE.toml) | `Apache-2.0` code license and third-party attributions, `CC-BY-4.0` curated data/docs license, and per-path REUSE/SPDX annotations. |

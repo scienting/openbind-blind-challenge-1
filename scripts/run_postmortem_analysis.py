@@ -4,7 +4,7 @@
 """Stage-10 (Opt-In) post-mortem structural evaluation, calibration, and leaderboard analysis.
 
 Evaluates the certified OpenBind Blind Challenge 1 submission against locally provided unblinded
-crystal structures and the official full leaderboard CSV, emitting the six processed Parquet
+crystal structures and the official full leaderboard CSV, emitting the seven processed Parquet
 tables under ``data/processed/postmortem_*.parquet`` plus ``results/audit/postmortem_summary.json``.
 """
 
@@ -26,6 +26,7 @@ _PATH_ARGS: tuple[tuple[str, str], ...] = (
     ("--unblinded-dir", "data/raw/structure-dataset-unblinded"),
     ("--leaderboard-csv", "data/raw/structure_leaderboard_rpahli8m.csv"),
     ("--submission-zip", "results/releases/submission.zip"),
+    ("--track1-physics-zip", "results/releases/track1_physics_trunk.zip"),
     ("--submission-telemetry", "results/releases/submission.telemetry.json"),
     ("--risk-triage-csv", "results/audit/blind400_prospective_risk_triage.csv"),
     ("--risk-manifest-json", "results/audit/blind400_prospective_risk_manifest.json"),
@@ -76,6 +77,7 @@ def main(argv: list[str] | None = None) -> int:
         unblinded_dir=args.unblinded_dir,
         leaderboard_csv=args.leaderboard_csv,
         submission_zip=args.submission_zip,
+        track1_physics_zip=args.track1_physics_zip,
         submission_telemetry_json=args.submission_telemetry,
         risk_triage_csv=args.risk_triage_csv,
         risk_manifest_json=args.risk_manifest_json,

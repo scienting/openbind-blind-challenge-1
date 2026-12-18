@@ -106,6 +106,8 @@ def build_postmortem_summary(
     df_strat: pl.DataFrame,
     df_lb: pl.DataFrame,
     lb_summary: dict[str, Any],
+    df_cf: pl.DataFrame | None = None,
+    cf_summary: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build compact machine-readable summary JSON across all post-mortem outputs."""
     phat_strata = ["all_400", "Track-1", "Track-2", "Track-2_excl_chiral_rebuilt_artifact"]
@@ -208,39 +210,43 @@ def build_postmortem_summary(
         "n_symmate_lt_3a": int(df_crystals["exp_has_symmate_contact_lt_3a"].cast(pl.Int64).sum()),
         "quadrant_counts": _group_counts(df_crystals, "exp_quadrant"),
     }
-    return _sanitize_dict(
-        {
-            "schema_version": SCHEMA_VERSION,
-            "generated_utc": datetime.now(tz=UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "input_digests": input_digests,
-            "scorer_parity": parity,
-            "headline_performance": _build_headline_block(df_per_target),
-            "crystal_stereo_discrepancies": stereo_rows,
-            "surgical_patches_outcome": patch_rows,
-            "confidence_calibration": {
-                "p_hat_fail_headline": phat_headline,
-                "pi_diagnostics": cal_summary["pi_diagnostics"],
-                "flag_validation": cal_summary["flag_validation"],
-                "head_to_head_delta_auroc": cal_summary["head_to_head_delta_auroc"],
-                "triage_tier_trend": cal_summary["triage_tier_trend"],
-                "aurc_ranking": aurc_summary,
-            },
-            "pocket_prior_validation": cal_summary["pocket_prior_validation"],
-            "failure_taxonomy": {
-                "official_1p5": _group_counts(df_per_target, "failure_category_official"),
-                "triage_2p0": _group_counts(df_per_target, "failure_category_triage_2p0"),
-            },
-            "top_overconfident_misses": overconf,
-            "top_pessimistic_surprises": pessimistic,
-            "unblinded_crystals_summary": crys_summary,
-            "leaderboard_summary": lb_summary,
-            "output_artifacts": {
-                "postmortem_per_target.parquet": [df_per_target.height, df_per_target.width],
-                "postmortem_unblinded_crystals.parquet": [df_crystals.height, df_crystals.width],
-                "postmortem_confidence_calibration.parquet": [df_cal.height, df_cal.width],
-                "postmortem_risk_coverage.parquet": [df_rc.height, df_rc.width],
-                "postmortem_stratified_breakdown.parquet": [df_strat.height, df_strat.width],
-                "postmortem_leaderboard.parquet": [df_lb.height, df_lb.width],
-            },
-        }
-    )
+    artifacts: dict[str, list[int]] = {
+        "postmortem_per_target.parquet": [df_per_target.height, df_per_target.width],
+        "postmortem_unblinded_crystals.parquet": [df_crystals.height, df_crystals.width],
+        "postmortem_confidence_calibration.parquet": [df_cal.height, df_cal.width],
+        "postmortem_risk_coverage.parquet": [df_rc.height, df_rc.width],
+        "postmortem_stratified_breakdown.parquet": [df_strat.height, df_strat.width],
+        "postmortem_leaderboard.parquet": [df_lb.height, df_lb.width],
+    }
+    if df_cf is not None:
+        artifacts["postmortem_physics_vs_cofold.parquet"] = [df_cf.height, df_cf.width]
+    payload: dict[str, Any] = {
+        "schema_version": SCHEMA_VERSION,
+        "generated_utc": datetime.now(tz=UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "input_digests": input_digests,
+        "scorer_parity": parity,
+        "headline_performance": _build_headline_block(df_per_target),
+        "crystal_stereo_discrepancies": stereo_rows,
+        "surgical_patches_outcome": patch_rows,
+        "confidence_calibration": {
+            "p_hat_fail_headline": phat_headline,
+            "pi_diagnostics": cal_summary["pi_diagnostics"],
+            "flag_validation": cal_summary["flag_validation"],
+            "head_to_head_delta_auroc": cal_summary["head_to_head_delta_auroc"],
+            "triage_tier_trend": cal_summary["triage_tier_trend"],
+            "aurc_ranking": aurc_summary,
+        },
+        "pocket_prior_validation": cal_summary["pocket_prior_validation"],
+        "failure_taxonomy": {
+            "official_1p5": _group_counts(df_per_target, "failure_category_official"),
+            "triage_2p0": _group_counts(df_per_target, "failure_category_triage_2p0"),
+        },
+        "top_overconfident_misses": overconf,
+        "top_pessimistic_surprises": pessimistic,
+        "unblinded_crystals_summary": crys_summary,
+        "leaderboard_summary": lb_summary,
+        "output_artifacts": artifacts,
+    }
+    if cf_summary is not None:
+        payload["physics_vs_cofold_counterfactual"] = cf_summary
+    return _sanitize_dict(payload)

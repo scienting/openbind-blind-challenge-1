@@ -12,6 +12,11 @@ from scienting.openbind1.postmortem.calibration import (
     build_confidence_calibration_table,
     classify_failure_taxonomy,
 )
+from scienting.openbind1.postmortem.counterfactual import (
+    build_physics_vs_cofold_table,
+    mcnemar_exact_p,
+    summarize_physics_vs_cofold,
+)
 from scienting.openbind1.postmortem.crystals import (
     analyze_all_unblinded_crystals,
     analyze_unblinded_crystal,
@@ -50,12 +55,15 @@ __all__ = [
     "analyze_all_unblinded_crystals",
     "analyze_unblinded_crystal",
     "build_confidence_calibration_table",
+    "build_physics_vs_cofold_table",
     "build_risk_coverage_table",
     "build_stratified_breakdown_table",
     "classify_failure_taxonomy",
     "evaluate_all_targets",
     "evaluate_target_complex",
     "load_and_analyze_leaderboard",
+    "mcnemar_exact_p",
     "run_postmortem_analysis",
+    "summarize_physics_vs_cofold",
     "verify_local_vs_official_parity",
 ]
