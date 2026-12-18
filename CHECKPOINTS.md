@@ -10,8 +10,8 @@ Every entry in [`results/audit/checkpoint_manifest.json`](results/audit/checkpoi
 
 | Storage Class | Entries | Total Bytes | Footprint | Tracking & Verification |
 |---|---:|---:|---|---|
-| `git_tracked` | `441` | `27,054,605` | `27.05 MB` (`25.80 MiB`) | Committed under `data/` and `results/`; SHA-256 and byte sizes verified on disk. |
-| `release_asset` | `8` | `280,997,255` | `281.00 MB` (`267.98 MiB`) | Large external `.zip`/`.tar.gz` archives on GitHub Releases; pinned by 64-hex SHA-256 and bytes. |
+| `git_tracked` | `442` | `39,337,625` | `39.34 MB` (`37.52 MiB`) | Committed under `data/` and `results/`; SHA-256 and byte sizes verified on disk. |
+| `release_asset` | `7` | `268,714,235` | `268.71 MB` (`256.27 MiB`) | Large external `.zip`/`.tar.gz` archives on GitHub Releases; pinned by 64-hex SHA-256 and bytes. |
 | `generated_on_demand` | `23` | — | Regenerated locally | Raw exports, local unblinded post-mortem inputs, full receptor/soak mirrors, Mol\* scenes, and replay intermediates (`sha256: null`). |
 | **Total** | **`472`** | **`308,051,860`** | **`308.05 MB` (`293.78 MiB`)** | Verified offline by `pixi run -e dev python scripts/build_checkpoint_manifest.py --check`. |
 
@@ -26,16 +26,16 @@ The `git_tracked` set covers 100% of Git-tracked files under `data/` and `result
 | [**03**](#stage-03--closed-p4_3-2-2-holo-library-and-zikv-bench-142) | [`03_holo_library.smk`](workflow/rules/03_holo_library.smk) | [`03`](stages/03_holo_library/README.md) | `226` | `223` | `0` | `3` | `CATALOG.csv`, `187` S1 ligands, receptors, `ZIKV-Bench-142`, `10` OpenStructure (OST `2.12.0`) parity JSONs |
 | [**04**](#stage-04--blind-400-triage-splits-receptor-mapping-and-ligand-prep) | [`04_triage_and_splits.smk`](workflow/rules/04_triage_and_splits.smk) | [`04`](stages/04_triage_and_splits/README.md) | `12` | `12` | `0` | `0` | Blind-400 triage & routing map, `benchmark_splits.json`, compatibility & `pH 4.8` prep audit |
 | [**05**](#stage-05--conserved-waters-mscs-hotspots-protomers-and-soak-shells) | [`05_soak_and_hotspots.smk`](workflow/rules/05_soak_and_hotspots.smk) | [`05`](stages/05_soak_and_hotspots/README.md) | `15` | `13` | `0` | `2` | `154`-receptor waters, `131`-DMSO hotspots, `175` protomers, `7` soak shells, 6-span wall |
-| [**06**](#stage-06--track-1-semiempirical-qm-trunk) | [`06_physics_trunk.smk`](workflow/rules/06_physics_trunk.smk) | [`06`](stages/06_physics_trunk/README.md) | `4` | `0` | `1` | `3` | `track1_physics_trunk.zip` (`cQM-IntCycle` frozen trunk) |
+| [**06**](#stage-06--track-1-semiempirical-qm-trunk) | [`06_physics_trunk.smk`](workflow/rules/06_physics_trunk.smk) | [`06`](stages/06_physics_trunk/README.md) | `4` | `1` | `0` | `3` | `track1_physics_trunk.zip` (`cQM-IntCycle` frozen trunk) |
 | [**07**](#stage-07--dual-engine-co-folding-and-a5-fragment-merges) | [`07_cofolding.smk`](workflow/rules/07_cofolding.smk) | [`07`](stages/07_cofolding/README.md) | `146` | `138` | `6` | `2` | `6` co-fold chunk tarballs (`5,560` CIFs) & manifests, `81` `A5` SDFs, Batch-0 validation |
 | [**08**](#stage-08--core-v22-consensus-selection-and-submission-assembly) | [`08_assembly.smk`](workflow/rules/08_assembly.smk) | [`08`](stages/08_assembly/README.md) | `6` | `3` | `1` | `2` | `submission.zip`, `submission.telemetry.json`, `base_assembly.telemetry.json`, `base_assembly.zip` |
 | [**09**](#stage-09--independent-certification-and-provenance-audits) | [`09_verification.smk`](workflow/rules/09_verification.smk) | [`09`](stages/09_verification/README.md) | `3` | `2` | `0` | `1` | `MODEL_PROVENANCE.json`, `submission_leaderboard.json`, verification sentinel |
 | [**10**](#stage-10-opt-in--falsification-and-receptor-state-prior-audits) | [`10_audits.smk`](workflow/rules/10_audits.smk) | [`10`](stages/10_audits/README.md) | `18` | `13` | `0` | `5` | `stage0_verdict.json`, `pocket_prior_summary.json`, `blind400_prospective_risk_triage.csv`, `6` `postmortem_*.parquet` tables, `postmortem_summary.json` |
 
-## Companion Release Assets (`8` External Archives)
+## Companion Release Assets (`7` External Archives)
 
-Git ignores these eight large binary archives (`.gitignore`); GitHub Releases distributes them alongside the repository.
-GitHub Releases also mirrors the certified final archive [`results/releases/submission.zip`](results/releases/submission.zip) (`sha256: 730f804fb3f5`, `11,903,553` bytes), which is now tracked directly in Git under Stage `08`.
+Git ignores these seven large binary archives (`.gitignore`); GitHub Releases distributes them alongside the repository.
+GitHub Releases also mirrors both Git-tracked release archives: the frozen Track-1 physics trunk [`results/releases/track1_physics_trunk.zip`](results/releases/track1_physics_trunk.zip) (`sha256: a9272c59fc0b`, `12,283,020` bytes, Stage `06`) and the certified final archive [`results/releases/submission.zip`](results/releases/submission.zip) (`sha256: 730f804fb3f5`, `11,903,553` bytes, Stage `08`).
 Both [`results/audit/checkpoint_manifest.json`](results/audit/checkpoint_manifest.json) and [`results/audit/MODEL_PROVENANCE.json`](results/audit/MODEL_PROVENANCE.json) pin all nine archive 64-character SHA-256 digests.
 [`config/workflow.yaml`](config/workflow.yaml) pins the three `.zip` archives, while [`results/cofold_chunks/SHA256SUMS.txt`](results/cofold_chunks/SHA256SUMS.txt) pins the six co-fold tarballs plus `18` chunk JSONs.
 The `ob1_stage2_chunk0*` prefix preserves historical Stage-2 Colab naming verbatim so tarball digests match `SHA256SUMS.txt` byte-for-byte.
@@ -43,7 +43,6 @@ Here, those chunks form Stage `07`.
 
 | Stage | Rule | Target Path | SHA-256 (12) | Bytes | Description |
 |---|---|---|---:|---:|---|
-| `06` | `build_track1_physics_trunk` | `results/releases/track1_physics_trunk.zip` | `a9272c59fc0b` | `12,283,020` | Track-1 `cQM-IntCycle` (`GFN2-xTB+ALPB`) 400-target frozen trunk. |
 | `07` | `run_cofold_chunk` | `results/cofold_chunks/ob1_stage2_chunk00_analysis/ob1_stage2_chunk00_raw_cofold_outputs.tar.gz` | `db3766a15765` | `43,151,683` | Chunk `00` raw co-fold CIF tarball (`47 × 20` poses). |
 | `07` | `run_cofold_chunk` | `results/cofold_chunks/ob1_stage2_chunk01_analysis/ob1_stage2_chunk01_raw_cofold_outputs.tar.gz` | `6fa79ea72ddf` | `43,450,290` | Chunk `01` raw co-fold CIF tarball (`47 × 20` poses). |
 | `07` | `run_cofold_chunk` | `results/cofold_chunks/ob1_stage2_chunk02_analysis/ob1_stage2_chunk02_raw_cofold_outputs.tar.gz` | `ae4a5e419bff` | `43,577,731` | Chunk `02` raw co-fold CIF tarball (`47 × 20` poses). |
@@ -52,7 +51,7 @@ Here, those chunks form Stage `07`.
 | `07` | `run_cofold_chunk` | `results/cofold_chunks/ob1_stage2_chunk05_analysis/ob1_stage2_chunk05_raw_cofold_outputs.tar.gz` | `fca9582c903c` | `39,649,998` | Chunk `05` raw co-fold CIF tarball (`43 × 20` poses). |
 | `08` | `assemble_base` | `results/releases/base_assembly.zip` | `2eeebd3e9144` | `11,904,652` | Stage-08 400-target base assembly (`CORE v2.2` + Hybrid cascade). |
 
-For byte-exact CPU replay (`mode=replay`), download `track1_physics_trunk.zip` and the six `ob1_stage2_chunk0{0..5}_raw_cofold_outputs.tar.gz` tarballs into the relative paths above, or rebuild them under `mode=full_gpu`.
+For byte-exact CPU replay (`mode=replay`), download the six `ob1_stage2_chunk0{0..5}_raw_cofold_outputs.tar.gz` tarballs into the relative paths above (or rebuild them under `mode=full_gpu`); [`results/releases/track1_physics_trunk.zip`](results/releases/track1_physics_trunk.zip) is already tracked in Git.
 Skip `base_assembly.zip` unless replaying Stage `08` hygiene against the frozen pre-hardening base directly.
 
 ## Selective Receptor Tracking Policy
@@ -180,11 +179,11 @@ See [`data/README.md`](data/README.md#why-four-receptor-paths-exist-dataholo_lib
 
 ### Stage 06 — Track-1 Semiempirical QM Trunk
 
-**Rules:** [`workflow/rules/06_physics_trunk.smk`](workflow/rules/06_physics_trunk.smk) · **Docs:** [`stages/06_physics_trunk/README.md`](stages/06_physics_trunk/README.md) · **Manifest Entries:** `4` (`1 release_asset`, `3 generated_on_demand`)
+**Rules:** [`workflow/rules/06_physics_trunk.smk`](workflow/rules/06_physics_trunk.smk) · **Docs:** [`stages/06_physics_trunk/README.md`](stages/06_physics_trunk/README.md) · **Manifest Entries:** `4` (`1 git_tracked`, `3 generated_on_demand`)
 
 | Class | Rule | Path | SHA-256 (12) | Bytes | Description |
 |---|---|---|---:|---:|---|
-| `release_asset` | `build_track1_physics_trunk` | `results/releases/track1_physics_trunk.zip` | `a9272c59fc0b` | `12,283,020` | Track-1 `cQM-IntCycle` (`GFN2-xTB+ALPB`) 400-target frozen trunk. |
+| `git_tracked` | `build_track1_physics_trunk` | [`results/releases/track1_physics_trunk.zip`](results/releases/track1_physics_trunk.zip) | `a9272c59fc0b` | `12,283,020` | Track-1 `cQM-IntCycle` (`GFN2-xTB+ALPB`) 400-target frozen trunk (`S5`; also mirrored on GitHub Releases). |
 | `generated_on_demand` | `build_track1_physics_trunk` | `data/interim/track1_physics/**` | — | — | Intermediate Track-1 cutout and `xtb` scratch (`mode=full_gpu`). |
 | `generated_on_demand` | `build_track1_physics_trunk` | `results/releases/track1_physics_trunk.telemetry.json` | — | — | Track-1 physics build telemetry JSON (`mode=full_gpu`). |
 | `generated_on_demand` | `verify_track1_physics_trunk` | `logs/06_physics_trunk_verified.ok` | — | — | Stage-06 Track-1 trunk SHA-256 verification sentinel. |

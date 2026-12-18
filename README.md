@@ -184,9 +184,9 @@ Full end-to-end `mode=full_gpu` runs require `--use-singularity` across all thre
 
 ### Mode 1: Byte-Exact CPU Replay (`mode=replay`, Default)
 
-Replay uses 7 companion archives from GitHub Releases.
-Those comprise 6 SHA-256-verified co-folding chunk tarballs (256.81 MB, 256,809,583 bytes; [`results/cofold_chunks/SHA256SUMS.txt`](results/cofold_chunks/SHA256SUMS.txt)) plus the 400-target Track-1 trunk (`results/releases/track1_physics_trunk.zip`, `sha256: a9272c59fc0b...`, 12.28 MB).
-Place those archives at the paths listed in [`CHECKPOINTS.md`](CHECKPOINTS.md), then run locally or inside `containers/core_cpu.sif`:
+Replay uses 6 external co-folding chunk tarballs from GitHub Releases (256.81 MB, 256,809,583 bytes; [`results/cofold_chunks/SHA256SUMS.txt`](results/cofold_chunks/SHA256SUMS.txt)).
+The 400-target Track-1 trunk ([`results/releases/track1_physics_trunk.zip`](results/releases/track1_physics_trunk.zip), `sha256: a9272c59fc0b...`, 12.28 MB) is already tracked directly in Git alongside [`results/releases/submission.zip`](results/releases/submission.zip).
+Place those six tarballs at the paths listed in [`CHECKPOINTS.md`](CHECKPOINTS.md), then run locally or inside `containers/core_cpu.sif`:
 
 ```bash
 pixi run -e dev snakemake -n --cores 12  # Dry-run DAG
@@ -227,7 +227,7 @@ Exact bit-for-bit verification of frozen releases therefore uses `mode=replay`.
 | [`containers/`](containers/README.md) | Dual Apptainer (`.def`) and Docker (`Dockerfile.*`) build recipes plus `/weights` mount guide. |
 | [`data/`](data/README.md) | [`provsnap`](https://github.com/scienting/provsnap) lockfiles, `195-aa` offline `.a3m` MSA caches, standardized `P4_3 2 2` holo library, Blind-400 triage tables, `ZIKV-Bench-142` parity fixtures, and data licensing table. |
 | [`resources/`](resources/openbind_tutorial/README.md) | Vendored verbatim OpenADMET / OpenBind official submission validator ([`structure_validation.py`](resources/openbind_tutorial/structure_validation.py)). |
-| [`results/`](results/README.md) | Certification ([`SUBMISSION_CERTIFICATION.md`](results/SUBMISSION_CERTIFICATION.md)), audit JSONs ([`checkpoint_manifest.json`](results/audit/checkpoint_manifest.json), [`submission_leaderboard.json`](results/audit/submission_leaderboard.json), [`MODEL_PROVENANCE.json`](results/audit/MODEL_PROVENANCE.json)), co-folding metadata, and tracked [`submission.zip`](results/releases/submission.zip) + telemetry ([`submission.telemetry.json`](results/releases/submission.telemetry.json), [`base_assembly.telemetry.json`](results/releases/base_assembly.telemetry.json)). |
+| [`results/`](results/README.md) | Certification ([`SUBMISSION_CERTIFICATION.md`](results/SUBMISSION_CERTIFICATION.md)), audit JSONs ([`checkpoint_manifest.json`](results/audit/checkpoint_manifest.json), [`submission_leaderboard.json`](results/audit/submission_leaderboard.json), [`MODEL_PROVENANCE.json`](results/audit/MODEL_PROVENANCE.json)), co-folding metadata, and tracked [`submission.zip`](results/releases/submission.zip) + [`track1_physics_trunk.zip`](results/releases/track1_physics_trunk.zip) + telemetry ([`submission.telemetry.json`](results/releases/submission.telemetry.json), [`base_assembly.telemetry.json`](results/releases/base_assembly.telemetry.json)). |
 | [`scripts/`](scripts/README.md) | Index of all `36` tracked scripts (`30` Snakemake rule drivers, `4` standalone CLIs, `2` shared helper modules). |
 | [`src/`](src/README.md) | Architecture map of all `76` Python modules in `src/scienting/openbind1/` (`6` root modules + `7` subpackages). |
 | [`stages/`](stages/README.md) | Stage `01`–`10` index and audited per-stage technical documentation (`01_data` through `10_audits`). |
@@ -239,7 +239,7 @@ Exact bit-for-bit verification of frozen releases therefore uses `mode=replay`.
 | File | Role |
 |---|---|
 | [`WALKTHROUGH.md`](WALKTHROUGH.md) | End-to-end execution guide across Stages `01` through `10`. |
-| [`CHECKPOINTS.md`](CHECKPOINTS.md) | Master catalog of all `463` checkpoints (`434` `git_tracked` = `26.55 MB`, `8` `release_asset` = `281.00 MB`, `21` `generated_on_demand`). |
+| [`CHECKPOINTS.md`](CHECKPOINTS.md) | Master catalog of all `472` checkpoints (`442` `git_tracked` = `39.34 MB`, `7` `release_asset` = `268.71 MB`, `23` `generated_on_demand`). |
 | [`pyproject.toml`](pyproject.toml), [`pixi.toml`](pixi.toml), [`pixi.lock`](pixi.lock) | Package metadata, reproducible Pixi environments (`default`/`prep`, `dev`, `physics`, opt-in `gnina-audit`), and locked dependencies. |
 | [`references.bib`](references.bib), [`CITATION.cff`](CITATION.cff) | Verified primary BibTeX bibliography and machine-readable repository citation metadata. |
 | [`LICENSE`](LICENSE), [`NOTICE`](NOTICE), [`LICENSE-DATA`](LICENSE-DATA), [`REUSE.toml`](REUSE.toml) | `Apache-2.0` code license and third-party attributions, `CC-BY-4.0` curated data/docs license, and per-path REUSE/SPDX annotations. |

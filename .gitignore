@@ -57,6 +57,7 @@ results/cofold_chunks/**/gpu_sys_metrics.jsonl
 results/releases/*.zip
 results/releases/**/*.zip
 !results/releases/submission.zip
+!results/releases/track1_physics_trunk.zip
 results/releases/track1_physics_trunk.telemetry.json
 results/releases/hygiene_stage/
 results/audit/risk_triage_cache/

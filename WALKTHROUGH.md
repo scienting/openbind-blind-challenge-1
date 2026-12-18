@@ -2,7 +2,7 @@
 
 This guide traces the exact commands behind [Scienting](https://scient.ing/)'s final [OpenBind Blind Challenge 1](https://huggingface.co/spaces/openadmet/openbind-blind-challenge-1) submission (`results/releases/submission.zip`, `sha256: 730f804fb3f5...`, `73.0%` / `146/200` public-200 success, `400/400` [PoseBusters](https://github.com/maabuu/posebusters) `v0.6.5`).
 Read [`stages/README.md`](stages/README.md) for equations, design guardrails, and physical caveats at each stage.
-Check [`CHECKPOINTS.md`](CHECKPOINTS.md), [`data/README.md`](data/README.md), [`results/README.md`](results/README.md), and [`results/audit/checkpoint_manifest.json`](results/audit/checkpoint_manifest.json) for all `463` checkpoint digests.
+Check [`CHECKPOINTS.md`](CHECKPOINTS.md), [`data/README.md`](data/README.md), [`results/README.md`](results/README.md), and [`results/audit/checkpoint_manifest.json`](results/audit/checkpoint_manifest.json) for all `472` checkpoint digests.
 
 ## 0. Environment Setup, Modes, and Prerequisites
 
@@ -11,8 +11,8 @@ The workflow in [`workflow/Snakefile`](workflow/Snakefile) runs in two explicit 
 
 | Mode / Workflow Target | Prerequisites on Disk | Runtime Environment | Scope |
 |---|---|---|---|
-| **Fresh-clone offline checks** (`check-all`, manifest, `verify-provenance`, `dag-check-gpu`, live `verify`) | Git clone only (`submission.zip` tracked in Git) | Local `pixi run -e dev` | Lint, strict `mypy`, `215` tests (`~40 s`), `463` checkpoint checks, `195-aa` MSA hashes, live `submission.zip` certification, and `38`-job `full_gpu` DAG. |
-| **`mode=replay`** (default, CPU-only) | `7` external input release assets (`track1_physics_trunk.zip` + `6` chunk tarballs) | Local `pixi run -e dev` or `containers/core_cpu.sif` | Verifies inputs, runs Stage-08 assembly (`base_assembly.zip` -> `submission.zip`), and clears Stage-09 gates. |
+| **Fresh-clone offline checks** (`check-all`, manifest, `verify-provenance`, `dag-check-gpu`, live `verify`) | Git clone only (`submission.zip` and `track1_physics_trunk.zip` tracked in Git) | Local `pixi run -e dev` | Lint, strict `mypy`, `220` tests (`~40 s`), `472` checkpoint checks, `195-aa` MSA hashes, live `submission.zip` certification, and `38`-job `full_gpu` DAG. |
+| **`mode=replay`** (default, CPU-only) | `6` external input release assets (`6` co-folding chunk tarballs; `track1_physics_trunk.zip` tracked in Git) | Local `pixi run -e dev` or `containers/core_cpu.sif` | Verifies inputs, runs Stage-08 assembly (`base_assembly.zip` -> `submission.zip`), and clears Stage-09 gates. |
 | **`mode=full_gpu`** (end-to-end) | Public Stage-07 weights at `/weights` + network for Stage-01 `provsnap` | `--use-singularity` (`core_cpu.sif`, `physics_soak.sif`, `cofold.sif`) | Fetches `955` raw files, rebuilds Stages `02`–`07`, runs generalized Stage-08 assembly, and certifies outputs. |
 | **Opt-in Stage-10 audits** | Tracked `submission.zip` (`risk-triage-audit` also needs `logs/09_verification_passed.ok`, companion archives, and all `154` `receptors_154/*.pdb`) | `pixi run -e dev` (`pocket_prior`, `stage0_gate`) or `pixi run -e gnina-audit` (`risk-triage-audit`) | Runs `GATE-001`, soft receptor-state prior, or post-hoc zero-leaderboard risk triage. |
 
@@ -27,7 +27,7 @@ pixi install --locked -e dev
 # Run ruff, strict mypy, and all 215 offline pytest items (~40 s):
 pixi run -e dev check-all
 
-# Verify all 463 Stage 01-10 checkpoint entries and tracked SHA-256 digests:
+# Verify all 472 Stage 01-10 checkpoint entries and tracked SHA-256 digests:
 pixi run -e dev python scripts/build_checkpoint_manifest.py --check
 
 # Verify Stage-01 lockfile presence and offline 195-aa MSA SHA-256 hashes (< 2 s):
@@ -39,12 +39,12 @@ pixi run -e dev dag-check-gpu
 
 ### Companion Release Assets and Replay Boundary
 
-In `mode=replay`, Snakemake consumes **`7`** external input release assets (`results/releases/track1_physics_trunk.zip` and `6` raw co-folding chunk tarballs) to reproduce `base_assembly.zip` (the `8`th external `release_asset`) and Git-tracked [`results/releases/submission.zip`](results/releases/submission.zip).
+In `mode=replay`, Snakemake consumes Git-tracked [`results/releases/track1_physics_trunk.zip`](results/releases/track1_physics_trunk.zip) plus **`6`** external raw co-folding chunk tarballs to reproduce `base_assembly.zip` (the `7`th external `release_asset`) and Git-tracked [`results/releases/submission.zip`](results/releases/submission.zip).
 GitHub Releases mirrors all `9` archives listed in [`CHECKPOINTS.md`](CHECKPOINTS.md).
 Download those `7` input archives from GitHub Releases into their relative paths before inspecting the replay DAG; `pixi run -e dev dag-check` fails with `MissingInputException` on a fresh clone:
 
 ```bash
-# Dry-run mode=replay after placing the 7 companion input archives on disk:
+# Dry-run mode=replay after placing the 6 co-folding chunk tarballs on disk:
 pixi run -e dev dag-check
 ```
 
@@ -137,7 +137,7 @@ When removing `-n` above, pass `--use-singularity --singularity-args "--bind $PW
 
 **Rules:** [`workflow/rules/06_physics_trunk.smk`](workflow/rules/06_physics_trunk.smk) · **Docs:** [`stages/06_physics_trunk/README.md`](stages/06_physics_trunk/README.md)
 
-Track 1 produces `results/releases/track1_physics_trunk.zip` (`sha256: a9272c59fc0b...`, `12.28 MB` / `11.71 MiB`, `12,283,020` bytes), a **`400`-target** fixed-charge `GFN2-xTB+ALPB` and dual-`Tyr161` `cQM-IntCycle` archive.
+Track 1 produces Git-tracked [`results/releases/track1_physics_trunk.zip`](results/releases/track1_physics_trunk.zip) (`sha256: a9272c59fc0b...`, `12.28 MB` / `11.71 MiB`, `12,283,020` bytes), a **`400`-target** fixed-charge `GFN2-xTB+ALPB` and dual-`Tyr161` `cQM-IntCycle` archive.
 Stage 08 pulls all `124` Policy `(c)` complexes shipped in `submission.zip` from that trunk: `122` locked S1 targets (`103` `v8_sub1` cQM + `19` `v6`) plus `2` `v8_sub1` reverts (`blind_challenge_192`, `blind_challenge_372`).
 Cutouts in `xtb_cutout.py` use single-atom H link caps, and `amber_prep.py` assigns `B:HIS51 = HIP` (`+1`).
 
@@ -146,7 +146,7 @@ Four crystal receptors stay banned: outliers `7H22`, `7I9Q`, and `7I9O`, plus lo
 Note that the archived `105` `v8_sub1` shards ran at commit `83231a3` (`mcs_heavy_indices=None`), whereas `HEAD` adds optional `mcs_atom_indices` tethers and opt-in `v2_physics`/`v2_boundary` flags; exact match to `a9272c59fc0b...` therefore requires `mode=replay`.
 
 ```bash
-# Replay mode (requires track1_physics_trunk.zip on disk): verify 400 PDBs + SHA-256:
+# Replay mode (track1_physics_trunk.zip is tracked in Git): verify 400 PDBs + SHA-256:
 pixi run -e dev snakemake --cores 1 logs/06_physics_trunk_verified.ok
 
 # Full end-to-end mode: rebuild the 400-target Track-1 archive inside physics_soak.sif:
@@ -200,7 +200,7 @@ Three sequential rules build and certify the final release:
 3. **Final release and certification** (`scripts/build_final_release.py`) — applies existing-pool medoid arbitration on `4` targets (`blind_challenge_067`, `137`, `354`, `356`; generalized Policy `(a)` arbitration in `mode=full_gpu`) and 4-way certification with live isolated `MDAnalysis==2.11.0`. Leaves `393/400` PDBs byte-identical to `base_assembly.zip` and emits `results/releases/submission.zip` (`sha256: 730f804fb3f5...`) plus [`results/releases/submission.telemetry.json`](results/releases/submission.telemetry.json).
 
 ```bash
-# Dry-run Stage 08 (requires the 7 companion input archives on disk):
+# Dry-run Stage 08 (requires the 6 co-folding chunk tarballs on disk):
 pixi run -e dev snakemake -n --cores 12 results/releases/submission.zip
 
 # Execute CPU replay of Stage 08 (~25 min on 12 cores; see Section 0 for pinned base_assembly.zip):

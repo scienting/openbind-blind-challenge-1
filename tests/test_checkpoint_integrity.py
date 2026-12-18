@@ -6,8 +6,9 @@ Enforces repository-wide reproducibility invariants across Stages 01-10:
   1. ``results/audit/checkpoint_manifest.json`` schema, storage-class counts, and exact
      byte-size + SHA-256 verification for 100% of ``git_tracked`` checkpoints (and 0
      undocumented or gitignored checkpoints under ``data/`` and ``results/``).
-  2. Cross-consistency of all 8 ``release_asset`` entries and git-tracked
-     ``results/releases/submission.zip`` SHA-256 digests and byte counts across
+  2. Cross-consistency of all 7 ``release_asset`` entries and git-tracked
+     ``results/releases/track1_physics_trunk.zip`` and ``results/releases/submission.zip``
+     SHA-256 digests and byte counts across
      ``checkpoint_manifest.json``, ``MODEL_PROVENANCE.json``, ``SHA256SUMS.txt``, and
      ``config/workflow.yaml`` (plus exact SHA-256 verification of all 18 tracked chunk JSONs).
   3. CLI verification via ``scripts/build_checkpoint_manifest.py --check``.
@@ -143,8 +144,8 @@ def test_checkpoint_manifest_schema_and_sha256_integrity() -> None:
     assert isinstance(checkpoints, list)
     assert summary["total_entries"] == len(checkpoints) == 472
     assert summary["counts_by_storage_class"] == {
-        "git_tracked": 441,
-        "release_asset": 8,
+        "git_tracked": 442,
+        "release_asset": 7,
         "generated_on_demand": 23,
     }
     counts_by_stage = summary["counts_by_stage"]
@@ -225,7 +226,7 @@ def test_checkpoint_manifest_schema_and_sha256_integrity() -> None:
 
 
 def test_release_assets_match_provenance_workflow_and_sha256sums() -> None:
-    """Verify all 8 release_asset entries and submission.zip match provenance and SHA256SUMS."""
+    """Verify all 7 release_asset entries and tracked release zips match provenance/SHA256SUMS."""
     manifest = _load_manifest()
     all_by_path = {entry["path"]: entry for entry in manifest["checkpoints"]}
     release_by_path = {
@@ -233,14 +234,14 @@ def test_release_assets_match_provenance_workflow_and_sha256sums() -> None:
         for entry in manifest["checkpoints"]
         if entry["storage_class"] == "release_asset"
     }
-    assert len(release_by_path) == 8
+    assert len(release_by_path) == 7
 
     prov = json.loads(MODEL_PROVENANCE_PATH.read_text(encoding="utf-8"))
     wf_cfg = yaml.safe_load(WORKFLOW_YAML_PATH.read_text(encoding="utf-8"))
 
     # 1. Cross-check 3 zip archives against MODEL_PROVENANCE.json and config/workflow.yaml
     archive_pairs = (
-        ("track1_physics_trunk", "track1_physics_zip", "track1_physics_sha256", "release_asset"),
+        ("track1_physics_trunk", "track1_physics_zip", "track1_physics_sha256", "git_tracked"),
         ("base_assembly", "base_assembly_zip", "base_assembly_sha256", "release_asset"),
         ("submission", "submission_zip", "submission_sha256", "git_tracked"),
     )

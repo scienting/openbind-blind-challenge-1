@@ -19,8 +19,8 @@
   "summary": {
     "total_entries": 472,
     "counts_by_storage_class": {
-      "git_tracked": 441,
-      "release_asset": 8,
+      "git_tracked": 442,
+      "release_asset": 7,
       "generated_on_demand": 23
     },
     "counts_by_stage": {
@@ -35,8 +35,8 @@
       "09": 3,
       "10": 18
     },
-    "git_tracked_total_bytes": 27054605,
-    "release_asset_total_bytes": 280997255
+    "git_tracked_total_bytes": 39337625,
+    "release_asset_total_bytes": 268714235
   },
   "checkpoints": [
     {
@@ -2698,10 +2698,10 @@
       "stage": "06",
       "rule": "build_track1_physics_trunk",
       "path": "results/releases/track1_physics_trunk.zip",
-      "storage_class": "release_asset",
+      "storage_class": "git_tracked",
       "sha256": "a9272c59fc0bb54034c201cce89ab10164e9078b1df08ebd0445dbc923a2f16f",
       "bytes": 12283020,
-      "description": "Track-1 pure-physics cQM-IntCycle (GFN2-xTB+ALPB) 400-target frozen trunk archive."
+      "description": "Track-1 pure-physics cQM-IntCycle (GFN2-xTB+ALPB) 400-target frozen trunk archive (S5)."
     },
     {
       "stage": "06",

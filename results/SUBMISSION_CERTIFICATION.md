@@ -11,7 +11,7 @@ Full 64-character SHA-256 digests live in [`results/audit/MODEL_PROVENANCE.json`
 
 | Archive (`results/releases/`) | SHA-256 (12) | Bytes | Role |
 |---|---|---:|---|
-| `track1_physics_trunk.zip` | `a9272c59fc0b` | 12,283,020 | 400-target frozen Track-1 semiempirical QM end-point trunk (`GFN2-xTB+ALPB`, `cQM-IntCycle`) supplying the 122 locked S1 targets plus 2 Policy `(c)` reverts (`blind_challenge_192`, `blind_challenge_372`). |
+| [`track1_physics_trunk.zip`](releases/track1_physics_trunk.zip) | `a9272c59fc0b` | 12,283,020 | 400-target frozen Track-1 semiempirical QM end-point trunk (`GFN2-xTB+ALPB`, `cQM-IntCycle`), tracked in Git and mirrored on GitHub Releases, supplying the 122 locked S1 targets plus 2 Policy `(c)` reverts (`blind_challenge_192`, `blind_challenge_372`). |
 | `base_assembly.zip` | `2eeebd3e9144` | 11,904,652 | Stage-08 base assembly combining Track 1 with 278 unlocked targets ranked from 5,560 co-fold mmCIFs. |
 | [`submission.zip`](releases/submission.zip) | `730f804fb3f5` | 11,903,553 | Final certified archive, tracked in Git and mirrored on GitHub Releases (393 PDBs byte-identical to `base_assembly.zip`, plus 7 existing-pool refinements). |
 

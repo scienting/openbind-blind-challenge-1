@@ -64,7 +64,8 @@ Verified fallback orders in `QUADRANT_MEDOID_ORDER` ([`scripts/select_and_assemb
 
 - **Snakemake rules:** [`workflow/rules/06_physics_trunk.smk`](../../workflow/rules/06_physics_trunk.smk) defines `build_track1_physics_trunk` for `mode=full_gpu` and `verify_track1_physics_trunk`.
 - **Driver and package:** [`scripts/run_track1_physics.py`](../../scripts/run_track1_physics.py) backed by [`src/scienting/openbind1/physics/`](../../src/scienting/openbind1/physics/) (see [`src/README.md`](../../src/README.md)).
-- **Checkpoints:** Four manifest entries track this stage: `results/releases/track1_physics_trunk.zip` as a `release_asset`, plus `3` `generated_on_demand` entries for build scratch, telemetry, and `logs/06_physics_trunk_verified.ok`. Exact sizes and SHA-256 digests appear in [`CHECKPOINTS.md`](../../CHECKPOINTS.md) and [`results/README.md`](../../results/README.md).
+- **Checkpoints:** Four manifest entries track this stage: [`results/releases/track1_physics_trunk.zip`](../../results/releases/track1_physics_trunk.zip) as a `git_tracked` archive, plus `3` `generated_on_demand` entries for build scratch, telemetry, and `logs/06_physics_trunk_verified.ok`.
+  Exact sizes and SHA-256 digests appear in [`CHECKPOINTS.md`](../../CHECKPOINTS.md) and [`results/README.md`](../../results/README.md).
 
 ## Reproduction
 

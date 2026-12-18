@@ -8,11 +8,12 @@ Indexes every Stage 01-10 pipeline checkpoint across three storage classes:
 - ``git_tracked``: Every concrete file under ``data/`` and ``results/`` (excluding
   ``.gitkeep`` placeholders, Markdown documentation ``*.md``, and
   ``results/audit/checkpoint_manifest.json`` itself), with exact SHA-256 and byte size.
-- ``release_asset``: All 8 large external companion release archives (Track-1 physics
-  trunk, 6 dual-engine raw co-fold tarballs, and Stage-08 base assembly), pinned by
-  exact SHA-256 and byte size. The final certified submission archive
-  (``results/releases/submission.zip``) is tracked directly in Git and mirrored on
-  GitHub Releases.
+- ``release_asset``: All 7 large external companion release archives (6 dual-engine
+  raw co-fold tarballs and Stage-08 base assembly), pinned by exact SHA-256 and
+  byte size. Both the Track-1 pure-physics trunk archive
+  (``results/releases/track1_physics_trunk.zip``) and the final certified submission
+  archive (``results/releases/submission.zip``) are tracked directly in Git and
+  mirrored on GitHub Releases.
 - ``generated_on_demand``: Reproducible raw exports, full receptor/soak directories,
   Mol* visualizations, and intermediate replay telemetry/archives (``sha256: null``,
   ``bytes: null``).
@@ -418,6 +419,12 @@ EXACT_TRACKED_META: dict[str, tuple[str, str, str]] = {
         "build_soak_shells",
         "ACE/NME-capped 6-span P4_3 2 2 symmetry wall PDB for soak relaxation and gating.",
     ),
+    # Stage 06: Track-1 pure-physics semiempirical QM trunk archive
+    "results/releases/track1_physics_trunk.zip": (
+        "06",
+        "build_track1_physics_trunk",
+        "Track-1 pure-physics cQM-IntCycle (GFN2-xTB+ALPB) 400-target frozen trunk archive (S5).",
+    ),
     # Stage 07: Co-folding manifests, A5 merges, Batch-0 validation
     "results/cofold_chunks/SHA256SUMS.txt": (
         "07",
@@ -544,19 +551,8 @@ EXACT_TRACKED_META: dict[str, tuple[str, str, str]] = {
     ),
 }
 
-# Pinned large external companion release assets (Stages 06, 07, 08).
+# Pinned large external companion release assets (Stages 07, 08).
 RELEASE_ASSETS: tuple[CheckpointSpec, ...] = (
-    CheckpointSpec(
-        stage="06",
-        rule="build_track1_physics_trunk",
-        path="results/releases/track1_physics_trunk.zip",
-        storage_class="release_asset",
-        sha256="a9272c59fc0bb54034c201cce89ab10164e9078b1df08ebd0445dbc923a2f16f",
-        size_bytes=12283020,
-        description=(
-            "Track-1 pure-physics cQM-IntCycle (GFN2-xTB+ALPB) 400-target frozen trunk archive."
-        ),
-    ),
     CheckpointSpec(
         stage="07",
         rule="run_cofold_chunk",

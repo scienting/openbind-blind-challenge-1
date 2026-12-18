@@ -557,17 +557,17 @@ def test_guard5_snakemake_config_scripts_and_dag_dry_runs(tmp_path: Path) -> Non
     assert proc_gpu.returncode == 0, f"full_gpu dry-run failed:\n{proc_gpu.stderr}"
     assert "total" in proc_gpu.stdout and "38" in proc_gpu.stdout
 
-    # 2. mode=replay DAG dry-run with 0-byte stubs for ONLY the 7 replay input release_assets
+    # 2. mode=replay DAG dry-run with 0-byte stubs for ONLY the 6 external replay cofold tarballs
+    # (track1_physics_trunk.zip is already git-tracked and present in clone_dir).
+    assert (clone_dir / wf_cfg["anchors"]["track1_physics_zip"]).is_file()
     replay_assets = [
-        wf_cfg["anchors"]["track1_physics_zip"],
-        *(
-            f"results/cofold_chunks/ob1_stage2_chunk{i:02d}_analysis/"
-            f"ob1_stage2_chunk{i:02d}_raw_cofold_outputs.tar.gz"
-            for i in range(6)
-        ),
+        f"results/cofold_chunks/ob1_stage2_chunk{i:02d}_analysis/"
+        f"ob1_stage2_chunk{i:02d}_raw_cofold_outputs.tar.gz"
+        for i in range(6)
     ]
     for rel in replay_assets:
         stub = clone_dir / rel
+        assert not stub.is_symlink(), f"Refusing to overwrite symlinked tracked file: {rel}"
         stub.parent.mkdir(parents=True, exist_ok=True)
         stub.write_bytes(b"")
 
