@@ -100,12 +100,22 @@ def build_risk_coverage_table(df: pl.DataFrame) -> pl.DataFrame:
             if sub.height == 0:
                 continue
             y_all = extract_f64(sub, yc)
+            tr_arr = np.asarray(sub["track"].to_list(), dtype=object)
+            has_t1_t2 = bool(np.any(tr_arr == "Track-1") and np.any(tr_arr == "Track-2"))
             preds = [
                 (pn, extract_f64(sub, col, md)) for pn, col, md in conf_specs if col in sub.columns
             ]
             preds.append(("oracle", 1.0 - y_all))
             for pn, conf in preds:
                 m = np.isfinite(conf) & np.isfinite(y_all)
+                if (
+                    sn == "all_400"
+                    and has_t1_t2
+                    and not (
+                        np.any(m & (tr_arr == "Track-1")) and np.any(m & (tr_arr == "Track-2"))
+                    )
+                ):
+                    continue
                 n_val = int(np.sum(m))
                 if n_val < 10:
                     continue

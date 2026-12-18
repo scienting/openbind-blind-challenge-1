@@ -18,8 +18,7 @@ That report consumes this repository via `results/audit/`, `results/releases/`, 
 ## Final Results and Baseline Comparison
 
 Final Blind-400 standings come from the [December 18, 2026 OpenBind announcement](https://openbind.uk/news/wrapping-up-the-first-openbind-blind-challenge-the-final-zika-ns2b-ns3-leaderboard/) and are archived alongside live Public-200 metrics in [`results/audit/submission_leaderboard.json`](results/audit/submission_leaderboard.json).
-Iterative `S1`–`S10` progression and continuous averages (`BiSyRMSD`, `lDDT-PLI`, and auxiliary `LDDT-LP`) come from the live Public-200 split.
-Full all-400 continuous tables and experimental crystal structures remain pending public release.
+Iterative `S1`–`S10` progression comes from the live Public-200 split, while full all-400 continuous averages (`BiSyRMSD = 1.6013 Å`, `lDDT-PLI = 0.8551`, `LDDT-LP = 0.9800`) are archived in [`results/audit/submission_leaderboard.json`](results/audit/submission_leaderboard.json) and derived coordinate-free post-mortem analytics live in `data/processed/postmortem_*.parquet` and [`results/audit/postmortem_summary.json`](results/audit/postmortem_summary.json) (raw unblinded crystal coordinates stay gitignored locally).
 Binary pose success requires `BiSyRMSD < 1.5 Å`, `lDDT-PLI > 0.80`, 27/27 PoseBusters v0.6.5 pass, and exact ligand stereochemistry.
 `LDDT-LP` serves strictly as an auxiliary pocket diagnostic.
 
@@ -169,7 +168,7 @@ Each conceptual stage (01 through 10) maps one-to-one between [`workflow/rules/`
 ### Local Code, Parity, and Provenance Check (< 1 min, Zero Containers Required)
 
 Install the locked [Pixi](https://pixi.prefix.dev/) `dev` environment ([`pixi.toml`](pixi.toml), [`pixi.lock`](pixi.lock)).
-Run static checks (`ruff`, strict `mypy`), all 215 `pytest` items (including OpenStructure 2.12.0 parity), offline MSA verification, and the 463-entry checkpoint manifest audit (~40–45 s total after installation):
+Run static checks (`ruff`, strict `mypy`), all 221 `pytest` items (including OpenStructure 2.12.0 parity), offline MSA verification, and the 474-entry checkpoint manifest audit (~40–45 s total after installation):
 
 ```bash
 pixi install --locked -e dev
@@ -228,10 +227,10 @@ Exact bit-for-bit verification of frozen releases therefore uses `mode=replay`.
 | [`data/`](data/README.md) | [`provsnap`](https://github.com/scienting/provsnap) lockfiles, `195-aa` offline `.a3m` MSA caches, standardized `P4_3 2 2` holo library, Blind-400 triage tables, `ZIKV-Bench-142` parity fixtures, and data licensing table. |
 | [`resources/`](resources/openbind_tutorial/README.md) | Vendored verbatim OpenADMET / OpenBind official submission validator ([`structure_validation.py`](resources/openbind_tutorial/structure_validation.py)). |
 | [`results/`](results/README.md) | Certification ([`SUBMISSION_CERTIFICATION.md`](results/SUBMISSION_CERTIFICATION.md)), audit JSONs ([`checkpoint_manifest.json`](results/audit/checkpoint_manifest.json), [`submission_leaderboard.json`](results/audit/submission_leaderboard.json), [`MODEL_PROVENANCE.json`](results/audit/MODEL_PROVENANCE.json)), co-folding metadata, and tracked [`submission.zip`](results/releases/submission.zip) + [`track1_physics_trunk.zip`](results/releases/track1_physics_trunk.zip) + telemetry ([`submission.telemetry.json`](results/releases/submission.telemetry.json), [`base_assembly.telemetry.json`](results/releases/base_assembly.telemetry.json)). |
-| [`scripts/`](scripts/README.md) | Index of all `36` tracked scripts (`30` Snakemake rule drivers, `4` standalone CLIs, `2` shared helper modules). |
-| [`src/`](src/README.md) | Architecture map of all `76` Python modules in `src/scienting/openbind1/` (`6` root modules + `7` subpackages). |
+| [`scripts/`](scripts/README.md) | Index of all `37` tracked scripts (`31` Snakemake rule drivers, `4` standalone CLIs, `2` shared helper modules). |
+| [`src/`](src/README.md) | Architecture map of all `88` Python modules in `src/scienting/openbind1/` (`6` root modules + `8` subpackages). |
 | [`stages/`](stages/README.md) | Stage `01`–`10` index and audited per-stage technical documentation (`01_data` through `10_audits`). |
-| [`tests/`](stages/09_verification/README.md#automated-test-suite-tests-24-modules) | Deterministic `pytest` suite (`24` modules, `215` items) covering OpenStructure parity, structural gates, split leakage, pre-submission invariants, and prospective risk triage. |
+| [`tests/`](stages/09_verification/README.md#automated-test-suite-tests-25-modules) | Deterministic `pytest` suite (`25` modules, `221` items) covering OpenStructure parity, structural gates, split leakage, pre-submission invariants, prospective risk triage, and unblinded post-mortem analytics. |
 | `workflow/` | Top-level [`Snakefile`](workflow/Snakefile) and modular stage rules under [`workflow/rules/`](workflow/rules/). |
 
 ### Key Root Files
@@ -239,7 +238,7 @@ Exact bit-for-bit verification of frozen releases therefore uses `mode=replay`.
 | File | Role |
 |---|---|
 | [`WALKTHROUGH.md`](WALKTHROUGH.md) | End-to-end execution guide across Stages `01` through `10`. |
-| [`CHECKPOINTS.md`](CHECKPOINTS.md) | Master catalog of all `473` checkpoints (`443` `git_tracked` = `39.54 MB`, `7` `release_asset` = `268.71 MB`, `23` `generated_on_demand`). |
+| [`CHECKPOINTS.md`](CHECKPOINTS.md) | Master catalog of all `474` checkpoints (`444` `git_tracked` = `39.59 MB`, `7` `release_asset` = `268.71 MB`, `23` `generated_on_demand`). |
 | [`pyproject.toml`](pyproject.toml), [`pixi.toml`](pixi.toml), [`pixi.lock`](pixi.lock) | Package metadata, reproducible Pixi environments (`default`/`prep`, `dev`, `physics`, opt-in `gnina-audit`), and locked dependencies. |
 | [`references.bib`](references.bib), [`CITATION.cff`](CITATION.cff) | Verified primary BibTeX bibliography and machine-readable repository citation metadata. |
 | [`LICENSE`](LICENSE), [`NOTICE`](NOTICE), [`LICENSE-DATA`](LICENSE-DATA), [`REUSE.toml`](REUSE.toml) | `Apache-2.0` code license and third-party attributions, `CC-BY-4.0` curated data/docs license, and per-path REUSE/SPDX annotations. |
@@ -307,7 +306,7 @@ Track-1 `GFN2-xTB+ALPB` elapsed time is not logged in tracked telemetry.
 AI coding assistants (**Gemini Neon** and **Gemini Carbon**) accelerated software implementation, test scaffolding, and documentation workflows throughout this repository.
 Every scientific hypothesis, physical-chemistry analysis, negative-control design, modeling judgment, and final sign-off was directed and audited by the author.
 Nobody should take these results on faith.
-Despite 24 automated test modules, 7 structural release gates, and manual audits, mistakes can still slip into a codebase built at this pace.
+Despite 25 automated test modules, 7 structural release gates, and manual audits, mistakes can still slip into a codebase built at this pace.
 Open an issue if you uncover an error, methodological flaw, or broken command, and we will fix it openly.
 
 Finishing at 72.50% (290/400) still leaves 110 blinded targets, over a quarter of the benchmark, unsolved.

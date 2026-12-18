@@ -142,9 +142,9 @@ def test_checkpoint_manifest_schema_and_sha256_integrity() -> None:
     summary = manifest["summary"]
     checkpoints = manifest["checkpoints"]
     assert isinstance(checkpoints, list)
-    assert summary["total_entries"] == len(checkpoints) == 473
+    assert summary["total_entries"] == len(checkpoints) == 474
     assert summary["counts_by_storage_class"] == {
-        "git_tracked": 443,
+        "git_tracked": 444,
         "release_asset": 7,
         "generated_on_demand": 23,
     }
@@ -711,6 +711,27 @@ def test_tracked_checkpoint_schema_contracts() -> None:
     )
     assert pm_sum["physics_vs_cofold_counterfactual"]["headline"]["all_400"]["s5_hits"] == 268
     assert pm_sum["physics_vs_cofold_counterfactual"]["headline"]["all_400"]["delta_hits"] == 22
+    assert (
+        pm_sum["physics_vs_cofold_counterfactual"]["leaderboard_and_split_generalization"][
+            "s5_rank_all_56"
+        ]
+        == 25
+    )
+    assert (
+        pm_sum["physics_vs_cofold_counterfactual"]["leaderboard_and_split_generalization"][
+            "oracle_rank_all_56"
+        ]
+        == 8
+    )
+    s5_pb = json.loads(
+        (REPO_ROOT / "results/audit/track1_physics_trunk_posebusters.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert s5_pb["n_total"] == 400 and s5_pb["n_pb27_pass"] == 400 and s5_pb["n_pb27_fail"] == 0
+    assert s5_pb["archive_sha256"] == _sha256_file(
+        REPO_ROOT / "results/releases/track1_physics_trunk.zip"
+    )
 
 
 def test_colab_notebooks_free_of_pii_and_legacy_paths() -> None:

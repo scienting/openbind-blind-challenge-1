@@ -1,6 +1,7 @@
 # Package Architecture (`src/scienting/openbind1/`)
 
-The core Python library organizes `76` modules into `6` root modules and `7` acyclic domain subpackages; [`scripts/`](../scripts/README.md) calls them and [`tests/`](../stages/09_verification/README.md#automated-test-suite-tests-24-modules) verifies them. [`LICENSE`](../LICENSE) (`Apache-2.0`) covers every module.
+The core Python library organizes `88` modules into `6` root modules and `8` acyclic domain subpackages; [`scripts/`](../scripts/README.md) calls them and [`tests/`](../stages/09_verification/README.md#automated-test-suite-tests-25-modules) verifies them.
+[`LICENSE`](../LICENSE) (`Apache-2.0`) covers every module.
 
 ## Subpackage Overview
 
@@ -13,9 +14,10 @@ The core Python library organizes `76` modules into `6` root modules and `7` acy
 | [`prep/`](scienting/openbind1/prep/__init__.py) | `7` | `02`, `04`, `06`–`08`, `10` | Deterministic `pH 4.8` ligand protonation, PDBQT water-H helper, charge-invariant SuCOS, and standalone mixed-potential soak minimizer (`E1`). |
 | [`pocket_prior/`](scienting/openbind1/pocket_prior/__init__.py) | `4` | `10` | Opt-in calibrated empirical-Bayes soft `Tyr161`/`Asp129` receptor-state prior and co-fold pocket auditor. |
 | [`risk_triage/`](scienting/openbind1/risk_triage/__init__.py) | `16` | `10` | Opt-in strictly post-hoc zero-leaderboard prospective failure-risk triage (`GNINA+Vina` + `5,520`-CIF Track-2 LOSO monotone GLMs). |
+| [`postmortem/`](scienting/openbind1/postmortem/__init__.py) | `12` | `10` | Opt-in unblinded post-mortem OST-parity evaluation, confidence calibration, crystal audit, leaderboard analysis, and paired `S5`-vs-`S10` counterfactuals (pure NumPy/Polars, zero `scipy`). |
 | [`validation/`](scienting/openbind1/validation/__init__.py) | `2` | `03`, `04`, `06`, `08`–`10` | Hard post-serialization structural, stereochemical, bond, symmetry-wall, PoseBusters, and ZIP release gates. |
 
-## Module Index (`76` Files)
+## Module Index (`88` Files)
 
 Each subpackage re-exports its public API in `__init__.py` (linked in the overview table above).
 
@@ -87,3 +89,13 @@ Each subpackage re-exports its public API in `__init__.py` (linked in the overvi
 | [`gnina_oracle.py`](scienting/openbind1/risk_triage/gnina_oracle.py), [`holo_kernel.py`](scienting/openbind1/risk_triage/holo_kernel.py), [`mcs_transfer.py`](scienting/openbind1/risk_triage/mcs_transfer.py), [`pocket_lddt.py`](scienting/openbind1/risk_triage/pocket_lddt.py) | Post-hoc pure-CPU GNINA+Vina diagnostic oracle, Murcko-isolated PAM holo kernel, bounded 3D MCS transfer, and OST-parity pocket `LDDT-LP` scorer. |
 | [`star_scorer.py`](scienting/openbind1/risk_triage/star_scorer.py), [`bench142_extractor.py`](scienting/openbind1/risk_triage/bench142_extractor.py), [`blind400_extractor.py`](scienting/openbind1/risk_triage/blind400_extractor.py) | Directed Track-2 `5,520`-CIF LOSO star-graph scorer and Bench-142 / Blind-400 diagnostic feature extractors. |
 | [`glms.py`](scienting/openbind1/risk_triage/glms.py), [`calibration.py`](scienting/openbind1/risk_triage/calibration.py), [`loso_bootstrap.py`](scienting/openbind1/risk_triage/loso_bootstrap.py), [`triage_runner.py`](scienting/openbind1/risk_triage/triage_runner.py), [`triage_manifest.py`](scienting/openbind1/risk_triage/triage_manifest.py) | Monotone GLMs, nested Murcko-scaffold OOF CV and conformal calibration, Bessel-calibrated LOSO bootstrap, triage runner, and strict RFC-8259 CSV/manifest writer. |
+
+### `postmortem/` (`12` Files; Stage `10`, Opt-In Unblinded Audit)
+
+| Module(s) | Responsibility |
+|---|---|
+| [`types.py`](scienting/openbind1/postmortem/types.py), [`metrics.py`](scienting/openbind1/postmortem/metrics.py) | Domain contracts, frozen SHA-256 constants, and pure-NumPy statistical primitives (AUROC/AUPRC, Brier/BSS, tie-invariant adaptive ECE, discrete Geifman–El-Yaniv AURC, Fisher/Cochran–Armitage, Murcko-cluster bootstrap). |
+| [`evaluator.py`](scienting/openbind1/postmortem/evaluator.py), [`crystals.py`](scienting/openbind1/postmortem/crystals.py) | OST-parity structural evaluation, independent input-vs-crystal/prediction stereochemistry audit with resonance-symmetrized fallback, pure Kabsch rotational decomposition, and coordinate-free unblinded crystal profiling. |
+| [`calibration.py`](scienting/openbind1/postmortem/calibration.py), [`breakdowns.py`](scienting/openbind1/postmortem/breakdowns.py), [`leaderboard.py`](scienting/openbind1/postmortem/leaderboard.py) | Failure taxonomy, homogeneous-denominator confidence calibration and risk-coverage tables, pocket-prior validation, and sorted full Blind-400 leaderboard parity and tie-safe competition ranking. |
+| [`counterfactual.py`](scienting/openbind1/postmortem/counterfactual.py), [`counterfactual_summary.py`](scienting/openbind1/postmortem/counterfactual_summary.py) | Paired 400-target `S5` (with `400/400` `PB-27` audit) vs. `S10` counterfactual builder, pose-to-pose RMSD, Murcko-clustered bootstrap CIs, self-excluded integer leaderboard ranks, and ledger-backed Hidden-200 deltas. |
+| [`summary.py`](scienting/openbind1/postmortem/summary.py), [`pipeline.py`](scienting/openbind1/postmortem/pipeline.py) | Compact summary JSON builder and end-to-end cryptographic anchor, unblinded corpus digest, and 7-Parquet orchestrator. |

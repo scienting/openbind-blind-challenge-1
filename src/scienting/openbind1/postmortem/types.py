@@ -24,9 +24,13 @@ CONTACT_CUTOFF_A: float = 4.0
 SUBPOCKET_CONTACT_CUTOFF_A: float = 4.5
 CHIRAL_FALLBACK_PENALTY_RMSD_A: float = 20.0
 
-# Canonical ZIKV NS2B-NS3 subpocket residue sequences (7H2O numbering).
+# Canonical ZIKV NS2B-NS3 loop residue sequences (7H2O numbering).
 LOOP157_159_RESSEQS: tuple[int, ...] = (157, 158, 159)
-S2_POCKET_RESSEQS: tuple[int, ...] = (51, 75, 81, 82, 83, 84, 151, 152)
+
+# Frozen Track-1 pure-physics trunk archive SHA-256 (pinned in config/workflow.yaml).
+EXPECTED_TRACK1_PHYSICS_SHA256: str = (
+    "a9272c59fc0bb54034c201cce89ab10164e9078b1df08ebd0445dbc923a2f16f"
+)
 
 # Deterministic resampling defaults for post-mortem statistical inference.
 DEFAULT_BOOTSTRAP_REPLICATES: int = 1000
@@ -47,6 +51,7 @@ class PostmortemConfig:
         leaderboard_csv: Full challenge leaderboard CSV with per-team metrics and CLD groups.
         submission_zip: Archive containing the 400 submitted protein-ligand complex PDBs.
         track1_physics_zip: Frozen 400-target Track-1 pure-physics trunk archive (``S5``).
+        track1_physics_pb27_json: Coordinate-free PoseBusters v0.6.5 PB-27 audit ledger for ``S5``.
         submission_telemetry_json: Per-target assembly and selection telemetry JSON.
         risk_triage_csv: Prospective risk-triage predictions CSV (``P_hat_fail``, tiers).
         risk_manifest_json: Prospective risk-triage manifest JSON.
@@ -72,6 +77,7 @@ class PostmortemConfig:
     leaderboard_csv: Path = Path("data/raw/structure_leaderboard_rpahli8m.csv")
     submission_zip: Path = Path("results/releases/submission.zip")
     track1_physics_zip: Path = Path("results/releases/track1_physics_trunk.zip")
+    track1_physics_pb27_json: Path = Path("results/audit/track1_physics_trunk_posebusters.json")
     submission_telemetry_json: Path = Path("results/releases/submission.telemetry.json")
     risk_triage_csv: Path = Path("results/audit/blind400_prospective_risk_triage.csv")
     risk_manifest_json: Path = Path("results/audit/blind400_prospective_risk_manifest.json")

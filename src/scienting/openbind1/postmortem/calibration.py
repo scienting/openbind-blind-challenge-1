@@ -270,11 +270,21 @@ def build_confidence_calibration_table(
             y_all = extract_f64(sub, yc)
             b_all, p_all = extract_f64(sub, "bisy_rmsd_a"), extract_f64(sub, "lddt_pli")
             scaf = [str(v) for v in sub["murcko_scaffold"].fill_null("NONE").to_list()]
+            tr_arr = np.asarray(sub["track"].to_list(), dtype=object)
+            has_t1_t2 = bool(np.any(tr_arr == "Track-1") and np.any(tr_arr == "Track-2"))
             for pn, col, mode, pf in risk_specs:
                 if col not in sub.columns:
                     continue
                 vals = extract_f64(sub, col, mode)
                 m = np.isfinite(vals) & np.isfinite(y_all)
+                if (
+                    sn == "all_400"
+                    and has_t1_t2
+                    and not (
+                        np.any(m & (tr_arr == "Track-1")) and np.any(m & (tr_arr == "Track-2"))
+                    )
+                ):
+                    continue
                 if int(np.sum(m)) >= 10:
                     sc_v = [scaf[i] for i in np.flatnonzero(m)]
                     arrs = (y_all[m], vals[m], b_all[m], p_all[m])

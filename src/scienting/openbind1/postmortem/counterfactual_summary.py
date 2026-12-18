@@ -4,15 +4,15 @@
 
 from __future__ import annotations
 
+import json
 import math
+from pathlib import Path
 from typing import Any
 
 import numpy as np
 import polars as pl
 
-# Public-200 live milestone counts recorded in results/audit/submission_leaderboard.json.
-S5_PUBLIC200_HITS: int = 143
-S10_PUBLIC200_HITS: int = 146
+from scienting.openbind1.postmortem import metrics as pm
 
 _CASE_COLS: tuple[str, ...] = (
     "target_id",
@@ -123,15 +123,27 @@ def _paired_slice(
         "delta_lp_mean": round(float(np.mean(l10 - l5)), 5),
     }
     if with_ci and n_boot > 0:
-        idx = np.random.default_rng(seed).integers(0, n, size=(n_boot, n))
+        if "murcko_scaffold" not in df.columns:
+            raise ValueError("_paired_slice(with_ci=True) requires 'murcko_scaffold' column")
+        clusters = [str(v) for v in df["murcko_scaffold"].fill_null("NONE").to_list()]
         dp = s10p.astype(np.float64) - s5p.astype(np.float64)
-        for key, arr, scale in (
-            ("delta_pp_ci95", dp, 100.0),
-            ("delta_bisy_mean_ci95", b10 - b5, 1.0),
-            ("delta_pli_mean_ci95", p10 - p5, 1.0),
-            ("delta_lp_mean_ci95", l10 - l5, 1.0),
+        db, dpl, dlp = b10 - b5, p10 - p5, l10 - l5
+        b_dp = np.empty(n_boot, dtype=np.float64)
+        b_db = np.empty(n_boot, dtype=np.float64)
+        b_pl = np.empty(n_boot, dtype=np.float64)
+        b_lp = np.empty(n_boot, dtype=np.float64)
+        for bi, idx in enumerate(pm._iter_cluster_resamples(clusters, n, n_boot, seed)):
+            b_dp[bi] = float(np.mean(dp[idx])) * 100.0
+            b_db[bi] = float(np.mean(db[idx]))
+            b_pl[bi] = float(np.mean(dpl[idx]))
+            b_lp[bi] = float(np.mean(dlp[idx]))
+        for key, vals in (
+            ("delta_pp_ci95", b_dp),
+            ("delta_bisy_mean_ci95", b_db),
+            ("delta_pli_mean_ci95", b_pl),
+            ("delta_lp_mean_ci95", b_lp),
         ):
-            lo, hi = np.percentile(arr[idx].mean(axis=1) * scale, [2.5, 97.5])
+            lo, hi = np.percentile(vals, [2.5, 97.5])
             rec[key] = [round(float(lo), 4), round(float(hi), 4)]
     return rec
 
@@ -174,14 +186,40 @@ def _revert_simulations(
     return out
 
 
+def _load_public200_hits(submission_leaderboard_json: Path) -> tuple[int, int]:
+    """Load audited S5 and S10 Public-200 hit counts from ``submission_leaderboard.json``."""
+    if not submission_leaderboard_json.is_file():
+        raise ValueError(f"Submission leaderboard JSON not found: {submission_leaderboard_json}")
+    doc = json.loads(submission_leaderboard_json.read_text(encoding="utf-8"))
+    s5_block = doc.get("track1_physics_s5_public_200_milestone")
+    s10_block = doc.get("public_200_metrics")
+    if not isinstance(s5_block, dict) or "hits_200" not in s5_block:
+        msg = f"Missing S5 Public-200 hits_200 in {submission_leaderboard_json}"
+        raise ValueError(msg)
+    if not isinstance(s10_block, dict) or "hits_200" not in s10_block:
+        raise ValueError(f"Missing public_200_metrics.hits_200 in {submission_leaderboard_json}")
+    return int(s5_block["hits_200"]), int(s10_block["hits_200"])
+
+
 def summarize_physics_vs_cofold(
     df_cf: pl.DataFrame,
     df_lb: pl.DataFrame,
     *,
+    submission_leaderboard_json: Path | None = None,
+    s5_public200_hits: int | None = None,
+    s10_public200_hits: int | None = None,
     n_boot: int = 1000,
     seed: int = 20261218,
 ) -> dict[str, Any]:
     """Summarize paired S5 vs. S10 counterfactual statistics for ``postmortem_summary.json``."""
+    if submission_leaderboard_json is not None:
+        s5_pub, s10_pub = _load_public200_hits(submission_leaderboard_json)
+    elif s5_public200_hits is not None and s10_public200_hits is not None:
+        s5_pub, s10_pub = int(s5_public200_hits), int(s10_public200_hits)
+    else:
+        raise ValueError(
+            "Provide submission_leaderboard_json or both s5_public200_hits and s10_public200_hits"
+        )
     t1 = df_cf.filter(pl.col("selected_engine") == "track1_physics")
     t2 = df_cf.filter(pl.col("selected_engine") != "track1_physics")
     s5_hits = int(df_cf["s5_pass_official"].cast(pl.Int64).sum())
@@ -189,12 +227,10 @@ def summarize_physics_vs_cofold(
     s5_rate = 100.0 * s5_hits / float(df_cf.height)
     oracle_hits = int(df_cf["oracle_either_pass"].cast(pl.Int64).sum())
     oracle_rate = 100.0 * oracle_hits / float(df_cf.height)
+    peers = df_lb.filter(~pl.col("is_scienting"))
 
-    def _lb_rank(rate: float, *, open_only: bool = False) -> int:
-        filt = pl.col("success_rate_pct") > rate
-        if open_only:
-            filt = filt & (pl.col("open_code") == True) & (~pl.col("is_baseline"))  # noqa: E712
-        return int(df_lb.filter(filt).height) + 1
+    def _lb_rank(hits: int) -> int:
+        return int(peers.filter(pl.col("successes") > hits).height) + 1
 
     def _mean_pair(c5: str, c10: str) -> dict[str, float]:
         sub = t2.select([c5, c10]).drop_nulls()
@@ -219,14 +255,18 @@ def summarize_physics_vs_cofold(
         }
     )
     t1_hits = int(t1["s10_pass_official"].cast(pl.Int64).sum())
-    s5_hid, s10_hid = s5_hits - S5_PUBLIC200_HITS, s10_hits - S10_PUBLIC200_HITS
+    s5_hid, s10_hid = s5_hits - s5_pub, s10_hits - s10_pub
     max_t1_bisy = float(t1["delta_bisy_rmsd_a"].abs().max() or 0.0)  # type: ignore[arg-type]
     max_t1_rmsd = float(t1["rmsd_s5_s10_a"].max() or 0.0)  # type: ignore[arg-type]
+    s5_pb_cnt = (
+        int(df_cf["s5_pass_pb27"].cast(pl.Int64).sum()) if "s5_pass_pb27" in df_cf.columns else None
+    )
     return {
         "track1_verbatim_sanity": {
             "n_track1_policy_c": t1.height,
             "max_abs_delta_bisy_a": round(max_t1_bisy, 6),
             "max_pose_rmsd_s5_s10_a": round(max_t1_rmsd, 6),
+            "s5_pb27_pass_count": s5_pb_cnt,
             "s5_nonchiral_fallback_count": int(
                 df_cf["s5_used_nonchiral_fallback"].cast(pl.Int64).sum()
             ),
@@ -239,10 +279,11 @@ def summarize_physics_vs_cofold(
             ),
         },
         "leaderboard_and_split_generalization": {
+            "s5_public200_hits": s5_pub,
+            "s10_public200_hits": s10_pub,
             "s5_blind400_hits": s5_hits,
             "s5_blind400_rate_pct": round(s5_rate, 2),
-            "s5_rank_all_56": _lb_rank(s5_rate),
-            "s5_rank_open_code": _lb_rank(s5_rate, open_only=True),
+            "s5_rank_all_56": _lb_rank(s5_hits),
             "s5_implied_hidden200_hits": s5_hid,
             "s5_implied_hidden200_rate_pct": round(0.5 * s5_hid, 2),
             "s10_implied_hidden200_hits": s10_hid,
@@ -250,8 +291,7 @@ def summarize_physics_vs_cofold(
             "implied_hidden200_delta_pp": round(0.5 * (s10_hid - s5_hid), 2),
             "oracle_hybrid_hits": oracle_hits,
             "oracle_hybrid_rate_pct": round(oracle_rate, 2),
-            "oracle_rank_all_56": _lb_rank(oracle_rate),
-            "oracle_rank_open_code": _lb_rank(oracle_rate, open_only=True),
+            "oracle_rank_all_56": _lb_rank(oracle_hits),
         },
         "track2_error_decomposition": {
             **{k: _mean_pair(c5, c10) for k, c5, c10 in _DECOMP_PAIRS},

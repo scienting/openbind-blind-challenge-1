@@ -139,7 +139,7 @@ def build_postmortem_summary(
     )
     aurc_cols = ["threshold", "subset", "predictor", "n_total", "aurc", "e_aurc"]
     aurc_summary = _select_rows(
-        df_rc.select(aurc_cols).unique().sort(["threshold", "subset", "aurc"]),
+        df_rc.select(aurc_cols).unique().sort(["threshold", "subset", "e_aurc", "aurc"]),
         aurc_cols,
     )
     stereo_cols = [

@@ -27,7 +27,7 @@ Zero banned crystal receptors entered the archive.
 Final Blind-400 standings from the [December 18, 2026 OpenBind announcement](https://openbind.uk/news/wrapping-up-the-first-openbind-blind-challenge-the-final-zika-ns2b-ns3-leaderboard/) and live Public-200 evaluation metrics recorded at submission time live in [`results/audit/submission_leaderboard.json`](audit/submission_leaderboard.json).
 Binary success requires `BiSyRMSD < 1.5 Å`, `lDDT-PLI > 0.80`, 27/27 PoseBusters v0.6.5 pass, and exact ligand stereochemistry.
 `LDDT-LP` serves strictly as an auxiliary pocket diagnostic and does not enter the binary success criterion.
-Full all-400 continuous averages and experimental crystal structures remain pending public release.
+Full all-400 continuous averages (`BiSyRMSD = 1.6013 ± 0.1079 Å`, `lDDT-PLI = 0.8551 ± 0.0105`, `LDDT-LP = 0.9800 ± 0.0011`) are archived in [`results/audit/submission_leaderboard.json`](audit/submission_leaderboard.json), while raw unblinded crystal structures stay gitignored locally with coordinate-free post-mortem analytics in [`results/audit/postmortem_summary.json`](audit/postmortem_summary.json).
 
 | Metric | Value |
 |---|---|

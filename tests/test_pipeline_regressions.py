@@ -594,3 +594,39 @@ def test_guard5_snakemake_config_scripts_and_dag_dry_runs(tmp_path: Path) -> Non
     assert "build_submission" in proc_replay.stdout
     assert "certify_submission_archive" in proc_replay.stdout
     assert "12" in proc_replay.stdout
+
+    # 3. Opt-in Stage-10 rules dry-run cleanly (REV-001 regression guard: no undeclared
+    # {input.track1_physics_zip} or unsupported CLI flags on risk-triage rules).
+    for extra_target, opt_flag in (
+        (
+            "results/audit/blind400_prospective_risk_manifest.json",
+            "opt_in_audits={enable_prospective_risk_triage: true}",
+        ),
+        (
+            "results/audit/postmortem_summary.json",
+            "opt_in_audits={enable_postmortem_analysis: true}",
+        ),
+    ):
+        proc_opt = subprocess.run(
+            [
+                snakemake_bin,
+                "-s",
+                str(clone_dir / "workflow/Snakefile"),
+                "--directory",
+                str(clone_dir),
+                "-n",
+                "-f",
+                "--cores",
+                "1",
+                extra_target,
+                "--config",
+                "mode=replay",
+                opt_flag,
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert proc_opt.returncode == 0, (
+            f"Stage-10 opt-in dry-run failed for {extra_target}:\n{proc_opt.stderr}"
+        )

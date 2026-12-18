@@ -59,14 +59,18 @@ def _cld_tokens(cld_str: str) -> frozenset[str]:
 
 
 def _metric_ranks(rows: list[dict[str, Any]], key: str, *, descending: bool) -> list[int]:
-    """Compute 1-indexed ranks across ``rows`` ordered by ``key``."""
+    """Compute 1-indexed standard competition ranks (ties share min rank) across ``rows``."""
+    vals = [float(r[key]) for r in rows]
     order = sorted(
         range(len(rows)),
-        key=lambda i: (-float(rows[i][key]) if descending else float(rows[i][key]), i),
+        key=lambda i: (-vals[i] if descending else vals[i], str(rows[i]["username"])),
     )
     ranks = [0] * len(rows)
     for pos, idx in enumerate(order, start=1):
-        ranks[idx] = pos
+        if pos > 1 and vals[idx] == vals[order[pos - 2]]:
+            ranks[idx] = ranks[order[pos - 2]]
+        else:
+            ranks[idx] = pos
     return ranks
 
 
@@ -139,7 +143,10 @@ def load_and_analyze_leaderboard(
         raise ValueError(f"Leaderboard CSV not found: {leaderboard_csv}")
     if not submission_leaderboard_json.is_file():
         raise ValueError(f"Submission leaderboard JSON not found: {submission_leaderboard_json}")
-    rows = _parse_leaderboard_rows(leaderboard_csv, username)
+    rows = sorted(
+        _parse_leaderboard_rows(leaderboard_csv, username),
+        key=lambda r: (int(r["rank"]), -int(r["successes"]), str(r["username"])),
+    )
     sc_matches = [r for r in rows if r["is_scienting"]]
     if len(sc_matches) != 1:
         raise ValueError(f"Expected 1 row for {username!r}, found {len(sc_matches)}")
@@ -148,7 +155,6 @@ def load_and_analyze_leaderboard(
     lp_r = _metric_ranks(rows, "lddt_lp_mean", descending=True)
     pli_r = _metric_ranks(rows, "lddt_pli_mean", descending=True)
     bisy_r = _metric_ranks(rows, "bisy_rmsd_mean", descending=False)
-    oc_rank = 0
     delta_cols = (
         ("success_rate_pct", "success_rate_pct"),
         ("lddt_pli", "lddt_pli_mean"),
@@ -156,11 +162,6 @@ def load_and_analyze_leaderboard(
         ("lddt_lp", "lddt_lp_mean"),
     )
     for i, r in enumerate(rows):
-        if r["open_code"] and not r["is_baseline"]:
-            oc_rank += 1
-            r["open_code_rank"] = oc_rank
-        else:
-            r["open_code_rank"] = None
         r["lddt_lp_rank"], r["lddt_pli_rank"], r["bisy_rmsd_rank"] = lp_r[i], pli_r[i], bisy_r[i]
         r["statistically_indistinguishable_from_scienting"] = bool(
             sc_cld & _cld_tokens(str(r["significance_cld"]))
@@ -188,8 +189,6 @@ def load_and_analyze_leaderboard(
 
     indist = [r for r in rows if r["statistically_indistinguishable_from_scienting"]]
     baselines = [r for r in rows if r["is_baseline"]]
-    open_teams = [r for r in rows if r["open_code_rank"] is not None]
-    oc_k = ("open_code_rank", "rank", "username", "successes", "success_rate_pct", "lddt_lp_mean")
     bl_k = (
         "rank",
         "successes",
@@ -204,7 +203,6 @@ def load_and_analyze_leaderboard(
         "n_total_entries": len(rows),
         "n_baselines": len(baselines),
         "n_eligible_participants": len(rows) - len(baselines),
-        "n_open_code_participants": len(open_teams),
         "scienting_row": dict(sc),
         "scienting_wilson_ci95": list(wilson_ci95(int(sc["successes"]), BLIND_TOTAL_TARGETS)),
         "cld_indistinguishable_span": {
@@ -216,7 +214,6 @@ def load_and_analyze_leaderboard(
             "bottom_username": indist[-1]["username"],
             "usernames": [r["username"] for r in indist],
         },
-        "top_open_code_participants": [{k: r[k] for k in oc_k} for r in open_teams[:6]],
         "baselines": {r["username"]: {k: r[k] for k in bl_k} for r in baselines},
         "public_200_vs_implied_hidden_200": {
             "public_200": _split_dict(p_h, p_pb, p_bs, p_ps, p_bm, p_pm, p_lm),

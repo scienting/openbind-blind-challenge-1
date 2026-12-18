@@ -29,9 +29,7 @@ _RE_RF = re.compile(r"^REMARK\s+3\s+FREE R VALUE\s*:\s*([0-9.]+)", re.M)
 _RE_AB = re.compile(r"best refinement for F,SIGF with R/Rfree\s+([0-9.]+)/([0-9.]+)", re.I)
 _WATER_NAMES: frozenset[str] = frozenset({"HOH", "WAT", "DOD"})
 _S1_KEYS: tuple[tuple[str, int], ...] = (("B", 51), ("B", 129), ("B", 135), ("B", 161))
-_S2_KEYS: frozenset[tuple[str, int]] = frozenset(
-    (("A", n) if 81 <= n <= 84 else ("B", n)) for n in pm_types.S2_POCKET_RESSEQS
-)
+_S2_KEYS: frozenset[tuple[str, int]] = sa_types.S2_POCKET_RESIDUES
 _LOOP_KEYS: frozenset[tuple[str, int]] = frozenset(("B", n) for n in pm_types.LOOP157_159_RESSEQS)
 _WORKER_REF_7H2O: sa_align.ReferenceFrame7H2O | None = None
 

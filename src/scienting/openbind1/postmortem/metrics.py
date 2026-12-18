@@ -58,8 +58,7 @@ def compute_auroc(y_true: FloatArray, scores: FloatArray) -> float:
     """Compute exact Mann-Whitney U ROC-AUC; returns ``nan`` on single-class inputs."""
     y, s = _pair(y_true, scores, "y_true", "scores")
     pos = y > 0.5
-    n_pos = int(np.sum(pos))
-    if n_pos == 0 or n_pos == y.size:
+    if (n_pos := int(np.sum(pos))) in (0, y.size):
         return math.nan
     u = float(np.sum(_average_ranks(s)[pos])) - 0.5 * n_pos * (n_pos + 1)
     return float(u / (n_pos * (y.size - n_pos)))
@@ -69,8 +68,7 @@ def compute_auprc(y_true: FloatArray, scores: FloatArray) -> float:
     """Compute tie-invariant exact average precision; returns ``nan`` if 0 positives."""
     y, s = _pair(y_true, scores, "y_true", "scores")
     yb = (y > 0.5).astype(np.float64)
-    n_pos = float(np.sum(yb))
-    if y.size == 0 or n_pos <= 0.0:
+    if y.size == 0 or (n_pos := float(np.sum(yb))) <= 0.0:
         return math.nan
     order = np.argsort(-s, kind="mergesort")
     ss, ys = s[order], yb[order]
@@ -88,11 +86,9 @@ def compute_brier(y_true: FloatArray, probs: FloatArray) -> float:
 def compute_bss(y_true: FloatArray, probs: FloatArray) -> float:
     """Compute Brier Skill Score relative to climatology ``p_bar * (1 - p_bar)``."""
     y, p = _pair(y_true, probs, "y_true", "probs")
-    if y.size == 0:
+    if y.size == 0 or (denom := float(np.mean(y)) * (1.0 - float(np.mean(y)))) <= 0.0:
         return math.nan
-    p_bar = float(np.mean(y))
-    denom = p_bar * (1.0 - p_bar)
-    return math.nan if denom <= 0.0 else float(1.0 - float(np.mean((_probs(p) - y) ** 2)) / denom)
+    return float(1.0 - float(np.mean((_probs(p) - y) ** 2)) / denom)
 
 
 def compute_logloss(
@@ -108,36 +104,49 @@ def compute_logloss(
     return float(-np.mean(y * np.log(p) + (1.0 - y) * np.log(1.0 - p)))
 
 
-def _ece_from_edges(y: FloatArray, p: FloatArray, edges: FloatArray) -> float:
-    """Compute weighted bin calibration gap across sorted bin edges."""
-    if edges.size <= 1:
-        return abs(float(np.mean(y)) - float(np.mean(p)))
-    ece, n_f, n_int = 0.0, float(y.size), edges.size - 1
-    for b in range(n_int):
-        mask = (p >= edges[b]) & (p <= edges[b + 1] if b == n_int - 1 else p < edges[b + 1])
-        cnt = int(np.sum(mask))
-        if cnt > 0:
-            ece += (cnt / n_f) * abs(float(np.mean(y[mask])) - float(np.mean(p[mask])))
-    return float(ece)
-
-
 def compute_ece_uniform(y_true: FloatArray, probs: FloatArray, *, n_bins: int = 10) -> float:
     """Compute equal-width Expected Calibration Error over ``n_bins`` bins in [0, 1]."""
     if n_bins < 1:
         raise ValueError(f"n_bins must be >= 1, got {n_bins}")
-    y, p = _pair(y_true, probs, "y_true", "probs")
-    return math.nan if y.size == 0 else _ece_from_edges(y, _probs(p), np.linspace(0, 1, n_bins + 1))
+    y, p_raw = _pair(y_true, probs, "y_true", "probs")
+    if y.size == 0:
+        return math.nan
+    p, edges, ece, n_f = _probs(p_raw), np.linspace(0.0, 1.0, n_bins + 1), 0.0, float(y.size)
+    for b in range(n_bins):
+        m = (p >= edges[b]) & (p <= edges[b + 1] if b == n_bins - 1 else p < edges[b + 1])
+        if (cnt := int(np.sum(m))) > 0:
+            ece += (cnt / n_f) * abs(float(np.mean(y[m])) - float(np.mean(p[m])))
+    return float(ece)
 
 
 def compute_ece_adaptive(y_true: FloatArray, probs: FloatArray, *, n_bins: int = 10) -> float:
-    """Compute tie-invariant equal-mass quantile Expected Calibration Error."""
+    """Compute tie-invariant equal-mass Expected Calibration Error over unique-value tie blocks."""
     if n_bins < 1:
         raise ValueError(f"n_bins must be >= 1, got {n_bins}")
     y, p_raw = _pair(y_true, probs, "y_true", "probs")
     if y.size == 0:
         return math.nan
     p = _probs(p_raw)
-    return _ece_from_edges(y, p, np.unique(np.quantile(p, np.linspace(0.0, 1.0, n_bins + 1))))
+    order = np.argsort(p, kind="mergesort")
+    ps, ys = p[order], y[order]
+    starts = np.flatnonzero(np.concatenate(([True], ps[1:] != ps[:-1])))
+    ends = np.concatenate((starts[1:], [ps.size]))
+    n_blk, n_f, bins, bi = starts.size, float(ps.size), list[tuple[int, int]](), 0
+    for rb in range(min(n_bins, n_blk), 0, -1):
+        bs = int(starts[bi])
+        if rb == 1:
+            bins.append((bs, int(ends[-1])))
+            break
+        tgt, be, bi = (ps.size - bs) / float(rb), int(ends[bi]), bi + 1
+        while bi <= n_blk - rb and abs(int(ends[bi]) - bs - tgt) <= abs(be - bs - tgt):
+            be, bi = int(ends[bi]), bi + 1
+        bins.append((bs, be))
+    return float(
+        sum(
+            ((e - s) / n_f) * abs(float(np.mean(ys[s:e])) - float(np.mean(ps[s:e])))
+            for s, e in bins
+        )
+    )
 
 
 def compute_spearman_rho(x: FloatArray, y: FloatArray) -> float:
@@ -147,8 +156,7 @@ def compute_spearman_rho(x: FloatArray, y: FloatArray) -> float:
         return math.nan
     dx, dy = _average_ranks(xa), _average_ranks(yb)
     dx, dy = dx - float(np.mean(dx)), dy - float(np.mean(dy))
-    denom = math.sqrt(float(np.dot(dx, dx) * np.dot(dy, dy)))
-    if denom <= MIN_VARIANCE_EPS:
+    if (denom := math.sqrt(float(np.dot(dx, dx) * np.dot(dy, dy)))) <= MIN_VARIANCE_EPS:
         return math.nan
     return float(np.clip(float(np.dot(dx, dy)) / denom, -1.0, 1.0))
 
@@ -156,21 +164,19 @@ def compute_spearman_rho(x: FloatArray, y: FloatArray) -> float:
 def compute_kendall_tau_b(x: FloatArray, y: FloatArray) -> float:
     """Compute exact tie-corrected Kendall's tau-b; ``nan`` if n < 3 or constant."""
     xa, yb = _pair(x, y, "x", "y")
-    n = xa.size
-    if n < 3:
+    if (n := xa.size) < 3:
         return math.nan
-    n_pairs = n * (n - 1) // 2
+    n_p = n * (n - 1) // 2
     _, xc = np.unique(xa, return_counts=True)
     _, yc = np.unique(yb, return_counts=True)
-    tx, ty = int(np.sum(xc * (xc - 1) // 2)), int(np.sum(yc * (yc - 1) // 2))
-    denom_sq = float((n_pairs - tx) * (n_pairs - ty))
-    if denom_sq <= 0.0:
+    d2 = float((n_p - int(np.sum(xc * (xc - 1) // 2))) * (n_p - int(np.sum(yc * (yc - 1) // 2))))
+    if d2 <= 0.0:
         return math.nan
     s = sum(
         int(np.sum(np.sign(xa[i + 1 :] - xa[i]) * np.sign(yb[i + 1 :] - yb[i])))
         for i in range(n - 1)
     )
-    return float(s / math.sqrt(denom_sq))
+    return float(s / math.sqrt(d2))
 
 
 def fit_logistic_recalibration(
@@ -181,8 +187,7 @@ def fit_logistic_recalibration(
         raise ValueError(f"eps must lie in (0, 0.5), got {eps}")
     y, p_raw = _pair(y_true, probs, "y_true", "probs")
     p = np.clip(_probs(p_raw), eps, 1.0 - eps)
-    n_pos = int(np.sum(y > 0.5))
-    if y.size < 2 or n_pos == 0 or n_pos == y.size:
+    if y.size < 2 or int(np.sum(y > 0.5)) in (0, y.size):
         return (math.nan, math.nan)
     x = np.log(p / (1.0 - p))
     if float(np.std(x)) <= MIN_VARIANCE_EPS:
@@ -219,12 +224,12 @@ def wilson_ci95(k: int, n: int, *, z: float = DEFAULT_WILSON_Z95) -> tuple[float
         return (math.nan, math.nan)
     p, z2, nf = float(k) / float(n), z * z, float(n)
     denom = 1.0 + z2 / nf
-    center = (p + z2 / (2.0 * nf)) / denom
-    half = (z / denom) * math.sqrt((p * (1.0 - p) + z2 / (4.0 * nf)) / nf)
-    return (max(0.0, center - half), min(1.0, center + half))
+    ctr = (p + z2 / (2.0 * nf)) / denom
+    hlf = (z / denom) * math.sqrt((p * (1.0 - p) + z2 / (4.0 * nf)) / nf)
+    return (max(0.0, ctr - hlf), min(1.0, ctr + hlf))
 
 
-def _log_choose(n: int, k: int) -> float:
+def _lc(n: int, k: int) -> float:
     """Compute log binomial coefficient via ``math.lgamma``."""
     return math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1)
 
@@ -237,11 +242,12 @@ def exact_fisher_2x2(a: int, b: int, c: int, d: int) -> tuple[float, float]:
     r1, r2, c1 = a + b, c + d, a + c
     if r1 + r2 == 0:
         return (math.nan, 1.0)
-    ld = _log_choose(r1 + r2, c1)
-    p_thr = math.exp(_log_choose(r1, a) + _log_choose(r2, c1 - a) - ld) * FISHER_PROB_REL_TOL
+    ld = _lc(r1 + r2, c1)
+    p_thr = math.exp(_lc(r1, a) + _lc(r2, c1 - a) - ld) * FISHER_PROB_REL_TOL
+    lo_x, hi_x = max(0, c1 - r2), min(r1, c1)
     p_sum = 0.0
-    for x in range(max(0, c1 - r2), min(r1, c1) + 1):
-        if (px := math.exp(_log_choose(r1, x) + _log_choose(r2, c1 - x) - ld)) <= p_thr:
+    for x in range(lo_x, hi_x + 1):
+        if (px := math.exp(_lc(r1, x) + _lc(r2, c1 - x) - ld)) <= p_thr:
             p_sum += px
     return (float(odds), min(1.0, p_sum))
 
@@ -274,8 +280,7 @@ def phipson_smyth_permutation_pvalue(
         raise ValueError(f"n_perm must be >= 1, got {n_perm}")
     y, s = _pair(y_true, scores, "y_true", "scores")
     pos = y > 0.5
-    n_pos = int(np.sum(pos))
-    if n_pos == 0 or n_pos == y.size:
+    if (n_pos := int(np.sum(pos))) in (0, y.size):
         return math.nan
     ranks, rng = _average_ranks(s), np.random.default_rng(seed)
     obs = float(np.sum(ranks[pos])) - 1.0e-12
@@ -335,11 +340,12 @@ def paired_murcko_bootstrap_delta(
     va, vb = (float(metric_fn(y, sa)), float(metric_fn(y, sb))) if y.size else (math.nan, math.nan)
     if not (math.isfinite(va) and math.isfinite(vb)):
         return (math.nan, math.nan, math.nan, math.nan)
-    deltas: list[float] = []
-    for idx in _iter_cluster_resamples(clusters, y.size, n_boot, seed):
-        da, db = float(metric_fn(y[idx], sa[idx])), float(metric_fn(y[idx], sb[idx]))
-        if math.isfinite(da) and math.isfinite(db):
-            deltas.append(da - db)
+    deltas = [
+        da - db
+        for idx in _iter_cluster_resamples(clusters, y.size, n_boot, seed)
+        if math.isfinite(da := float(metric_fn(y[idx], sa[idx])))
+        and math.isfinite(db := float(metric_fn(y[idx], sb[idx])))
+    ]
     if not deltas:
         return (va - vb, math.nan, math.nan, math.nan)
     arr = np.asarray(deltas, dtype=np.float64)
@@ -370,27 +376,25 @@ def compute_pi_diagnostics(
 def compute_risk_coverage_curve(
     y_fail: FloatArray, confidence: FloatArray, *, coverages: Sequence[float] | None = None
 ) -> tuple[list[dict[str, float]], float, float]:
-    """Compute tie-invariant selective risk-coverage curve, trapezoidal AURC, and excess E-AURC."""
+    """Compute tie-invariant selective risk-coverage curve, discrete AURC, and excess E-AURC."""
     y, conf = _pair(y_fail, confidence, "y_fail", "confidence")
-    n = y.size
-    if n == 0:
+    if (n := y.size) == 0:
         return ([], math.nan, math.nan)
     cov_grid = DEFAULT_RISK_COVERAGES if coverages is None else tuple(float(c) for c in coverages)
-    yb = (y > 0.5).astype(np.float64)
-    order = np.argsort(-conf, kind="mergesort")
+    if any(not (0.0 < c <= 1.0) for c in cov_grid):
+        raise ValueError("coverage targets must lie in (0, 1]")
+    yb, order = (y > 0.5).astype(np.float64), np.argsort(-conf, kind="mergesort")
     cs, ys = conf[order], yb[order]
     starts = np.flatnonzero(np.concatenate(([True], cs[1:] != cs[:-1])))
     counts = np.diff(np.concatenate((starts, [n])))
     y_exp = np.repeat(np.add.reduceat(ys, starts) / counts, counts)
     ks = np.arange(1, n + 1, dtype=np.float64)
     risks, o_risks = np.cumsum(y_exp) / ks, np.cumsum(np.sort(yb)) / ks
-    aurc = float(risks[0]) if n == 1 else float(np.trapezoid(risks, ks / float(n)))
-    aurc_o = float(o_risks[0]) if n == 1 else float(np.trapezoid(o_risks, ks / float(n)))
-    if any(not (0.0 < c <= 1.0) for c in cov_grid):
-        raise ValueError("coverage targets must lie in (0, 1]")
-    curve: list[dict[str, float]] = []
-    for c in cov_grid:
-        nr = max(1, min(n, round(c * n)))
-        fr = float(risks[nr - 1])
-        curve.append(dict(zip(_RC_KEYS, (c, float(nr), float(nr) / n, fr, 1.0 - fr), strict=True)))
+    aurc, aurc_o = float(np.mean(risks)), float(np.mean(o_risks))
+    curve = [
+        dict(zip(_RC_KEYS, (c, float(nr), nr / n, fr, 1.0 - fr), strict=True))
+        for c in cov_grid
+        for nr in (max(1, min(n, round(c * n))),)
+        for fr in (float(risks[nr - 1]),)
+    ]
     return (curve, aurc, float(aurc - aurc_o))

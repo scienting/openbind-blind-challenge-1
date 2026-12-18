@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import dataclasses
+import json
 import zipfile
 from collections.abc import Mapping
 from concurrent.futures import ProcessPoolExecutor
@@ -183,12 +184,29 @@ def compute_pose_to_pose_rmsd(
         return dict(pool.map(_pose_rmsd_worker, tasks))
 
 
+def _load_s5_pb27_map(pb27_json: Path, expected_target_ids: set[str]) -> dict[str, bool]:
+    """Load per-target PoseBusters v0.6.5 PB-27 pass flags for the frozen S5 trunk."""
+    if not pb27_json.is_file():
+        raise PostmortemError(f"Missing S5 PoseBusters PB-27 audit ledger: {pb27_json}")
+    doc = json.loads(pb27_json.read_text(encoding="utf-8"))
+    per_target = doc.get("per_target")
+    if not isinstance(per_target, list):
+        raise PostmortemError(f"Invalid S5 PB-27 ledger (missing per_target list): {pb27_json}")
+    pb_map = {str(r["target_id"]): bool(r["pb_pass"]) for r in per_target}
+    if set(pb_map) != expected_target_ids:
+        raise PostmortemError(
+            f"S5 PB-27 ledger target coverage mismatch: {len(pb_map)} vs {len(expected_target_ids)}"
+        )
+    return pb_map
+
+
 def build_physics_vs_cofold_table(
     *,
     df_per_target: pl.DataFrame,
     s5_eval_records: list[TargetEvalRecord],
     pose_rmsd_map: Mapping[str, float],
     starting_map_csv: Path,
+    s5_pb27_map: Mapping[str, bool],
 ) -> pl.DataFrame:
     """Build coordinate-free 400-target paired S5 pure-physics vs. S10 hybrid table."""
     s5_df = (
@@ -198,13 +216,17 @@ def build_physics_vs_cofold_table(
             (pl.col("s5_bisy_rmsd_a") < OFFICIAL_BISY_MAX_A).alias("s5_pass_bisy_1p5"),
             (pl.col("s5_bisy_rmsd_a") < TRIAGE_BISY_MAX_A).alias("s5_pass_bisy_2p0"),
             (pl.col("s5_lddt_pli") > OFFICIAL_LDDT_PLI_MIN).alias("s5_pass_lddt_pli"),
-            (
-                (pl.col("s5_bisy_rmsd_a") < OFFICIAL_BISY_MAX_A)
-                & (pl.col("s5_lddt_pli") > OFFICIAL_LDDT_PLI_MIN)
-            ).alias("s5_pass_official"),
+            pl.col("target_id")
+            .replace_strict(dict(s5_pb27_map), return_dtype=pl.Boolean)
+            .alias("s5_pass_pb27"),
             pl.col("target_id")
             .replace_strict(dict(pose_rmsd_map), return_dtype=pl.Float64)
             .alias("rmsd_s5_s10_a"),
+        )
+        .with_columns(
+            (
+                pl.col("s5_pass_bisy_1p5") & pl.col("s5_pass_lddt_pli") & pl.col("s5_pass_pb27")
+            ).alias("s5_pass_official")
         )
     )
     smap = pl.read_csv(starting_map_csv).select(
@@ -295,11 +317,19 @@ def run_physics_vs_cofold_counterfactual(
         submission_zip=config.submission_zip,
         workers=config.workers,
     )
+    s5_pb27_map = _load_s5_pb27_map(config.track1_physics_pb27_json, set(target_smiles))
     df_cf = build_physics_vs_cofold_table(
         df_per_target=df_per_target,
         s5_eval_records=s5_records,
         pose_rmsd_map=pose_rmsd,
         starting_map_csv=config.starting_map_csv,
+        s5_pb27_map=s5_pb27_map,
     )
-    summary = summarize_physics_vs_cofold(df_cf, df_lb, n_boot=config.n_boot, seed=config.seed)
+    summary = summarize_physics_vs_cofold(
+        df_cf,
+        df_lb,
+        submission_leaderboard_json=config.submission_leaderboard_json,
+        n_boot=config.n_boot,
+        seed=config.seed,
+    )
     return df_cf, summary

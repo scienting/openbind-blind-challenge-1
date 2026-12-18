@@ -34,14 +34,14 @@ Local scoring must match the challenge evaluator numerically. Small definition m
 
 Two scoring flags matter most. Legacy pocket-to-all (`p2a`) drifts by up to `+0.019315` on `7I9M_A1B86`. Omitting `add_mdl_contacts = True` inflates `lDDT-PLI` by up to `+0.0183` across the `10` `ost_parity` complexes (`+0.0058` on `9QS2_A1I9X`) and up to `+0.0559` on misplaced Batch-0 co-fold poses of `9QS2_A1I9X`. `tests/test_lddt_lp.py` locks those defaults and `10/10` OST parity; `tests/test_scoring_gates_and_ranking.py` asserts the tightened `< 5e-6 Å` and `< 1e-6` bounds. Note that `LDDT-LP` acts as an auxiliary pocket diagnostic inside `SCRMSDScorer`. Binary challenge success requires `BiSyRMSD < 1.5 Å`, `lDDT-PLI > 0.8`, and PoseBusters pass.
 
-## Automated Test Suite (`tests/`, 24 Modules)
+## Automated Test Suite (`tests/`, 25 Modules)
 
-The deterministic `pytest` suite spans `24` modules—`17` root modules plus `7` under `tests/stage0_audit/`—comprising `185` test functions and `215` collected parametrized items.
+The deterministic `pytest` suite spans `25` modules—`18` root modules plus `7` under `tests/stage0_audit/`—comprising `191` test functions and `221` collected parametrized items.
 
 | Module (`tests/`) | Verified Scope |
 |---|---|
 | `test_assembly_soak_relief.py` | Stage-08 `submission.zip` immutability, zero restraint-energy leak in stripped strain, screened `dielModel=2, D=4.0`, `Calib-A` torsion FAR/FRR, `--soak-v2` rollback, and Stage-10 workflow guards. |
-| `test_checkpoint_integrity.py` | `checkpoint_manifest.json` (`473` entries), `release_asset` and tracked release-archive (`track1_physics_trunk.zip`, `submission.zip`) digest parity, `.gitignore`/tracking hygiene, REUSE/SPDX and `CITATION.cff` lockstep, notebook PII checks, and zero stale-path guards. |
+| `test_checkpoint_integrity.py` | `checkpoint_manifest.json` (`474` entries), `release_asset` and tracked release-archive (`track1_physics_trunk.zip`, `submission.zip`) digest parity, `.gitignore`/tracking hygiene, REUSE/SPDX and `CITATION.cff` lockstep, notebook PII checks, and zero stale-path guards. |
 | `test_cli.py` | Package CLI smoke tests (`version`, `verify`). |
 | `test_cqm_and_protonation.py` | Track-1 `amber_prep.py` `HIP` preservation (`B:HIP47`/`B:HIP51`, `195` residues), `xtb_cutout.py` boundary charges and `.pc` format, `v2_physics` `$constrain`/`P_0*` keys, `v2_ph48`, and `optimize_water_hydrogens`. |
 | `test_gates_and_scoring.py` | `BiSyRMSD`, `lDDT-PLI`, PoseBusters, protonation, Amber-to-PDBQT, `TER`/`CONECT`/header rules, and protein-bond integrity unit tests. |
@@ -49,6 +49,7 @@ The deterministic `pytest` suite spans `24` modules—`17` root modules plus `7`
 | `test_license_and_provenance.py` | [`provsnap`](https://github.com/scienting/provsnap) license checks and `955/955` `raw_sha256` provenance verification across `scripts/` and `src/`. |
 | `test_pipeline_regressions.py` | Cross-stage checkpoint lineage (`ref_7h2o_canonical.pdb`, `ligand_prep_telemetry.csv` SHA-256 parity), soak atom counts, submission telemetry invariants, and Snakemake path guards. |
 | `test_pocket_prior.py` | Deterministic unit and integration tests for the soft `Tyr161`/`Asp129` receptor-state prior. |
+| `test_postmortem_analysis.py` | Zero-`scipy` AST guard, pure-NumPy statistical/AURC/adaptive-ECE/Murcko-cluster invariants, stereo & resonance-automorphism evaluator checks, leaderboard rank/tie stability, and materialized Stage-10 Parquet/summary parity and leak guards. |
 | `test_prep_soak.py` | `prep/soak.py` finite-difference gradients, `8.5 Å` quintic switch, polar-H LJ floor, H-bond masks, `x_h0 ± 11.0 Å` box, and ZIKV soak-shell regression. |
 | `test_presubmission_invariants.py` | In-place pH 4.8 protonation and CIP preservation, blank-element/valence rejection, peptide and D-AA `CA` chirality checks, `Tyr161` tie-breaking, symwall/strain constants, uppercase halogens, and `%8.3f` PDB-rounding peptide checks. |
 | `test_prospective_risk_triage.py` | Unit, calibration, `sys.addaudithook` zero-leaderboard enforcement, and Bench-142/Blind-400 JSON self-consistency tests for Stage-10 `risk_triage`. |

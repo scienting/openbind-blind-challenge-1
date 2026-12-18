@@ -33,12 +33,23 @@
     "lddt_lp_mean": 0.980288,
     "lddt_lp_std": 0.001487
   },
+  "track1_physics_s5_public_200_milestone": {
+    "release": "S5",
+    "archive": "results/releases/track1_physics_trunk.zip",
+    "archive_sha256": "a9272c59fc0bb54034c201cce89ab10164e9078b1df08ebd0445dbc923a2f16f",
+    "rank": 21,
+    "n_teams": 93,
+    "success_rate_pct": 71.5,
+    "hits_200": 143,
+    "bisy_rmsd_mean": 1.718,
+    "lddt_pli_mean": 0.8348,
+    "lddt_lp_mean": 0.9772
+  },
   "final_blind_400_metrics": {
     "published_date": "2026-12-18",
     "source_url": "https://openbind.uk/news/wrapping-up-the-first-openbind-blind-challenge-the-final-zika-ns2b-ns3-leaderboard/",
     "rank_eligible_participants": "18/51",
     "rank_all_final_entries": "18/56",
-    "open_code_rank_eligible": "3/15",
     "tier": "Tier 4",
     "significance_cld": "g,h,i,j",
     "cld_indistinguishable_rank_span": [

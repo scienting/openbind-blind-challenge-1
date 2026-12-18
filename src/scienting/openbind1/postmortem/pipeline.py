@@ -27,6 +27,7 @@ from scienting.openbind1.postmortem.leaderboard import (
 )
 from scienting.openbind1.postmortem.summary import build_postmortem_summary
 from scienting.openbind1.postmortem.types import (
+    EXPECTED_TRACK1_PHYSICS_SHA256,
     OFFICIAL_BISY_MAX_A,
     OFFICIAL_LDDT_PLI_MIN,
     TRIAGE_BISY_MAX_A,
@@ -45,34 +46,46 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def _unblinded_corpus_digest(unblinded_dir: Path) -> tuple[int, str]:
+    """Compute deterministic count and SHA-256 manifest digest over sorted unblinded PDBs."""
+    pdb_paths = sorted(unblinded_dir.glob("*.pdb"))
+    if not pdb_paths:
+        raise PostmortemError(f"No PDB files found in unblinded directory: {unblinded_dir}")
+    h = hashlib.sha256()
+    for p in pdb_paths:
+        h.update(f"{p.name}\t{_sha256_file(p)}\n".encode())
+    return len(pdb_paths), h.hexdigest()
+
+
 def _verify_cryptographic_anchors(
-    config: PostmortemConfig,
-    sub_tel: dict[str, Any],
-    risk_man: dict[str, Any],
+    config: PostmortemConfig, sub_tel: dict[str, Any], risk_man: dict[str, Any]
 ) -> dict[str, str]:
-    """Verify submission archive and pre-registered risk triage CSV SHA-256 anchors."""
-    sub_sha = _sha256_file(config.submission_zip)
-    exp_sub_sha = str(sub_tel.get("sha256", ""))
-    if sub_sha != exp_sub_sha:
-        msg = f"submission.zip SHA-256 mismatch: disk={sub_sha} != telemetry={exp_sub_sha}"
-        raise PostmortemError(msg)
-
+    """Verify frozen archive, risk-triage CSV, PB-27 ledger, and unblinded corpus SHA-256s."""
+    sub_sha, exp_sub = _sha256_file(config.submission_zip), str(sub_tel.get("sha256", ""))
+    if sub_sha != exp_sub:
+        raise PostmortemError(f"submission.zip SHA-256 mismatch: {sub_sha} != {exp_sub}")
     risk_sha = _sha256_file(config.risk_triage_csv)
-    exp_risk_sha = str(risk_man.get("preregistered_csv_sha256", ""))
-    if risk_sha != exp_risk_sha:
-        msg = (
-            f"blind400_prospective_risk_triage.csv SHA-256 mismatch: "
-            f"disk={risk_sha} != manifest={exp_risk_sha}"
-        )
-        raise PostmortemError(msg)
-
-    lb_sha = _sha256_file(config.leaderboard_csv)
+    exp_risk = str(risk_man.get("preregistered_csv_sha256", ""))
+    if risk_sha != exp_risk:
+        raise PostmortemError(f"risk_triage_csv SHA-256 mismatch: {risk_sha} != {exp_risk}")
     t1_sha = _sha256_file(config.track1_physics_zip)
+    if t1_sha != EXPECTED_TRACK1_PHYSICS_SHA256:
+        msg = f"track1_physics_trunk.zip SHA-256 mismatch: {t1_sha}"
+        raise PostmortemError(msg)
+    if not config.track1_physics_pb27_json.is_file():
+        raise PostmortemError(f"Missing S5 PB-27 ledger: {config.track1_physics_pb27_json}")
+    t1_pb_doc = json.loads(config.track1_physics_pb27_json.read_text(encoding="utf-8"))
+    if str(t1_pb_doc.get("archive_sha256", "")) != t1_sha:
+        raise PostmortemError("S5 PB-27 ledger archive_sha256 does not match track1_physics_zip")
+    n_crys, crys_corpus_sha = _unblinded_corpus_digest(config.unblinded_dir)
     return {
         "submission_zip_sha256": sub_sha,
         "track1_physics_zip_sha256": t1_sha,
+        "track1_physics_pb27_json_sha256": _sha256_file(config.track1_physics_pb27_json),
         "risk_triage_csv_sha256": risk_sha,
-        "leaderboard_csv_sha256": lb_sha,
+        "leaderboard_csv_sha256": _sha256_file(config.leaderboard_csv),
+        "unblinded_crystals_count": str(n_crys),
+        "unblinded_crystals_corpus_sha256": crys_corpus_sha,
     }
 
 
@@ -82,51 +95,47 @@ def _opt_float(mapping: dict[str, Any], key: str) -> float | None:
     return float(val) if val is not None else None
 
 
+_COFOLD_REC_FLOATS: tuple[str, ...] = (
+    "consensus_score",
+    "core_score",
+    "cross_engine_score",
+    "selected_lig_iptm",
+    "selected_cal_conf",
+    "winner_frac_prot_agree_15A",
+    "winner_frac_of3_agree_15A",
+)
+_COFOLD_DIAG_FLOATS: tuple[str, ...] = ("d_medoid_prot_of3_A", "prot_intra_disp_A")
+
+
 def _extract_telemetry_df(sub_tel: dict[str, Any]) -> pl.DataFrame:
     """Flatten submission.telemetry.json per-target and surgical patch records into Polars."""
     patches: dict[str, dict[str, Any]] = dict(sub_tel.get("surgical_patches") or {})
     rows: list[dict[str, Any]] = []
     for rec in sub_tel["per_target"]:
-        tid = str(rec["target_id"])
-        diag: dict[str, Any] = rec.get("diag") or {}
-        verify: dict[str, Any] = rec.get("verify") or {}
-        patch = patches.get(tid)
-        sel_rank = rec.get("selected_rank")
-        sel_engine = str(rec.get("selected_engine", ""))
-        is_cofold = sel_engine != "track1_physics"
-        rows.append(
-            {
-                "target_id": tid,
-                "unlocked": bool(rec.get("unlocked", False)),
-                "selected_engine": sel_engine,
-                "selected_rank": (int(sel_rank) if (is_cofold and sel_rank is not None) else None),
-                "receptor_id": str(rec.get("receptor_id", "")),
-                "predicted_quadrant": str(rec.get("predicted_quadrant", "")),
-                "consensus_score": _opt_float(rec, "consensus_score") if is_cofold else None,
-                "core_score": _opt_float(rec, "core_score") if is_cofold else None,
-                "cross_engine_score": (
-                    _opt_float(rec, "cross_engine_score") if is_cofold else None
-                ),
-                "selected_lig_iptm": (_opt_float(rec, "selected_lig_iptm") if is_cofold else None),
-                "selected_cal_conf": (_opt_float(rec, "selected_cal_conf") if is_cofold else None),
-                "winner_frac_prot_agree_15A": (
-                    _opt_float(rec, "winner_frac_prot_agree_15A") if is_cofold else None
-                ),
-                "winner_frac_of3_agree_15A": (
-                    _opt_float(rec, "winner_frac_of3_agree_15A") if is_cofold else None
-                ),
-                "d_medoid_prot_of3_A": (
-                    _opt_float(diag, "d_medoid_prot_of3_A") if is_cofold else None
-                ),
-                "prot_intra_disp_A": (_opt_float(diag, "prot_intra_disp_A") if is_cofold else None),
-                "a5_loaded": bool(rec.get("a5_loaded", False)),
-                "chiral_rebuilt_winner": bool(rec.get("chiral_rebuilt_winner", False)),
-                "n_poses_chiral_rebuilt": int(rec.get("n_poses_chiral_rebuilt", 0)),
-                "pass_pb27": bool(verify.get("pb_pass", False)),
-                "was_surgically_patched": patch is not None,
-                "surgical_patch_rule": str(patch["rule"]) if patch is not None else "none",
-            }
+        tid, diag, verify = str(rec["target_id"]), rec.get("diag") or {}, rec.get("verify") or {}
+        patch, sel_rank, sel_engine = (
+            patches.get(tid),
+            rec.get("selected_rank"),
+            str(rec.get("selected_engine", "")),
         )
+        is_cofold = sel_engine != "track1_physics"
+        row: dict[str, Any] = {
+            "target_id": tid,
+            "unlocked": bool(rec.get("unlocked", False)),
+            "selected_engine": sel_engine,
+            "selected_rank": int(sel_rank) if (is_cofold and sel_rank is not None) else None,
+            "receptor_id": str(rec.get("receptor_id", "")),
+            "predicted_quadrant": str(rec.get("predicted_quadrant", "")),
+            **{k: (_opt_float(rec, k) if is_cofold else None) for k in _COFOLD_REC_FLOATS},
+            **{k: (_opt_float(diag, k) if is_cofold else None) for k in _COFOLD_DIAG_FLOATS},
+            "a5_loaded": bool(rec.get("a5_loaded", False)),
+            "chiral_rebuilt_winner": bool(rec.get("chiral_rebuilt_winner", False)),
+            "n_poses_chiral_rebuilt": int(rec.get("n_poses_chiral_rebuilt", 0)),
+            "pass_pb27": bool(verify.get("pb_pass", False)),
+            "was_surgically_patched": patch is not None,
+            "surgical_patch_rule": str(patch["rule"]) if patch is not None else "none",
+        }
+        rows.append(row)
     return pl.DataFrame(rows)
 
 
@@ -261,6 +270,22 @@ def _assemble_master_per_target(
         & (pl.col("p_ens_loso").fill_null(1.0) <= 0.15)
         & pl.col("GNINA_DISAGREE_FLAG").fill_null(False)
     )
+    pi_exprs: list[pl.Expr] = []
+    for pfx, obs, pred in (
+        ("bisy", "bisy_rmsd_a", "BiSyRMSD"),
+        ("pli", "lddt_pli", "lDDT_PLI"),
+        ("lp", "lddt_lp", "lDDT_LP"),
+    ):
+        err = pl.col(obs) - pl.col(f"{pred}_hat")
+        lo_c, hi_c = pl.col(f"{pred}_lo90"), pl.col(f"{pred}_hi90")
+        pi_exprs.extend(
+            [
+                err.alias(f"{pfx}_err"),
+                err.abs().alias(f"{pfx}_abs_err"),
+                ((pl.col(obs) >= lo_c) & (pl.col(obs) <= hi_c)).alias(f"{pfx}_in_pi90"),
+                (hi_c - lo_c).alias(f"{pfx}_pi90_width"),
+            ]
+        )
     enriched = joined.with_columns(
         pass_bisy_1p5.alias("pass_bisy_1p5"),
         pass_bisy_2p0.alias("pass_bisy_2p0"),
@@ -269,31 +294,11 @@ def _assemble_master_per_target(
         (~pass_off).alias("fail_official"),
         pass_tri.alias("pass_triage_2p0"),
         (~pass_tri).alias("fail_triage_2p0"),
-        (pl.col("bisy_rmsd_a") - pl.col("BiSyRMSD_hat")).alias("bisy_err"),
-        (pl.col("bisy_rmsd_a") - pl.col("BiSyRMSD_hat")).abs().alias("bisy_abs_err"),
+        *pi_exprs,
         ((pl.col("bisy_rmsd_a") + 1.0).log() - (pl.col("BiSyRMSD_hat") + 1.0).log()).alias(
             "bisy_log1p_err"
         ),
-        (
-            (pl.col("bisy_rmsd_a") >= pl.col("BiSyRMSD_lo90"))
-            & (pl.col("bisy_rmsd_a") <= pl.col("BiSyRMSD_hi90"))
-        ).alias("bisy_in_pi90"),
-        (pl.col("BiSyRMSD_hi90") - pl.col("BiSyRMSD_lo90")).alias("bisy_pi90_width"),
         (pl.col("BiSyRMSD_hat") > pl.col("BiSyRMSD_hi90")).alias("bisy_pi_anomaly_hat_gt_hi90"),
-        (pl.col("lddt_pli") - pl.col("lDDT_PLI_hat")).alias("pli_err"),
-        (pl.col("lddt_pli") - pl.col("lDDT_PLI_hat")).abs().alias("pli_abs_err"),
-        (
-            (pl.col("lddt_pli") >= pl.col("lDDT_PLI_lo90"))
-            & (pl.col("lddt_pli") <= pl.col("lDDT_PLI_hi90"))
-        ).alias("pli_in_pi90"),
-        (pl.col("lDDT_PLI_hi90") - pl.col("lDDT_PLI_lo90")).alias("pli_pi90_width"),
-        (pl.col("lddt_lp") - pl.col("lDDT_LP_hat")).alias("lp_err"),
-        (pl.col("lddt_lp") - pl.col("lDDT_LP_hat")).abs().alias("lp_abs_err"),
-        (
-            (pl.col("lddt_lp") >= pl.col("lDDT_LP_lo90"))
-            & (pl.col("lddt_lp") <= pl.col("lDDT_LP_hi90"))
-        ).alias("lp_in_pi90"),
-        (pl.col("lDDT_LP_hi90") - pl.col("lDDT_LP_lo90")).alias("lp_pi90_width"),
         blindspot.alias("shared_cofold_blindspot_flag"),
         (pl.col("sub_quadrant") == pl.col("exp_quadrant")).alias("sub_matches_exp_quadrant"),
         (pl.col("sub_tyr161_state") == pl.col("exp_tyr161_state")).alias("sub_matches_exp_tyr161"),
@@ -309,7 +314,7 @@ def _assemble_master_per_target(
 
 
 def run_postmortem_analysis(config: PostmortemConfig) -> dict[str, Any]:
-    """Execute the full post-mortem analysis and write all 6 Parquets plus summary JSON.
+    """Execute the full post-mortem analysis and write all 7 Parquets plus summary JSON.
 
     Args:
         config: Paths and deterministic resampling settings for post-mortem execution.

@@ -77,7 +77,6 @@ rule extract_gnina_vina_loso_diagnostics:
     """
     input:
         submission_zip=config["anchors"]["submission_zip"],
-        track1_physics_zip=config["anchors"]["track1_physics_zip"],
         submission_tel="results/releases/submission.telemetry.json",
         verify_ok="logs/09_verification_passed.ok",
         cofold_ok="logs/07_cofold_chunks_verified.ok",
@@ -115,7 +114,6 @@ rule extract_gnina_vina_loso_diagnostics:
             --ref-7h2o-pdb {input.ref_7h2o} \
             --sym-wall-pdb {input.sym_wall} \
             --submission-zip {input.submission_zip} \
-            --track1-physics-zip {input.track1_physics_zip} \
             --submission-telemetry {input.submission_tel} \
             --blind-triage-csv {input.blind_triage} \
             --ligand-prep-csv {input.ligand_prep} \
@@ -166,7 +164,6 @@ rule run_prospective_risk_triage_audit:
             --ref-7h2o-pdb {input.ref_7h2o} \
             --sym-wall-pdb {input.sym_wall} \
             --submission-zip {input.submission_zip} \
-            --track1-physics-zip {input.track1_physics_zip} \
             --submission-telemetry {input.submission_tel} \
             --blind-triage-csv {input.blind_triage} \
             --ligand-prep-csv {input.ligand_prep} \
@@ -186,6 +183,7 @@ rule run_postmortem_analysis:
     input:
         submission_zip=config["anchors"]["submission_zip"],
         track1_physics_zip=config["anchors"]["track1_physics_zip"],
+        track1_physics_pb27_json="results/audit/track1_physics_trunk_posebusters.json",
         submission_tel="results/releases/submission.telemetry.json",
         risk_triage_csv="results/audit/blind400_prospective_risk_triage.csv",
         risk_manifest_json="results/audit/blind400_prospective_risk_manifest.json",
@@ -226,6 +224,7 @@ rule run_postmortem_analysis:
             --leaderboard-csv "{params.leaderboard_csv}" \
             --submission-zip {input.submission_zip} \
             --track1-physics-zip {input.track1_physics_zip} \
+            --track1-physics-pb27-json {input.track1_physics_pb27_json} \
             --submission-telemetry {input.submission_tel} \
             --risk-triage-csv {input.risk_triage_csv} \
             --risk-manifest-json {input.risk_manifest_json} \

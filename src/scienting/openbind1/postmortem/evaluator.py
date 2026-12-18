@@ -17,6 +17,10 @@ from numpy.typing import NDArray
 from rdkit import Chem, RDLogger
 
 from scienting.openbind1 import scoring
+from scienting.openbind1._resonance_core import (
+    DEFAULT_MAX_AUTOMORPHISM_MATCHES,
+    _resonance_symmetrize_mol,
+)
 from scienting.openbind1.pocket_prior.featurizer import measure_receptor_quadrant
 from scienting.openbind1.postmortem import types as pm_types
 from scienting.openbind1.postmortem.types import PostmortemError, TargetEvalRecord
@@ -30,25 +34,32 @@ _Block = tuple[FloatArray, BoolArray, FloatArray | None, BoolArray | None, Float
 _WORKER_REF_7H2O: sa_align.ReferenceFrame7H2O | None = None
 
 
-def _nonchiral_matches(query: Chem.Mol, target: Chem.Mol) -> tuple[tuple[int, ...], ...]:
-    """Return non-chiral graph matches of ``query`` onto ``target``."""
-    if raw := target.GetSubstructMatches(query, uniquify=False, useChirality=False):
-        return tuple(tuple(int(i) for i in m) for m in raw)
-    try:
-        q_n = scoring._neutralize_protonation_heavy(query)
-        t_n = scoring._neutralize_protonation_heavy(target)
-        return tuple(
-            tuple(int(i) for i in m)
-            for m in t_n.GetSubstructMatches(q_n, uniquify=False, useChirality=False)
-        )
-    except (ValueError, RuntimeError):
-        return ()
+def _nonchiral_matches(
+    query: Chem.Mol, target: Chem.Mol, *, max_matches: int = DEFAULT_MAX_AUTOMORPHISM_MATCHES
+) -> tuple[tuple[int, ...], ...]:
+    """Return resonance-symmetrized non-chiral graph matches of ``query`` onto ``target``."""
+    for neutralize in (False, True):
+        try:
+            q_m = scoring._neutralize_protonation_heavy(query) if neutralize else query
+            t_m = scoring._neutralize_protonation_heavy(target) if neutralize else target
+            q_s, t_s = _resonance_symmetrize_mol(q_m), _resonance_symmetrize_mol(t_m)
+        except (ValueError, RuntimeError):
+            return ()
+        if q_s.GetNumAtoms() != t_s.GetNumAtoms():
+            return ()
+        if raw := t_s.GetSubstructMatches(
+            q_s, uniquify=False, useChirality=False, maxMatches=max_matches
+        ):
+            if len(raw) >= max_matches:
+                raise PostmortemError(f"Non-chiral automorphism count hit ceiling ({max_matches})")
+            return tuple(tuple(int(i) for i in m) for m in raw)
+    return ()
 
 
 def _classify_stereo(
-    inp_mol: Chem.Mol, ref_h: Chem.Mol, pred_h: Chem.Mol, chiral_m: tuple[tuple[int, ...], ...]
+    inp_mol: Chem.Mol, ref_h: Chem.Mol, pred_h: Chem.Mol, inp_vs_ref: tuple[tuple[int, ...], ...]
 ) -> tuple[bool, str, str, str, str]:
-    """Compare input, predicted, and crystal CIP centers and classify stereochemical mismatch."""
+    """Compare input, predicted, and crystal CIP centers independently of prediction parity."""
     find_c: Any = Chem.FindMolChiralCenters
     inp_c: list[tuple[int, str]] = list(find_c(inp_mol, includeUnassigned=False))
     pred_c: list[tuple[int, str]] = list(find_c(pred_h, includeUnassigned=False))
@@ -56,7 +67,7 @@ def _classify_stereo(
     inp_s, pred_s, ref_s = (
         ";".join(f"{i}:{lb}" for i, lb in sorted(cs)) for cs in (inp_c, pred_c, ref_c)
     )
-    if chiral_m:
+    if inp_vs_ref:
         return True, "none", inp_s, pred_s, ref_s
     if not inp_c:
         return False, "cis_trans_ring_inversion", inp_s, pred_s, ref_s
@@ -214,21 +225,7 @@ def evaluate_target_complex(
     pred_pdb_text: str,
     ref_7h2o: sa_align.ReferenceFrame7H2O,
 ) -> TargetEvalRecord:
-    """Evaluate one predicted complex against its unblinded crystal structure.
-
-    Args:
-        target_id: Challenge target identifier.
-        smiles: Blinded input ligand SMILES string.
-        ref_pdb_text: Unblinded reference crystal PDB text.
-        pred_pdb_text: Submitted predicted complex PDB text.
-        ref_7h2o: Preloaded canonical ``7H2O`` reference frame.
-
-    Returns:
-        Frozen ``TargetEvalRecord`` with accuracy, stereo parity, and error decomposition.
-
-    Raises:
-        PostmortemError: If parsing, ligand extraction, matching, or alignment fails.
-    """
+    """Evaluate one predicted complex against its unblinded crystal structure."""
     rdlogger: Any = RDLogger
     rdlogger.DisableLog("rdApp.warning")
     try:
@@ -267,23 +264,42 @@ def evaluate_target_complex(
     pred_lig = pred_raw @ r_tr.T + t_tr
     chiral_m = scoring._get_chiral_symmetry_matches(ref_mol, pred_mol)
     nonchiral_m = _nonchiral_matches(ref_mol, pred_mol)
-    active_m = chiral_m or nonchiral_m
-    if not active_m:
+    inp_vs_ref = scoring._get_chiral_symmetry_matches(input_mol, ref_mol)
+    inp_vs_pred = scoring._get_chiral_symmetry_matches(input_mol, pred_mol)
+    if not (chiral_m or nonchiral_m):
         raise PostmortemError(f"Zero ligand graph matches for {target_id}")
-    bisy_v, pli_v, best_m = _score_matches(
-        ref_clean, ref_lig, pred_lig, tr, aligned_pairs, active_m
-    )
-    used_fb = not bool(chiral_m)
-    bisy_c, pli_c = (pm_types.CHIRAL_FALLBACK_PENALTY_RMSD_A, 0.0) if used_fb else (bisy_v, pli_v)
+    used_fb = (not bool(chiral_m)) and (not bool(inp_vs_ref)) and bool(inp_vs_pred)
+    if chiral_m:
+        bisy_v, pli_v, best_m = _score_matches(
+            ref_clean, ref_lig, pred_lig, tr, aligned_pairs, chiral_m
+        )
+        bisy_c, pli_c = bisy_v, pli_v
+    elif used_fb:
+        bisy_v, pli_v, best_m = _score_matches(
+            ref_clean, ref_lig, pred_lig, tr, aligned_pairs, nonchiral_m
+        )
+        bisy_c, pli_c = pm_types.CHIRAL_FALLBACK_PENALTY_RMSD_A, 0.0
+    else:
+        best_m = min(nonchiral_m, key=lambda m: float(np.sum((pred_lig[list(m)] - ref_lig) ** 2)))
+        bisy_v = bisy_c = pm_types.CHIRAL_FALLBACK_PENALTY_RMSD_A
+        pli_v = pli_c = 0.0
     lddt_lp = float(
         scoring.compute_lddt_lp(ref_clean, pred_clean, ref_mol=ref_mol, pred_mol=pred_mol)
     )
-    ok_st, mm_type, inp_c, pred_c, ref_c = _classify_stereo(input_mol, ref_mol, pred_mol, chiral_m)
+    ok_st, mm_type, inp_c, pred_c, ref_c = _classify_stereo(
+        input_mol, ref_mol, pred_mol, inp_vs_ref
+    )
 
     mapped = pred_lig[list(best_m)]
-    c_shift = float(np.linalg.norm(np.mean(mapped, axis=0) - np.mean(ref_lig, axis=0)))
-    int_rmsd = sa_geom.kabsch_superpose(mapped, ref_lig)[2] if ref_lig.shape[0] >= 3 else 0.0
-    rot_comp = math.sqrt(max(0.0, bisy_v * bisy_v - c_shift * c_shift))
+    c_p, c_q = np.mean(mapped, axis=0), np.mean(ref_lig, axis=0)
+    c_shift = float(np.linalg.norm(c_p - c_q))
+    if ref_lig.shape[0] >= 3:
+        r_lig, _, int_rmsd = sa_geom.kabsch_superpose(mapped, ref_lig)
+        p_cent = mapped - c_p
+        rot_comp = float(np.sqrt(np.mean(np.sum((p_cent @ r_lig.T - p_cent) ** 2, axis=1))))
+    else:
+        int_rmsd = 0.0
+        rot_comp = float(np.sqrt(np.mean(np.sum(((mapped - c_p) - (ref_lig - c_q)) ** 2, axis=1))))
     p_ca, p_hv, tyr_e, asp_e, lp_ca = _compute_pocket_errors(
         ref_clean, ref_lig, r_tr, t_tr, aligned_pairs, ref_7h2o, target_id
     )
@@ -350,21 +366,7 @@ def evaluate_all_targets(
     ref_7h2o_pdb: Path,
     workers: int = 8,
 ) -> list[TargetEvalRecord]:
-    """Evaluate all targets in ``target_smiles`` against unblinded crystals and submission zip.
-
-    Args:
-        target_smiles: Mapping ``target_id -> blinded_smiles``.
-        unblinded_dir: Directory containing ``<target_id>.pdb`` reference crystals.
-        submission_zip: Zip archive containing ``<target_id>.pdb`` predicted complexes.
-        ref_7h2o_pdb: Path to canonical ``7H2O`` reference receptor PDB.
-        workers: Number of worker processes (``<= 1`` runs sequentially in-process).
-
-    Returns:
-        List of ``TargetEvalRecord`` sorted deterministically by ``target_id``.
-
-    Raises:
-        PostmortemError: If inputs are missing or any target evaluation fails.
-    """
+    """Evaluate all targets in ``target_smiles`` against unblinded crystals and submission zip."""
     if not unblinded_dir.is_dir() or not submission_zip.is_file() or not ref_7h2o_pdb.is_file():
         raise PostmortemError("Required evaluation input path missing")
     tasks: list[tuple[str, str, str, str]] = []
