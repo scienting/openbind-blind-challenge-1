@@ -1,6 +1,6 @@
 # Stage 01–10 Pipeline Checkpoints
 
-Master ledger of all `474` checkpoints across Stages `01`–`10` in the OpenBind Blind Challenge 1 workflow.
+Master ledger of all `479` checkpoints across Stages `01`–`10` in the OpenBind Blind Challenge 1 workflow.
 It mirrors [`results/audit/checkpoint_manifest.json`](results/audit/checkpoint_manifest.json), built and verified offline by [`scripts/build_checkpoint_manifest.py`](scripts/build_checkpoint_manifest.py).
 Browse directory layouts in [`data/README.md`](data/README.md) and [`results/README.md`](results/README.md); find execution commands in [`WALKTHROUGH.md`](WALKTHROUGH.md) and stage guides under [`stages/`](stages/README.md).
 
@@ -10,10 +10,10 @@ Every entry in [`results/audit/checkpoint_manifest.json`](results/audit/checkpoi
 
 | Storage Class | Entries | Total Bytes | Footprint | Tracking & Verification |
 |---|---:|---:|---|---|
-| `git_tracked` | `444` | `39,587,264` | `39.59 MB` (`37.75 MiB`) | Committed under `data/` and `results/`; SHA-256 and byte sizes verified on disk. |
+| `git_tracked` | `449` | `41,466,131` | `41.47 MB` (`39.55 MiB`) | Committed under `data/` and `results/`; SHA-256 and byte sizes verified on disk. |
 | `release_asset` | `7` | `268,714,235` | `268.71 MB` (`256.27 MiB`) | Large external `.zip`/`.tar.gz` archives on GitHub Releases; pinned by 64-hex SHA-256 and bytes. |
 | `generated_on_demand` | `23` | — | Regenerated or supplied locally | `mode=full_gpu` raw exports, full receptor/soak mirrors, Mol\* scenes, replay intermediates, and externally supplied gitignored post-mortem inputs (`sha256: null`). |
-| **Total** | **`474`** | **`308,301,499`** | **`308.30 MB` (`294.02 MiB`)** | Verified offline by `pixi run -e dev python scripts/build_checkpoint_manifest.py --check`. |
+| **Total** | **`479`** | **`310,180,366`** | **`310.18 MB` (`295.81 MiB`)** | Verified offline by `pixi run -e dev python scripts/build_checkpoint_manifest.py --check`. |
 
 The `git_tracked` set covers 100% of Git-tracked files under `data/` and `results/` except `.gitkeep` placeholders, Markdown guides (`*.md`), and `results/audit/checkpoint_manifest.json` itself.
 
@@ -30,7 +30,7 @@ The `git_tracked` set covers 100% of Git-tracked files under `data/` and `result
 | [**07**](#stage-07--dual-engine-co-folding-and-a5-fragment-merges) | [`07_cofolding.smk`](workflow/rules/07_cofolding.smk) | [`07`](stages/07_cofolding/README.md) | `146` | `138` | `6` | `2` | `6` co-fold chunk tarballs (`5,560` CIFs) & manifests, `81` `A5` SDFs, Batch-0 validation |
 | [**08**](#stage-08--core-v22-consensus-selection-and-submission-assembly) | [`08_assembly.smk`](workflow/rules/08_assembly.smk) | [`08`](stages/08_assembly/README.md) | `6` | `3` | `1` | `2` | `submission.zip`, `submission.telemetry.json`, `base_assembly.telemetry.json`, `base_assembly.zip` |
 | [**09**](#stage-09--independent-certification-and-provenance-audits) | [`09_verification.smk`](workflow/rules/09_verification.smk) | [`09`](stages/09_verification/README.md) | `3` | `2` | `0` | `1` | `MODEL_PROVENANCE.json`, `submission_leaderboard.json`, verification sentinel |
-| [**10**](#stage-10-opt-in--falsification-and-receptor-state-prior-audits) | [`10_audits.smk`](workflow/rules/10_audits.smk) | [`10`](stages/10_audits/README.md) | `20` | `15` | `0` | `5` | `stage0_verdict.json`, `pocket_prior_summary.json`, `blind400_prospective_risk_triage.csv`, `track1_physics_trunk_posebusters.json`, `7` `postmortem_*.parquet` tables, `postmortem_summary.json` |
+| [**10**](#stage-10-opt-in--falsification-and-receptor-state-prior-audits) | [`10_audits.smk`](workflow/rules/10_audits.smk) | [`10`](stages/10_audits/README.md) | `25` | `20` | `0` | `5` | `stage0_verdict.json`, `pocket_prior_summary.json`, `blind400_prospective_risk_triage.csv`, `track1_physics_trunk_posebusters.json`, `cofold_pool_posebusters.json`, `11` `postmortem_*.parquet` tables, `postmortem_summary.json` |
 
 ## Companion Release Assets (`7` External Archives)
 
@@ -230,7 +230,7 @@ Under `inclusion_policy`, Git also tracks [`results/SUBMISSION_CERTIFICATION.md`
 
 ### Stage 10 (Opt-In) — Falsification and Receptor-State Prior Audits
 
-**Rules:** [`workflow/rules/10_audits.smk`](workflow/rules/10_audits.smk) · **Docs:** [`stages/10_audits/README.md`](stages/10_audits/README.md) · **Manifest Entries:** `20` (`15 git_tracked`, `5 generated_on_demand`)
+**Rules:** [`workflow/rules/10_audits.smk`](workflow/rules/10_audits.smk) · **Docs:** [`stages/10_audits/README.md`](stages/10_audits/README.md) · **Manifest Entries:** `25` (`20 git_tracked`, `5 generated_on_demand`)
 
 | Class | Rule | Path | SHA-256 (12) | Bytes | Description |
 |---|---|---|---:|---:|---|
@@ -241,6 +241,7 @@ Under `inclusion_policy`, Git also tracks [`results/SUBMISSION_CERTIFICATION.md`
 | `git_tracked` | `run_prospective_risk_triage_audit` | [`results/audit/blind400_prospective_risk_triage.csv`](results/audit/blind400_prospective_risk_triage.csv) | `4919c89eb835` | `156,741` | Pre-registered zero-leaderboard Blind-400 prospective failure-risk triage (`400` targets). |
 | `git_tracked` | `run_prospective_risk_triage_audit` | [`results/audit/blind400_prospective_risk_manifest.json`](results/audit/blind400_prospective_risk_manifest.json) | `1169991c727b` | `14,325` | Cryptographic pre-registration manifest for Blind-400 prospective risk triage (`0` leaderboard reads). |
 | `git_tracked` | `run_postmortem_analysis` | [`results/audit/track1_physics_trunk_posebusters.json`](results/audit/track1_physics_trunk_posebusters.json) | `5c8289a8dd13` | `51,987` | Coordinate-free PoseBusters `v0.6.5` (`redock`, `27` checks) `400/400` audit ledger for frozen `track1_physics_trunk.zip` (`S5`). |
+| `git_tracked` | `run_postmortem_analysis` | [`results/audit/cofold_pool_posebusters.json`](results/audit/cofold_pool_posebusters.json) | `68ae52b8fd07` | `1,274,546` | Coordinate-free PoseBusters `v0.6.5` (`redock`, `27` checks) `5,560`-pose audit ledger over all `278` unlocked dual-engine raw co-fold CIFs (`4,656/5,560` pass). |
 | `git_tracked` | `run_postmortem_analysis` | [`data/processed/postmortem_per_target.parquet`](data/processed/postmortem_per_target.parquet) | `85072aa69098` | `266,316` | Post-mortem `400`-target evaluation, error decomposition, stereo audit, risk/PI residuals, and failure taxonomy. |
 | `git_tracked` | `run_postmortem_analysis` | [`data/processed/postmortem_unblinded_crystals.parquet`](data/processed/postmortem_unblinded_crystals.parquet) | `c6151d9907e7` | `84,851` | Coordinate-free crystallographic metadata, symmetry-mate contacts, bridging waters, and `7H2O`-frame pocket plasticity (`400` crystals). |
 | `git_tracked` | `run_postmortem_analysis` | [`data/processed/postmortem_confidence_calibration.parquet`](data/processed/postmortem_confidence_calibration.parquet) | `8cc5e89b7b3f` | `29,946` | Discrimination, calibration, Brier/BSS, ECE, and Murcko-bootstrap CIs across thresholds (`1.5 Å` & `2.0 Å`), strata, and predictors. |
@@ -248,7 +249,11 @@ Under `inclusion_policy`, Git also tracks [`results/SUBMISSION_CERTIFICATION.md`
 | `git_tracked` | `run_postmortem_analysis` | [`data/processed/postmortem_stratified_breakdown.parquet`](data/processed/postmortem_stratified_breakdown.parquet) | `0977a5476312` | `16,598` | Multi-dimensional accuracy, geometry, and calibration breakdown across tracks, engines, policies, chemistry, and crystal confounders. |
 | `git_tracked` | `run_postmortem_analysis` | [`data/processed/postmortem_leaderboard.parquet`](data/processed/postmortem_leaderboard.parquet) | `22786853e50a` | `21,191` | Cleaned `56`-entry final Blind-400 leaderboard with explicit SE columns, continuous-metric ranks, and CLD equivalence. |
 | `git_tracked` | `run_postmortem_analysis` | [`data/processed/postmortem_physics_vs_cofold.parquet`](data/processed/postmortem_physics_vs_cofold.parquet) | `5776dd8803b2` | `135,957` | Paired `400`-target pure-physics (`S5`, `400/400` `PB-27` verified) vs. hybrid co-folding (`S10`) counterfactual table with pose-to-pose RMSD, induced-fit deltas, and 2×2 McNemar outcomes. |
-| `git_tracked` | `run_postmortem_analysis` | [`results/audit/postmortem_summary.json`](results/audit/postmortem_summary.json) | `4b805bd02595` | `131,010` | Post-mortem master audit ledger pinning cryptographic anchors (incl. unblinded corpus digest), official scorer parity, calibration, pocket-prior validation, `S5`-vs-`S10` counterfactual, and leaderboard summary. |
+| `git_tracked` | `run_postmortem_analysis` | [`data/processed/postmortem_cofold_pool_oracle.parquet`](data/processed/postmortem_cofold_pool_oracle.parquet) | `b49a235b264a` | `401,812` | Coordinate-free `5,560`-pose raw dual-engine co-fold pool OST-parity + `PB-27` table (`278` unlocked targets × `20` poses) supporting oracle ceilings, ranking baselines, and causal Stage-08 soak/chiral-rebuild audits. |
+| `git_tracked` | `run_postmortem_analysis` | [`data/processed/postmortem_surgical_patches.parquet`](data/processed/postmortem_surgical_patches.parquet) | `83349bb88d2e` | `10,632` | Exact before/after post-mortem evaluation of the `7` Stage-08 surgical refinements (`base_assembly.zip` + verified `base_assembly.telemetry.json` vs. `submission.zip`, `393/393` unchanged PDBs byte-identical). |
+| `git_tracked` | `run_postmortem_analysis` | [`data/processed/postmortem_a5_merges.parquet`](data/processed/postmortem_a5_merges.parquet) | `1f4c87b3aca5` | `19,558` | Post-mortem oracle evaluation of all `81` hygiene-passing `A5` two-fragment merge SDFs scored against unblinded crystals, `S5`, and `S10`. |
+| `git_tracked` | `run_postmortem_analysis` | [`data/processed/postmortem_interaction_recovery.parquet`](data/processed/postmortem_interaction_recovery.parquet) | `ead93b45ebee` | `88,775` | Native-frame 3D interaction, key ZIKV pharmacophore, and buried-SASA recovery table comparing `S5` and `S10` against all `400` unblinded crystals. |
+| `git_tracked` | `run_postmortem_analysis` | [`results/audit/postmortem_summary.json`](results/audit/postmortem_summary.json) | `86a0d94f3370` | `214,554` | Post-mortem master audit ledger pinning cryptographic anchors (incl. unblinded corpus, `PB-27` ledgers, `base_assembly.zip` + telemetry, and `6` co-fold tarballs), official parity, calibration, `S5`-vs-`S10`, pool oracle, `+7` patches, `A5` merges, interaction recovery, and leaderboard summary. |
 | `generated_on_demand` | `run_stage0_gate_audit` | `results/releases/S8.zip` | — | — | Optional Submission-8 baseline archive for Stage-10 `GATE-001` (unused in replay). |
 | `generated_on_demand` | `run_stage0_gate_audit` | `data/validation/unseen17/**` | — | — | Optional post-cutoff `unseen17` validation cache for Stage-10 `GATE-001`. |
 | `generated_on_demand` | `extract_gnina_vina_loso_diagnostics` | `results/audit/risk_triage_cache/**` | — | — | Intermediate post-hoc GNINA+Vina feature Parquets, JSONL resume caches, and `5,520`-CIF Track-2 LOSO cache. |
@@ -261,7 +266,7 @@ Run the offline checkpoint verifier anytime without containers or network access
 Pass `-F` (`--forceall`) when regenerating tracked Stage 02–05 or Stage 10 targets on a fresh clone so Snakemake does not skip existing files.
 
 ```bash
-# 1. Verify all 474 manifest entries (444 git_tracked digests/sizes, .gitignore hygiene, and 7 release_asset specs):
+# 1. Verify all 479 manifest entries (449 git_tracked digests/sizes, .gitignore hygiene, and 7 release_asset specs):
 pixi run -e dev python scripts/build_checkpoint_manifest.py --check
 
 # 2. Verify downloaded Stage-06 Track-1 trunk and Stage-07 6-chunk co-fold digests via Snakemake:

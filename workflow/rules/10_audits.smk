@@ -13,6 +13,20 @@ were strictly diagnostic and NEVER considered as candidate poses during submissi
 """
 
 
+import json
+from pathlib import Path
+
+
+def _a5_merge_sdfs(_wildcards=None) -> list[str]:
+    """Return all 81 tracked hygiene-passing A5 merge SDF paths from the frozen manifest."""
+    manifest = json.loads(
+        Path("results/poses/a5_merges_blind400/a5_merges_blind400_manifest.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    return sorted(str(e["sdf_path"]) for e in manifest["entries"] if e.get("sdf_path"))
+
+
 rule run_stage0_gate_audit:
     """Execute opt-in GATE-001 Stage-0 verification and emit results/audit/stage0_verdict.json."""
     input:
@@ -176,15 +190,18 @@ rule run_prospective_risk_triage_audit:
 rule run_postmortem_analysis:
     """Evaluate certified submission against local unblinded crystals and full leaderboard.
 
-    Strictly opt-in post-mortem audit: raw unblinded crystal and leaderboard paths are supplied
-    via ``params`` from ``config["opt_in_audits"]`` so gitignored files never enter static
-    ``mode="replay"`` inputs.
+    Strictly opt-in post-mortem audit: raw unblinded crystal, leaderboard, and companion
+    release-asset paths are supplied via ``params`` so gitignored files never enter static
+    ``mode="replay"`` inputs, while ``--require-release-assets`` enforces fail-closed
+    generation of all 11 declared post-mortem Parquet tables at execution time.
     """
     input:
         submission_zip=config["anchors"]["submission_zip"],
         track1_physics_zip=config["anchors"]["track1_physics_zip"],
         track1_physics_pb27_json="results/audit/track1_physics_trunk_posebusters.json",
+        cofold_pool_pb27_json="results/audit/cofold_pool_posebusters.json",
         submission_tel="results/releases/submission.telemetry.json",
+        base_assembly_tel="results/releases/base_assembly.telemetry.json",
         risk_triage_csv="results/audit/blind400_prospective_risk_triage.csv",
         risk_manifest_json="results/audit/blind400_prospective_risk_manifest.json",
         pocket_prior_parquet="results/audit/blind400_pocket_prior.parquet",
@@ -195,6 +212,12 @@ rule run_postmortem_analysis:
         protomer_pairs_json="data/triage/protomer_pairs_175.json",
         ring_nh_tautomers_json="data/triage/ring_nh_tautomers_blind400.json",
         a5_manifest_json="results/poses/a5_merges_blind400/a5_merges_blind400_manifest.json",
+        a5_merge_sdfs=_a5_merge_sdfs,
+        a5_medoid_receptors=expand(
+            "data/holo_library/receptors_154/{pdb}.pdb",
+            pdb=["7H1T", "7H26", "7H28", "7I9N", "7IA8"],
+        ),
+        cofold_sha256sums=config["anchors"]["cofold_sha256sums"],
         ref_7h2o_pdb="data/holo_library/ref_7h2o_canonical.pdb",
         submission_leaderboard_json="results/audit/submission_leaderboard.json",
     output:
@@ -205,6 +228,10 @@ rule run_postmortem_analysis:
         stratified_breakdown="data/processed/postmortem_stratified_breakdown.parquet",
         leaderboard="data/processed/postmortem_leaderboard.parquet",
         physics_vs_cofold="data/processed/postmortem_physics_vs_cofold.parquet",
+        cofold_pool_oracle="data/processed/postmortem_cofold_pool_oracle.parquet",
+        surgical_patches="data/processed/postmortem_surgical_patches.parquet",
+        a5_merges="data/processed/postmortem_a5_merges.parquet",
+        interaction_recovery="data/processed/postmortem_interaction_recovery.parquet",
         summary_json="results/audit/postmortem_summary.json",
     params:
         unblinded_dir=config.get("opt_in_audits", {}).get(
@@ -213,6 +240,9 @@ rule run_postmortem_analysis:
         leaderboard_csv=config.get("opt_in_audits", {}).get(
             "full_leaderboard_csv", "data/raw/structure_leaderboard_rpahli8m.csv"
         ),
+        cofold_chunks_dir="results/cofold_chunks",
+        base_assembly_zip=config["anchors"]["base_assembly_zip"],
+        receptors_154_dir="data/holo_library/receptors_154",
         processed_dir="data/processed",
     threads: CPU_WORKERS
     container:
@@ -225,7 +255,9 @@ rule run_postmortem_analysis:
             --submission-zip {input.submission_zip} \
             --track1-physics-zip {input.track1_physics_zip} \
             --track1-physics-pb27-json {input.track1_physics_pb27_json} \
+            --cofold-pool-pb27-json {input.cofold_pool_pb27_json} \
             --submission-telemetry {input.submission_tel} \
+            --base-assembly-telemetry {input.base_assembly_tel} \
             --risk-triage-csv {input.risk_triage_csv} \
             --risk-manifest-json {input.risk_manifest_json} \
             --pocket-prior-parquet {input.pocket_prior_parquet} \
@@ -236,9 +268,14 @@ rule run_postmortem_analysis:
             --protomer-pairs-json {input.protomer_pairs_json} \
             --ring-nh-tautomers-json {input.ring_nh_tautomers_json} \
             --a5-manifest-json {input.a5_manifest_json} \
+            --cofold-chunks-dir "{params.cofold_chunks_dir}" \
+            --cofold-sha256sums {input.cofold_sha256sums} \
+            --base-assembly-zip "{params.base_assembly_zip}" \
             --ref-7h2o-pdb {input.ref_7h2o_pdb} \
+            --receptors-154-dir "{params.receptors_154_dir}" \
             --submission-leaderboard-json {input.submission_leaderboard_json} \
             --processed-dir {params.processed_dir} \
             --out-summary-json {output.summary_json} \
+            --require-release-assets \
             --workers {threads}
         """

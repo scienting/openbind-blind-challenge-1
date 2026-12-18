@@ -549,12 +549,43 @@ EXACT_TRACKED_META: dict[str, tuple[str, str, str]] = {
         "Paired 400-target pure-physics (S5) vs. hybrid co-folding (S10) counterfactual table "
         "with direct pose-to-pose RMSD, induced-fit deltas, and 2x2 McNemar outcomes.",
     ),
+    "data/processed/postmortem_cofold_pool_oracle.parquet": (
+        "10",
+        "run_postmortem_analysis",
+        "Coordinate-free 5,560-pose raw dual-engine co-fold pool OST-parity evaluation table "
+        "(278 unlocked targets x 20 poses) supporting oracle ceilings and causal E2 soak audits.",
+    ),
+    "data/processed/postmortem_surgical_patches.parquet": (
+        "10",
+        "run_postmortem_analysis",
+        "Exact before/after post-mortem evaluation of the 7 Stage-08 surgical refinements "
+        "(base_assembly.zip vs. submission.zip with 393 unchanged byte-identical targets).",
+    ),
+    "data/processed/postmortem_a5_merges.parquet": (
+        "10",
+        "run_postmortem_analysis",
+        "Post-mortem oracle evaluation of all 81 hygiene-passing A5 two-fragment crystallographic "
+        "merge SDFs scored against unblinded crystals, S5, and S10.",
+    ),
+    "data/processed/postmortem_interaction_recovery.parquet": (
+        "10",
+        "run_postmortem_analysis",
+        "Native-frame 3D interaction, key ZIKV pharmacophore, and buried-SASA recovery table "
+        "comparing S5 and S10 against all 400 unblinded crystals.",
+    ),
     "results/audit/postmortem_summary.json": (
         "10",
         "run_postmortem_analysis",
         "Post-mortem master audit ledger pinning cryptographic anchors, official scorer parity, "
-        "confidence calibration, pocket-prior validation, S5-vs-S10 counterfactual, and "
-        "leaderboard summary.",
+        "confidence calibration, pocket-prior validation, S5-vs-S10 counterfactual, 5,560-pose "
+        "PB-27-certified co-fold pool oracle and causal E2 soak audit, exact +7 surgical-patch "
+        "audit, 81-SDF A5 merge oracle, native 3D interaction recovery, and leaderboard summary.",
+    ),
+    "results/audit/cofold_pool_posebusters.json": (
+        "10",
+        "run_postmortem_analysis",
+        "Coordinate-free PoseBusters v0.6.5 (redock, 27 non-RMSD checks) 5,560-pose audit ledger "
+        "over all 278 unlocked dual-engine raw co-fold CIFs.",
     ),
     "results/audit/track1_physics_trunk_posebusters.json": (
         "10",

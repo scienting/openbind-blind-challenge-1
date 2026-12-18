@@ -27,9 +27,12 @@ CHIRAL_FALLBACK_PENALTY_RMSD_A: float = 20.0
 # Canonical ZIKV NS2B-NS3 loop residue sequences (7H2O numbering).
 LOOP157_159_RESSEQS: tuple[int, ...] = (157, 158, 159)
 
-# Frozen Track-1 pure-physics trunk archive SHA-256 (pinned in config/workflow.yaml).
+# Frozen Track-1 pure-physics trunk and Stage-08 base assembly SHA-256 anchors.
 EXPECTED_TRACK1_PHYSICS_SHA256: str = (
     "a9272c59fc0bb54034c201cce89ab10164e9078b1df08ebd0445dbc923a2f16f"
+)
+EXPECTED_BASE_ASSEMBLY_SHA256: str = (
+    "2eeebd3e9144550c325564008370b1c067013c27962b3028dacce31f55ce3dd4"
 )
 
 # Deterministic resampling defaults for post-mortem statistical inference.
@@ -78,7 +81,9 @@ class PostmortemConfig:
     submission_zip: Path = Path("results/releases/submission.zip")
     track1_physics_zip: Path = Path("results/releases/track1_physics_trunk.zip")
     track1_physics_pb27_json: Path = Path("results/audit/track1_physics_trunk_posebusters.json")
+    cofold_pool_pb27_json: Path = Path("results/audit/cofold_pool_posebusters.json")
     submission_telemetry_json: Path = Path("results/releases/submission.telemetry.json")
+    base_assembly_telemetry_json: Path = Path("results/releases/base_assembly.telemetry.json")
     risk_triage_csv: Path = Path("results/audit/blind400_prospective_risk_triage.csv")
     risk_manifest_json: Path = Path("results/audit/blind400_prospective_risk_manifest.json")
     pocket_prior_parquet: Path = Path("results/audit/blind400_pocket_prior.parquet")
@@ -92,7 +97,12 @@ class PostmortemConfig:
         "results/poses/a5_merges_blind400/a5_merges_blind400_manifest.json"
     )
     ref_7h2o_pdb: Path = Path("data/holo_library/ref_7h2o_canonical.pdb")
+    receptors_154_dir: Path = Path("data/holo_library/receptors_154")
     submission_leaderboard_json: Path = Path("results/audit/submission_leaderboard.json")
+    cofold_chunks_dir: Path | None = Path("results/cofold_chunks")
+    cofold_sha256sums: Path = Path("results/cofold_chunks/SHA256SUMS.txt")
+    base_assembly_zip: Path | None = Path("results/releases/base_assembly.zip")
+    require_release_assets: bool = False
     processed_dir: Path = Path("data/processed")
     out_summary_json: Path = Path("results/audit/postmortem_summary.json")
     workers: int = 8

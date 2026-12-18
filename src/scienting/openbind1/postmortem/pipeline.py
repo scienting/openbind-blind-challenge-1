@@ -5,29 +5,36 @@
 from __future__ import annotations
 
 import dataclasses
-import hashlib
 import json
-from pathlib import Path
 from typing import Any
 
 import polars as pl
 
+from scienting.openbind1.postmortem.a5_merges import evaluate_a5_merges_oracle
 from scienting.openbind1.postmortem.calibration import (
     build_confidence_calibration_table,
     build_risk_coverage_table,
     build_stratified_breakdown_table,
     classify_failure_taxonomy,
 )
+from scienting.openbind1.postmortem.cofold_pool import evaluate_cofold_pool
+from scienting.openbind1.postmortem.cofold_pool_summary import summarize_cofold_pool_oracle
 from scienting.openbind1.postmortem.counterfactual import run_physics_vs_cofold_counterfactual
 from scienting.openbind1.postmortem.crystals import analyze_all_unblinded_crystals
 from scienting.openbind1.postmortem.evaluator import evaluate_all_targets
+from scienting.openbind1.postmortem.interactions_audit import run_interaction_recovery_audit
 from scienting.openbind1.postmortem.leaderboard import (
     load_and_analyze_leaderboard,
     verify_local_vs_official_parity,
 )
+from scienting.openbind1.postmortem.pipeline_loaders import (
+    extract_telemetry_df,
+    load_auxiliary_metadata,
+    verify_cryptographic_anchors,
+)
 from scienting.openbind1.postmortem.summary import build_postmortem_summary
+from scienting.openbind1.postmortem.surgical_patches import evaluate_surgical_patches_before_after
 from scienting.openbind1.postmortem.types import (
-    EXPECTED_TRACK1_PHYSICS_SHA256,
     OFFICIAL_BISY_MAX_A,
     OFFICIAL_LDDT_PLI_MIN,
     TRIAGE_BISY_MAX_A,
@@ -35,179 +42,6 @@ from scienting.openbind1.postmortem.types import (
     PostmortemConfig,
     PostmortemError,
 )
-
-
-def _sha256_file(path: Path) -> str:
-    """Compute streaming hex SHA-256 digest of a file."""
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def _unblinded_corpus_digest(unblinded_dir: Path) -> tuple[int, str]:
-    """Compute deterministic count and SHA-256 manifest digest over sorted unblinded PDBs."""
-    pdb_paths = sorted(unblinded_dir.glob("*.pdb"))
-    if not pdb_paths:
-        raise PostmortemError(f"No PDB files found in unblinded directory: {unblinded_dir}")
-    h = hashlib.sha256()
-    for p in pdb_paths:
-        h.update(f"{p.name}\t{_sha256_file(p)}\n".encode())
-    return len(pdb_paths), h.hexdigest()
-
-
-def _verify_cryptographic_anchors(
-    config: PostmortemConfig, sub_tel: dict[str, Any], risk_man: dict[str, Any]
-) -> dict[str, str]:
-    """Verify frozen archive, risk-triage CSV, PB-27 ledger, and unblinded corpus SHA-256s."""
-    sub_sha, exp_sub = _sha256_file(config.submission_zip), str(sub_tel.get("sha256", ""))
-    if sub_sha != exp_sub:
-        raise PostmortemError(f"submission.zip SHA-256 mismatch: {sub_sha} != {exp_sub}")
-    risk_sha = _sha256_file(config.risk_triage_csv)
-    exp_risk = str(risk_man.get("preregistered_csv_sha256", ""))
-    if risk_sha != exp_risk:
-        raise PostmortemError(f"risk_triage_csv SHA-256 mismatch: {risk_sha} != {exp_risk}")
-    t1_sha = _sha256_file(config.track1_physics_zip)
-    if t1_sha != EXPECTED_TRACK1_PHYSICS_SHA256:
-        msg = f"track1_physics_trunk.zip SHA-256 mismatch: {t1_sha}"
-        raise PostmortemError(msg)
-    if not config.track1_physics_pb27_json.is_file():
-        raise PostmortemError(f"Missing S5 PB-27 ledger: {config.track1_physics_pb27_json}")
-    t1_pb_doc = json.loads(config.track1_physics_pb27_json.read_text(encoding="utf-8"))
-    if str(t1_pb_doc.get("archive_sha256", "")) != t1_sha:
-        raise PostmortemError("S5 PB-27 ledger archive_sha256 does not match track1_physics_zip")
-    n_crys, crys_corpus_sha = _unblinded_corpus_digest(config.unblinded_dir)
-    return {
-        "submission_zip_sha256": sub_sha,
-        "track1_physics_zip_sha256": t1_sha,
-        "track1_physics_pb27_json_sha256": _sha256_file(config.track1_physics_pb27_json),
-        "risk_triage_csv_sha256": risk_sha,
-        "leaderboard_csv_sha256": _sha256_file(config.leaderboard_csv),
-        "unblinded_crystals_count": str(n_crys),
-        "unblinded_crystals_corpus_sha256": crys_corpus_sha,
-    }
-
-
-def _opt_float(mapping: dict[str, Any], key: str) -> float | None:
-    """Return float(mapping[key]) when present and non-null, else None."""
-    val = mapping.get(key)
-    return float(val) if val is not None else None
-
-
-_COFOLD_REC_FLOATS: tuple[str, ...] = (
-    "consensus_score",
-    "core_score",
-    "cross_engine_score",
-    "selected_lig_iptm",
-    "selected_cal_conf",
-    "winner_frac_prot_agree_15A",
-    "winner_frac_of3_agree_15A",
-)
-_COFOLD_DIAG_FLOATS: tuple[str, ...] = ("d_medoid_prot_of3_A", "prot_intra_disp_A")
-
-
-def _extract_telemetry_df(sub_tel: dict[str, Any]) -> pl.DataFrame:
-    """Flatten submission.telemetry.json per-target and surgical patch records into Polars."""
-    patches: dict[str, dict[str, Any]] = dict(sub_tel.get("surgical_patches") or {})
-    rows: list[dict[str, Any]] = []
-    for rec in sub_tel["per_target"]:
-        tid, diag, verify = str(rec["target_id"]), rec.get("diag") or {}, rec.get("verify") or {}
-        patch, sel_rank, sel_engine = (
-            patches.get(tid),
-            rec.get("selected_rank"),
-            str(rec.get("selected_engine", "")),
-        )
-        is_cofold = sel_engine != "track1_physics"
-        row: dict[str, Any] = {
-            "target_id": tid,
-            "unlocked": bool(rec.get("unlocked", False)),
-            "selected_engine": sel_engine,
-            "selected_rank": int(sel_rank) if (is_cofold and sel_rank is not None) else None,
-            "receptor_id": str(rec.get("receptor_id", "")),
-            "predicted_quadrant": str(rec.get("predicted_quadrant", "")),
-            **{k: (_opt_float(rec, k) if is_cofold else None) for k in _COFOLD_REC_FLOATS},
-            **{k: (_opt_float(diag, k) if is_cofold else None) for k in _COFOLD_DIAG_FLOATS},
-            "a5_loaded": bool(rec.get("a5_loaded", False)),
-            "chiral_rebuilt_winner": bool(rec.get("chiral_rebuilt_winner", False)),
-            "n_poses_chiral_rebuilt": int(rec.get("n_poses_chiral_rebuilt", 0)),
-            "pass_pb27": bool(verify.get("pb_pass", False)),
-            "was_surgically_patched": patch is not None,
-            "surgical_patch_rule": str(patch["rule"]) if patch is not None else "none",
-        }
-        rows.append(row)
-    return pl.DataFrame(rows)
-
-
-def _load_auxiliary_metadata(config: PostmortemConfig) -> pl.DataFrame:
-    """Join Blind-400 triage, physicochemical, prep, protomer, tautomer, and A5 metadata."""
-    triage_df = pl.read_csv(config.blind_triage_csv).select(
-        [pl.col("molecule_name").alias("target_id"), "tier_v2", "murcko_scaffold"]
-    )
-    phys_df = pl.read_parquet(config.blind_physicochem_parquet).select(
-        [
-            pl.col("molecule_name").alias("target_id"),
-            "heavy_atoms",
-            "molecular_weight_da",
-            "clogp",
-            "tpsa_a2",
-            "rotatable_bonds",
-            "qed",
-            "formal_charge_input",
-            "formal_charge_ph48",
-            "charge_changed_at_ph48",
-            "defined_stereo_centers",
-            "undefined_stereo_centers",
-        ]
-    )
-    prep_df = (
-        pl.read_csv(config.ligand_prep_csv)
-        .filter(pl.col("dataset") == "blind400")
-        .select(
-            [
-                pl.col("ligand_id").alias("target_id"),
-                "is_fragment",
-                "needs_dual_protomer_tracking",
-            ]
-        )
-    )
-    prior_df = pl.read_parquet(config.pocket_prior_parquet).select(
-        [
-            pl.col("molecule_name").alias("target_id"),
-            pl.col("modal_quadrant").alias("prior_modal_quadrant"),
-            "p_compact_t",
-            "p_expanded_t",
-            "p_compact_gminus",
-            "p_expanded_gminus",
-            "p_tyr161_expanded",
-            "p_asp129_gminus",
-            "shannon_entropy_bits",
-            "effective_neighbor_count",
-            "nearest_holo_entry_id",
-        ]
-    )
-    prot_json = json.loads(config.protomer_pairs_json.read_text(encoding="utf-8"))
-    prot_ids = set(prot_json.get("protomer_pairs", {}).keys())
-
-    taut_json = json.loads(config.ring_nh_tautomers_json.read_text(encoding="utf-8"))
-    taut_ids = set(taut_json.get("targets", {}).keys()) | set(
-        taut_json.get("deprot_protomer_state_targets", {}).keys()
-    )
-
-    a5_json = json.loads(config.a5_manifest_json.read_text(encoding="utf-8"))
-    a5_ids = set(a5_json.get("by_molecule", {}).keys())
-
-    flags_df = triage_df.select("target_id").with_columns(
-        pl.col("target_id").is_in(list(prot_ids)).alias("in_protomer_pairs_175"),
-        pl.col("target_id").is_in(list(taut_ids)).alias("has_ring_nh_tautomer"),
-        pl.col("target_id").is_in(list(a5_ids)).alias("is_a5_merge_candidate"),
-    )
-    return (
-        triage_df.join(phys_df, on="target_id", how="inner")
-        .join(prep_df, on="target_id", how="inner")
-        .join(prior_df, on="target_id", how="inner")
-        .join(flags_df, on="target_id", how="inner")
-    )
 
 
 def _assemble_master_per_target(
@@ -244,8 +78,7 @@ def _assemble_master_per_target(
         .join(aux_df, on="target_id", how="inner")
     )
     if joined.height != 400:
-        msg = f"Expected exactly 400 joined post-mortem targets, got {joined.height}"
-        raise PostmortemError(msg)
+        raise PostmortemError(f"Expected exactly 400 joined targets, got {joined.height}")
 
     pass_bisy_1p5 = pl.col("bisy_rmsd_a") < OFFICIAL_BISY_MAX_A
     pass_bisy_2p0 = pl.col("bisy_rmsd_a") < TRIAGE_BISY_MAX_A
@@ -253,7 +86,6 @@ def _assemble_master_per_target(
     pass_pli_tri = pl.col("lddt_pli") > TRIAGE_LDDT_PLI_MIN
     pass_off = pass_bisy_1p5 & pass_pli & pl.col("pass_pb27")
     pass_tri = pass_bisy_2p0 & pass_pli_tri
-
     prior_p_exp = (
         pl.when(pl.col("exp_quadrant") == "compact_t")
         .then(pl.col("p_compact_t"))
@@ -314,7 +146,7 @@ def _assemble_master_per_target(
 
 
 def run_postmortem_analysis(config: PostmortemConfig) -> dict[str, Any]:
-    """Execute the full post-mortem analysis and write all 7 Parquets plus summary JSON.
+    """Execute the full post-mortem analysis and write coordinate-free Parquets plus summary JSON.
 
     Args:
         config: Paths and deterministic resampling settings for post-mortem execution.
@@ -327,7 +159,7 @@ def run_postmortem_analysis(config: PostmortemConfig) -> dict[str, Any]:
     """
     sub_tel = json.loads(config.submission_telemetry_json.read_text(encoding="utf-8"))
     risk_man = json.loads(config.risk_manifest_json.read_text(encoding="utf-8"))
-    input_digests = _verify_cryptographic_anchors(config, sub_tel, risk_man)
+    input_digests: dict[str, Any] = verify_cryptographic_anchors(config, sub_tel, risk_man)
 
     triage_smiles_df = pl.read_csv(config.blind_triage_csv).select(["molecule_name", "smiles"])
     target_smiles = dict(
@@ -352,9 +184,9 @@ def run_postmortem_analysis(config: PostmortemConfig) -> dict[str, Any]:
     )
     eval_df = pl.DataFrame([dataclasses.asdict(r) for r in eval_records])
     crys_df = pl.DataFrame([dataclasses.asdict(r) for r in crys_records]).sort("target_id")
-    tel_df = _extract_telemetry_df(sub_tel)
+    tel_df = extract_telemetry_df(sub_tel)
     risk_df = pl.read_csv(config.risk_triage_csv)
-    aux_df = _load_auxiliary_metadata(config)
+    aux_df = load_auxiliary_metadata(config)
 
     df_per_target = _assemble_master_per_target(eval_df, crys_df, tel_df, risk_df, aux_df)
     df_lb, lb_summary = load_and_analyze_leaderboard(
@@ -362,7 +194,6 @@ def run_postmortem_analysis(config: PostmortemConfig) -> dict[str, Any]:
         submission_leaderboard_json=config.submission_leaderboard_json,
     )
     parity = verify_local_vs_official_parity(df_per_target=df_per_target, lb_summary=lb_summary)
-
     df_cal, cal_summary = build_confidence_calibration_table(
         df_per_target, n_boot=config.n_boot, n_perm=config.n_perm, seed=config.seed
     )
@@ -372,6 +203,71 @@ def run_postmortem_analysis(config: PostmortemConfig) -> dict[str, Any]:
         config=config, target_smiles=target_smiles, df_per_target=df_per_target, df_lb=df_lb
     )
 
+    # Unconditional Git-tracked audits: A5 81-merge oracle & native 3D interaction recovery.
+    df_a5, a5_summary = evaluate_a5_merges_oracle(
+        a5_manifest_json=config.a5_manifest_json,
+        receptors_154_dir=config.receptors_154_dir,
+        target_smiles=target_smiles,
+        unblinded_dir=config.unblinded_dir,
+        track1_physics_zip=config.track1_physics_zip,
+        submission_zip=config.submission_zip,
+        ref_7h2o_pdb=config.ref_7h2o_pdb,
+        df_per_target=df_per_target,
+        df_cf=df_cf,
+        workers=config.workers,
+    )
+    df_int, int_summary = run_interaction_recovery_audit(
+        target_ids=target_smiles.keys(),
+        unblinded_dir=config.unblinded_dir,
+        track1_physics_zip=config.track1_physics_zip,
+        submission_zip=config.submission_zip,
+        ref_7h2o_pdb=config.ref_7h2o_pdb,
+        df_per_target=df_per_target,
+        df_cf=df_cf,
+        workers=config.workers,
+    )
+
+    # Optional release-asset audits (strict when config.require_release_assets=True).
+    df_pool: pl.DataFrame | None = None
+    pool_summary: dict[str, Any] | None = None
+    pool_res = evaluate_cofold_pool(
+        cofold_chunks_dir=config.cofold_chunks_dir,
+        cofold_sha256sums=config.cofold_sha256sums,
+        cofold_pool_pb27_json=config.cofold_pool_pb27_json,
+        target_smiles=target_smiles,
+        sub_tel=sub_tel,
+        unblinded_dir=config.unblinded_dir,
+        submission_zip=config.submission_zip,
+        ref_7h2o_pdb=config.ref_7h2o_pdb,
+        workers=config.workers,
+        require=config.require_release_assets,
+    )
+    if pool_res is not None:
+        df_pool, pool_digests, pool_pb_sha = pool_res
+        input_digests["cofold_tarballs_sha256"] = pool_digests
+        input_digests["cofold_pool_pb27_json_sha256"] = pool_pb_sha
+        pool_summary = summarize_cofold_pool_oracle(
+            df_pool=df_pool, df_per_target=df_per_target, df_cf=df_cf
+        )
+
+    df_patches: pl.DataFrame | None = None
+    patches_summary: dict[str, Any] | None = None
+    patch_res = evaluate_surgical_patches_before_after(
+        base_assembly_zip=config.base_assembly_zip,
+        base_assembly_telemetry_json=config.base_assembly_telemetry_json,
+        submission_zip=config.submission_zip,
+        sub_tel=sub_tel,
+        target_smiles=target_smiles,
+        unblinded_dir=config.unblinded_dir,
+        ref_7h2o_pdb=config.ref_7h2o_pdb,
+        df_per_target=df_per_target,
+        require=config.require_release_assets,
+    )
+    if patch_res is not None:
+        df_patches, patches_summary, base_sha, base_tel_sha = patch_res
+        input_digests["base_assembly_zip_sha256"] = base_sha
+        input_digests["base_assembly_telemetry_json_sha256"] = base_tel_sha
+
     config.processed_dir.mkdir(parents=True, exist_ok=True)
     df_per_target.write_parquet(config.processed_dir / "postmortem_per_target.parquet")
     crys_df.write_parquet(config.processed_dir / "postmortem_unblinded_crystals.parquet")
@@ -380,6 +276,12 @@ def run_postmortem_analysis(config: PostmortemConfig) -> dict[str, Any]:
     df_strat.write_parquet(config.processed_dir / "postmortem_stratified_breakdown.parquet")
     df_lb.write_parquet(config.processed_dir / "postmortem_leaderboard.parquet")
     df_cf.write_parquet(config.processed_dir / "postmortem_physics_vs_cofold.parquet")
+    df_a5.write_parquet(config.processed_dir / "postmortem_a5_merges.parquet")
+    df_int.write_parquet(config.processed_dir / "postmortem_interaction_recovery.parquet")
+    if df_pool is not None:
+        df_pool.write_parquet(config.processed_dir / "postmortem_cofold_pool_oracle.parquet")
+    if df_patches is not None:
+        df_patches.write_parquet(config.processed_dir / "postmortem_surgical_patches.parquet")
 
     summary = build_postmortem_summary(
         input_digests=input_digests,
@@ -394,6 +296,14 @@ def run_postmortem_analysis(config: PostmortemConfig) -> dict[str, Any]:
         lb_summary=lb_summary,
         df_cf=df_cf,
         cf_summary=cf_summary,
+        df_pool=df_pool,
+        pool_summary=pool_summary,
+        df_patches=df_patches,
+        patches_summary=patches_summary,
+        df_a5=df_a5,
+        a5_summary=a5_summary,
+        df_int=df_int,
+        int_summary=int_summary,
     )
     config.out_summary_json.parent.mkdir(parents=True, exist_ok=True)
     config.out_summary_json.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")

@@ -142,9 +142,9 @@ def test_checkpoint_manifest_schema_and_sha256_integrity() -> None:
     summary = manifest["summary"]
     checkpoints = manifest["checkpoints"]
     assert isinstance(checkpoints, list)
-    assert summary["total_entries"] == len(checkpoints) == 474
+    assert summary["total_entries"] == len(checkpoints) == 479
     assert summary["counts_by_storage_class"] == {
-        "git_tracked": 444,
+        "git_tracked": 449,
         "release_asset": 7,
         "generated_on_demand": 23,
     }
@@ -536,12 +536,12 @@ def test_markdown_local_relative_link_integrity() -> None:
 def test_tracked_checkpoint_schema_contracts() -> None:
     """Validate required columns, keys, and row counts across canonical Stage 01-10 checkpoints."""
     # Stage 02: All 15 crystallographic processed Parquet tables exist and are non-empty,
-    # alongside the 7 Stage-10 post-mortem Parquet tables (22 total under data/processed/).
+    # alongside the 11 Stage-10 post-mortem Parquet tables (26 total under data/processed/).
     all_parquets = sorted((REPO_ROOT / "data" / "processed").glob("*.parquet"))
     stage02_parquets = [p for p in all_parquets if not p.name.startswith("postmortem_")]
     postmortem_parquets = [p for p in all_parquets if p.name.startswith("postmortem_")]
     assert len(stage02_parquets) == 15
-    assert len(postmortem_parquets) == 7
+    assert len(postmortem_parquets) == 11
     for pq_path in all_parquets:
         df_pq = pl.read_parquet(pq_path)
         assert len(df_pq) > 0, f"Empty processed parquet: {pq_path.name}"

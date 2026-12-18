@@ -25,14 +25,15 @@ Binary pose success requires `BiSyRMSD < 1.5 Å`, `lDDT-PLI > 0.80`, 27/27 PoseB
 | Metric | Final Certified Submission (`S10`, `results/releases/submission.zip`) |
 |---|---|
 | **Final Blind-400 Success Rate (Dec 18, 2026)** | **72.50% (290/400)** (1σ SE = 2.23 pp; 95% Wilson [67.93%, 76.65%]; Clopper-Pearson [67.84%, 76.82%]) |
-| **Final Blind-400 Standing** | **Rank 18/51 eligible teams** (18/56 with 5 baselines; **Tier 4**, tied at 72.50% with `Golden_Eagle` and `TIPR-AI`; Tier 1 winner `stardust` reached 83.25%, 333/400) |
-| **Implied Hidden-200 Success Rate** | **72.0% (144/200)** (Clopper-Pearson [65.23%, 78.10%]; -1.0 pp vs. live Public-200, narrower than the -1.9 pp field average across 56 entries) |
-| **Live Public-200 Success Rate (`S10`)** | **73.0% (146/200)** (Rank 17/97 live entries at close; 1σ SE = 3.14 pp; 95% Wilson [66.46%, 78.68%]) |
-| **Live Public-200 Pure-Physics Trunk (`S5`, 0 GPUs)** | **71.5% (143/200)** (Rank 21/93; +39.5 pp over Day-1 apo `S1` at 32.0%; +12.0 pp over live `OpenBind-0`) |
-| **Mean `BiSyRMSD` (Public-200)** | **1.5286 ± 0.1482 Å** (147/200 < 1.5 Å; tightened from 1.718 Å at `S5`) |
-| **Mean `lDDT-PLI` (Public-200)** | **0.8586 ± 0.0151** (0.85855 exact; 157/200 > 0.80; up from 0.8348 at `S5`) |
-| **Mean `LDDT-LP` (Public-200, auxiliary)** | **0.9803 ± 0.0015** (0.980288 exact; up from 0.9772 at `S5`; outside binary success) |
-| **[PoseBusters](https://github.com/maabuu/posebusters) (`redock`) & Stereo** | **200/200 live (400/400 offline; 0/400 CIP or *E*/*Z* inversions)** |
+| **Final Blind-400 Standing** | **Rank 18/51 eligible teams** (18/56 with 5 baselines; **Tier 4**, statistically tied `CLD = g,h,i,j` across ranks 9–25; Tier 1 winner `stardust` reached 83.25%, 333/400) |
+| **Pure-Physics Trunk (`S5`, All-400, 0 GPUs)** | **67.00% (268/400)** (Rank 25/56 excl. `scient.ing`; `400/400` PB-27 verified; `+6.75 pp` over `OpenBind-0`; `S10` adds **`+22` hits / `+5.50 pp`**, McNemar `p = 0.0054`, oracle `S5\|S10 = 308/400` at Rank 8/56) |
+| **Implied Hidden-200 Success Rate** | **72.0% (144/200)** (Clopper-Pearson [65.23%, 78.10%]; `+9.5 pp` / `+19` hits over `S5`'s `62.5%`, and `-1.0 pp` vs. live Public-200 vs. `-1.9 pp` field mean) |
+| **Live Public-200 Success Rate (`S10` vs. `S5`)** | **73.0% (146/200)** (Rank 17/97 live; `S5` pure physics hit 71.5% / 143/200, `+39.5 pp` over Day-1 apo `S1` at 32.0%) |
+| **Mean `BiSyRMSD` (All-400 / Public-200)** | **1.6013 ± 0.1079 Å** (`292/400 < 1.5 Å`; local paired `1.6033` vs. `S5` `1.8939 Å`, `-0.291 Å`; Public-200 `1.5286 Å`) |
+| **Mean `lDDT-PLI` (All-400 / Public-200)** | **0.8551 ± 0.0105** (`#14/56`; `314/400 > 0.80`; `+0.0405` vs. `S5` at `0.8146`; Public-200 `0.8586`) |
+| **Mean `LDDT-LP` (All-400 / Public-200, aux)** | **0.9800 ± 0.0011** (**`#5/56` overall**; `+0.0035` vs. `S5` at `0.9765`; Public-200 `0.9803`; outside binary success) |
+| **Prospective Risk Triage (`2.0 Å`, 0-LB)** | **AUROC 0.840** (95% Murcko CI [0.782, 0.887]; Track-1 **0.938**; Track-2 0.823; `BSS = 0.291`; `ECE = 0.075`) |
+| **[PoseBusters](https://github.com/maabuu/posebusters) (`redock`) & Stereo** | **400/400 offline (`S10` & `S5`) & 200/200 live (0/400 CIP or *E*/*Z* inversions)** |
 | **Archive SHA-256** | `730f804fb3f5...` (11,903,553 bytes) |
 
 Across all 400 compounds, `S10` (72.50%) beats every official organizer baseline by double digits; however, baseline training cutoffs and sampling budgets differ sharply.
@@ -105,9 +106,13 @@ Essentially, agreeing ligands ignore benign side-chain jitter (`[0.982, 1.000]` 
 Final Track-2 winners split 177 `Protenix-v1` and 99 `OpenBind-0` across Hybrid `(a)` raw co-fold (177), `(b1)` tethered `E2` `MMFF94s` soak (56), and `(b2)` clean quadrant medoids (26 raw and 17 soaked).
 Overall, 233/276 Track-2 targets (84.4%) retain induced-fit co-folded pockets, and all 73 soaked complexes run `E2` with `B:HIS51 = HID` in frozen replay.
 
-Direct comparison of `S10` against pure-physics `S5` clarifies what co-folding actually added.
-Adding Track 2 lifted live Public-200 composite hits only modestly (+1.5 pp net, 143 to 146/200, inside sampling noise).
-Continuous accuracy tightened across all three metrics: `BiSyRMSD` (1.718 to 1.529 Å), `lDDT-PLI` (0.8348 to 0.8586), and `LDDT-LP` (0.9772 to 0.9803).
+Direct unblinded evaluation of `S10` against frozen pure-physics `S5` ([`results/releases/track1_physics_trunk.zip`](results/releases/track1_physics_trunk.zip), `400/400` `PB-27` verified) clarifies what co-folding actually added across all 400 complexes.
+While live Public-200 showed only `+1.5 pp` (`143 -> 146/200`), unblinded Blind-400 reveals a statistically significant **`+22`-complex (`+5.50 pp`, Murcko-clustered 95% CI `[+2.15, +10.24] pp`)** lift (`268 -> 290/400`, `40` rescued vs. `18` regressed, exact McNemar `p = 0.0054`), with **`+19` of the `+22` net hits coming from the more novel Hidden-200 split (`62.5% -> 72.0%`, `+9.5 pp`)**.
+Continuous geometry and native 3D interaction recovery improved across the board: `BiSyRMSD` tightened from `1.894` to `1.603 Å`, `lDDT-PLI` rose from `0.8146` to `0.8551`, `LDDT-LP` rose from `0.9765` to `0.9800`, and typed 3D interaction fingerprint (`PLIF`) micro-F1 climbed from `0.780` to `0.816` (`Track-2` `B:Asp129` salt-bridge F1 `0.423 -> 0.636`, `B:Tyr161` π-stack recall `91.7% -> 99.2%`).
+Auditing all `5,560` raw Track-2 mmCIFs with full PoseBusters `v0.6.5` `PB-27` certification ([`results/audit/cofold_pool_posebusters.json`](results/audit/cofold_pool_posebusters.json), `4,656/5,560` pass) separates sampling from ranking and post-processing causality.
+Across the `276` Track-2 targets (`S10` `182/276`), `CORE v2.2` outperforms every single-feature selector (`+33` hits over PB-27-gated top-1 raw `lig_iptm`, `p = 5.6 × 10⁻⁶`; `+40` over calibrated `cal_conf`; `+52` over `ranking_score`), yet `41/94` Track-2 misses (`43.6%`) remain ranking failures inside a `216/276` official PB-27 (`218/276` geom+stereo; `227/276` geometry-only) 20-pose oracle ceiling (`322/400` PB-27 / `324/400` geom+stereo / `335/400` geometry-only combined with locked `S5`, and `336/400` PB-27 / `337/400` geom+stereo / `340/400` geometry-only `S5|20-pose`).
+Exact raw-CIF-to-shipped pairing (`248/276` winner CIFs pass raw `PB-27`) proves Stage-08 post-processing achieved `+17` symmetric official rescues with `0` regressions (`165 -> 182/276`, `p = 1.5 × 10⁻⁵`): chiral reconstruction rescued `14/19` rebuilt winners (`0` regressed, `p = 0.00012`), whereas `E2` vacuum `MMFF94s` soaking rescued `2` PB-27-failing non-rebuilt poses (`31 -> 33/68`, `p = 0.50`) while staying geometry-neutral (`0` rescued / `0` regressed on geometry+stereo alone, mean `ΔBiSyRMSD = +0.020 Å`), confirming selection bias rather than active soak damage.
+Finally, unblinded audits of two heuristic interventions validate Stage-10 conservatism: the `81` `A5` two-fragment merges hit `32/81` (`39.5%`) and rescued `0/81` `S10` misses, while Stage-08's `+7` surgical patches vs. `base_assembly.zip` (`292/400`) preserved all `3/3` Hygiene Rule `(a)/(b)` hits (`blind_challenge_372` improved `-0.423 Å`) but lost `-2` net hits on manual crystal-medoid overrides (`blind_challenge_067` and `354`).
 Across all 400 blinded ligands, 73.8% (295/400) of final `S10` poses remain within 1.5 Å of `S5`, rising to 86.2% (100/116, median 0.90 Å) on unlocked high-coverage leads.
 Genuine pose switches (> 2.0 Å, 76/276 Track-2 targets) concentrate sharply in fragments (71.4%) and novel leads (68.8%).
 Global 195-aa backbones stay crystallographic at 0.268 Å median RMSD; co-folding instead adapts `B:Tyr161` (100/276, 36.2%), `B:Asp129` (60/276, 21.7%), and the `B:Lys157–Gly159` β-hairpin (131/276 > 0.75 Å).
@@ -161,14 +166,14 @@ Each conceptual stage (01 through 10) maps one-to-one between [`workflow/rules/`
 | **07** | Dual-engine template-free co-folding (`5,560` CIFs) and A5 fragment merges | [`workflow/rules/07_cofolding.smk`](workflow/rules/07_cofolding.smk) | [`stages/07_cofolding/README.md`](stages/07_cofolding/README.md) |
 | **08** | `CORE v2.2` consensus, Hybrid `(a)/(b1)/(b2)/(c)`, hygiene rules, and submission build | [`workflow/rules/08_assembly.smk`](workflow/rules/08_assembly.smk) | [`stages/08_assembly/README.md`](stages/08_assembly/README.md) |
 | **09** | Archive certification ledger (`PB-27`, isolated [MDAnalysis](https://www.mdanalysis.org/)), `pytest`, `ruff`, `mypy` | [`workflow/rules/09_verification.smk`](workflow/rules/09_verification.smk) | [`stages/09_verification/README.md`](stages/09_verification/README.md) |
-| **10** | Opt-in diagnostics: `GATE-001` Stage-0 falsification, soft `pocket_prior`, and post-hoc zero-leaderboard risk triage ([GNINA](https://github.com/gnina/gnina) in `-e gnina-audit`) | [`workflow/rules/10_audits.smk`](workflow/rules/10_audits.smk) | [`stages/10_audits/README.md`](stages/10_audits/README.md) |
+| **10** | Opt-in diagnostics: `GATE-001` Stage-0 falsification, soft `pocket_prior`, zero-leaderboard risk triage ([GNINA](https://github.com/gnina/gnina) in `-e gnina-audit`), and `11`-Parquet unblinded post-mortem suite | [`workflow/rules/10_audits.smk`](workflow/rules/10_audits.smk) | [`stages/10_audits/README.md`](stages/10_audits/README.md) |
 
 ## Quickstart Verification and Reproduction
 
 ### Local Code, Parity, and Provenance Check (< 1 min, Zero Containers Required)
 
 Install the locked [Pixi](https://pixi.prefix.dev/) `dev` environment ([`pixi.toml`](pixi.toml), [`pixi.lock`](pixi.lock)).
-Run static checks (`ruff`, strict `mypy`), all 221 `pytest` items (including OpenStructure 2.12.0 parity), offline MSA verification, and the 474-entry checkpoint manifest audit (~40–45 s total after installation):
+Run static checks (`ruff`, strict `mypy`), all 223 `pytest` items (including OpenStructure 2.12.0 parity), offline MSA verification, and the 479-entry checkpoint manifest audit (~40–45 s total after installation):
 
 ```bash
 pixi install --locked -e dev
@@ -228,9 +233,9 @@ Exact bit-for-bit verification of frozen releases therefore uses `mode=replay`.
 | [`resources/`](resources/openbind_tutorial/README.md) | Vendored verbatim OpenADMET / OpenBind official submission validator ([`structure_validation.py`](resources/openbind_tutorial/structure_validation.py)). |
 | [`results/`](results/README.md) | Certification ([`SUBMISSION_CERTIFICATION.md`](results/SUBMISSION_CERTIFICATION.md)), audit JSONs ([`checkpoint_manifest.json`](results/audit/checkpoint_manifest.json), [`submission_leaderboard.json`](results/audit/submission_leaderboard.json), [`MODEL_PROVENANCE.json`](results/audit/MODEL_PROVENANCE.json)), co-folding metadata, and tracked [`submission.zip`](results/releases/submission.zip) + [`track1_physics_trunk.zip`](results/releases/track1_physics_trunk.zip) + telemetry ([`submission.telemetry.json`](results/releases/submission.telemetry.json), [`base_assembly.telemetry.json`](results/releases/base_assembly.telemetry.json)). |
 | [`scripts/`](scripts/README.md) | Index of all `37` tracked scripts (`31` Snakemake rule drivers, `4` standalone CLIs, `2` shared helper modules). |
-| [`src/`](src/README.md) | Architecture map of all `88` Python modules in `src/scienting/openbind1/` (`6` root modules + `8` subpackages). |
+| [`src/`](src/README.md) | Architecture map of all `97` Python modules in `src/scienting/openbind1/` (`6` root modules + `8` subpackages). |
 | [`stages/`](stages/README.md) | Stage `01`–`10` index and audited per-stage technical documentation (`01_data` through `10_audits`). |
-| [`tests/`](stages/09_verification/README.md#automated-test-suite-tests-25-modules) | Deterministic `pytest` suite (`25` modules, `221` items) covering OpenStructure parity, structural gates, split leakage, pre-submission invariants, prospective risk triage, and unblinded post-mortem analytics. |
+| [`tests/`](stages/09_verification/README.md#automated-test-suite-tests-25-modules) | Deterministic `pytest` suite (`25` modules, `223` items) covering OpenStructure parity, structural gates, split leakage, pre-submission invariants, prospective risk triage, and unblinded post-mortem analytics. |
 | `workflow/` | Top-level [`Snakefile`](workflow/Snakefile) and modular stage rules under [`workflow/rules/`](workflow/rules/). |
 
 ### Key Root Files
@@ -238,7 +243,7 @@ Exact bit-for-bit verification of frozen releases therefore uses `mode=replay`.
 | File | Role |
 |---|---|
 | [`WALKTHROUGH.md`](WALKTHROUGH.md) | End-to-end execution guide across Stages `01` through `10`. |
-| [`CHECKPOINTS.md`](CHECKPOINTS.md) | Master catalog of all `474` checkpoints (`444` `git_tracked` = `39.59 MB`, `7` `release_asset` = `268.71 MB`, `23` `generated_on_demand`). |
+| [`CHECKPOINTS.md`](CHECKPOINTS.md) | Master catalog of all `479` checkpoints (`449` `git_tracked` = `41.47 MB`, `7` `release_asset` = `268.71 MB`, `23` `generated_on_demand`). |
 | [`pyproject.toml`](pyproject.toml), [`pixi.toml`](pixi.toml), [`pixi.lock`](pixi.lock) | Package metadata, reproducible Pixi environments (`default`/`prep`, `dev`, `physics`, opt-in `gnina-audit`), and locked dependencies. |
 | [`references.bib`](references.bib), [`CITATION.cff`](CITATION.cff) | Verified primary BibTeX bibliography and machine-readable repository citation metadata. |
 | [`LICENSE`](LICENSE), [`NOTICE`](NOTICE), [`LICENSE-DATA`](LICENSE-DATA), [`REUSE.toml`](REUSE.toml) | `Apache-2.0` code license and third-party attributions, `CC-BY-4.0` curated data/docs license, and per-path REUSE/SPDX annotations. |

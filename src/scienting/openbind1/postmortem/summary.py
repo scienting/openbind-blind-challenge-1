@@ -96,7 +96,7 @@ def _min_med_max(df: pl.DataFrame, col: str) -> list[float]:
 
 def build_postmortem_summary(
     *,
-    input_digests: dict[str, str],
+    input_digests: dict[str, Any],
     parity: dict[str, Any],
     df_per_target: pl.DataFrame,
     df_crystals: pl.DataFrame,
@@ -108,6 +108,14 @@ def build_postmortem_summary(
     lb_summary: dict[str, Any],
     df_cf: pl.DataFrame | None = None,
     cf_summary: dict[str, Any] | None = None,
+    df_pool: pl.DataFrame | None = None,
+    pool_summary: dict[str, Any] | None = None,
+    df_patches: pl.DataFrame | None = None,
+    patches_summary: dict[str, Any] | None = None,
+    df_a5: pl.DataFrame | None = None,
+    a5_summary: dict[str, Any] | None = None,
+    df_int: pl.DataFrame | None = None,
+    int_summary: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build compact machine-readable summary JSON across all post-mortem outputs."""
     phat_strata = ["all_400", "Track-1", "Track-2", "Track-2_excl_chiral_rebuilt_artifact"]
@@ -220,6 +228,14 @@ def build_postmortem_summary(
     }
     if df_cf is not None:
         artifacts["postmortem_physics_vs_cofold.parquet"] = [df_cf.height, df_cf.width]
+    if df_pool is not None:
+        artifacts["postmortem_cofold_pool_oracle.parquet"] = [df_pool.height, df_pool.width]
+    if df_patches is not None:
+        artifacts["postmortem_surgical_patches.parquet"] = [df_patches.height, df_patches.width]
+    if df_a5 is not None:
+        artifacts["postmortem_a5_merges.parquet"] = [df_a5.height, df_a5.width]
+    if df_int is not None:
+        artifacts["postmortem_interaction_recovery.parquet"] = [df_int.height, df_int.width]
     payload: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
         "generated_utc": datetime.now(tz=UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -249,4 +265,12 @@ def build_postmortem_summary(
     }
     if cf_summary is not None:
         payload["physics_vs_cofold_counterfactual"] = cf_summary
+    if pool_summary is not None:
+        payload["cofold_pool_oracle"] = pool_summary
+    if patches_summary is not None:
+        payload["surgical_patches_before_after"] = patches_summary
+    if a5_summary is not None:
+        payload["a5_merges_oracle"] = a5_summary
+    if int_summary is not None:
+        payload["interaction_recovery"] = int_summary
     return _sanitize_dict(payload)

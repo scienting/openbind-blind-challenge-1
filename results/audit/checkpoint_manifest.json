@@ -17,9 +17,9 @@
     ]
   },
   "summary": {
-    "total_entries": 474,
+    "total_entries": 479,
     "counts_by_storage_class": {
-      "git_tracked": 444,
+      "git_tracked": 449,
       "release_asset": 7,
       "generated_on_demand": 23
     },
@@ -33,9 +33,9 @@
       "07": 146,
       "08": 6,
       "09": 3,
-      "10": 20
+      "10": 25
     },
-    "git_tracked_total_bytes": 39587264,
+    "git_tracked_total_bytes": 41466131,
     "release_asset_total_bytes": 268714235
   },
   "checkpoints": [
@@ -4128,11 +4128,38 @@
     {
       "stage": "10",
       "rule": "run_postmortem_analysis",
+      "path": "data/processed/postmortem_a5_merges.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "1f4c87b3aca5b11b9b070771a3d85ad724650b9e2538a355a6fc9b8ca214a2bc",
+      "bytes": 19558,
+      "description": "Post-mortem oracle evaluation of all 81 hygiene-passing A5 two-fragment crystallographic merge SDFs scored against unblinded crystals, S5, and S10."
+    },
+    {
+      "stage": "10",
+      "rule": "run_postmortem_analysis",
+      "path": "data/processed/postmortem_cofold_pool_oracle.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "b49a235b264aa7c28ae5857634d46d8919f80805e6b0d332d9716de63ba46f80",
+      "bytes": 401812,
+      "description": "Coordinate-free 5,560-pose raw dual-engine co-fold pool OST-parity evaluation table (278 unlocked targets x 20 poses) supporting oracle ceilings and causal E2 soak audits."
+    },
+    {
+      "stage": "10",
+      "rule": "run_postmortem_analysis",
       "path": "data/processed/postmortem_confidence_calibration.parquet",
       "storage_class": "git_tracked",
       "sha256": "8cc5e89b7b3f4f7ea4530e0140c740a60f7aac8ca588b74a0580c0743ce29fc2",
       "bytes": 29946,
       "description": "Post-mortem discrimination, calibration, Brier/BSS, ECE, and Murcko-bootstrap CI table across thresholds (1.5 A & 2.0 A), strata, and confidence predictors."
+    },
+    {
+      "stage": "10",
+      "rule": "run_postmortem_analysis",
+      "path": "data/processed/postmortem_interaction_recovery.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "ead93b45ebee8130e19c225f67ee07fb3925f8f13e26a90b6baff7a826aaffed",
+      "bytes": 88775,
+      "description": "Native-frame 3D interaction, key ZIKV pharmacophore, and buried-SASA recovery table comparing S5 and S10 against all 400 unblinded crystals."
     },
     {
       "stage": "10",
@@ -4182,6 +4209,15 @@
     {
       "stage": "10",
       "rule": "run_postmortem_analysis",
+      "path": "data/processed/postmortem_surgical_patches.parquet",
+      "storage_class": "git_tracked",
+      "sha256": "83349bb88d2eca8eace39eba80df57488d2b7713849023274d0180d03deffc42",
+      "bytes": 10632,
+      "description": "Exact before/after post-mortem evaluation of the 7 Stage-08 surgical refinements (base_assembly.zip vs. submission.zip with 393 unchanged byte-identical targets)."
+    },
+    {
+      "stage": "10",
+      "rule": "run_postmortem_analysis",
       "path": "data/processed/postmortem_unblinded_crystals.parquet",
       "storage_class": "git_tracked",
       "sha256": "c6151d9907e7c1791dfddffb7857781e83aed0c8a31efdbbb387bff0fb7d08ac",
@@ -4226,6 +4262,15 @@
     },
     {
       "stage": "10",
+      "rule": "run_postmortem_analysis",
+      "path": "results/audit/cofold_pool_posebusters.json",
+      "storage_class": "git_tracked",
+      "sha256": "68ae52b8fd07046ddf65701eab91f633d20733c45fe372b5027bbb72130bfba6",
+      "bytes": 1274546,
+      "description": "Coordinate-free PoseBusters v0.6.5 (redock, 27 non-RMSD checks) 5,560-pose audit ledger over all 278 unlocked dual-engine raw co-fold CIFs."
+    },
+    {
+      "stage": "10",
       "rule": "run_pocket_prior_audit",
       "path": "results/audit/pocket_prior_summary.json",
       "storage_class": "git_tracked",
@@ -4238,9 +4283,9 @@
       "rule": "run_postmortem_analysis",
       "path": "results/audit/postmortem_summary.json",
       "storage_class": "git_tracked",
-      "sha256": "4b805bd02595858409686875fe0c86640e007af57cbf5f87288d086f298708d0",
-      "bytes": 131010,
-      "description": "Post-mortem master audit ledger pinning cryptographic anchors, official scorer parity, confidence calibration, pocket-prior validation, S5-vs-S10 counterfactual, and leaderboard summary."
+      "sha256": "86a0d94f33701d1d4d65bfd606f71f5dd4d2001df2e0b1fad5cb9fafa45a9120",
+      "bytes": 214554,
+      "description": "Post-mortem master audit ledger pinning cryptographic anchors, official scorer parity, confidence calibration, pocket-prior validation, S5-vs-S10 counterfactual, 5,560-pose PB-27-certified co-fold pool oracle and causal E2 soak audit, exact +7 surgical-patch audit, 81-SDF A5 merge oracle, native 3D interaction recovery, and leaderboard summary."
     },
     {
       "stage": "10",

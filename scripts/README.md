@@ -37,14 +37,14 @@ Stage `09` ([`09_verification.smk`](../workflow/rules/09_verification.smk)) invo
 | **10** | [`run_pocket_prior_audit.py`](run_pocket_prior_audit.py) | `run_pocket_prior_audit` | [`10_audits.smk`](../workflow/rules/10_audits.smk) | `opt-in` | Fit opt-in soft `Tyr161`/`Asp129` receptor-state prior and audit `submission.zip`. |
 | **10** | [`extract_gnina_loso_diagnostics.py`](extract_gnina_loso_diagnostics.py) | `extract_gnina_vina_loso_diagnostics` | [`10_audits.smk`](../workflow/rules/10_audits.smk) | `opt-in` | Extract strictly post-hoc CPU GNINA+Vina and `5,520`-CIF Track-2 LOSO diagnostics into `3` feature Parquets and `bench142_gnina_oof_report.json`. |
 | **10** | [`run_prospective_risk_triage.py`](run_prospective_risk_triage.py) | `run_prospective_risk_triage_audit` | [`10_audits.smk`](../workflow/rules/10_audits.smk) | `opt-in` | Calibrate zero-leaderboard monotone GLMs and emit Blind-400 prospective risk triage CSV/manifest. |
-| **10** | [`run_postmortem_analysis.py`](run_postmortem_analysis.py) | `run_postmortem_analysis` | [`10_audits.smk`](../workflow/rules/10_audits.smk) | `opt-in` | Evaluate `submission.zip` and `track1_physics_trunk.zip` against local unblinded crystals and full leaderboard into `7` Parquets plus `postmortem_summary.json`. |
+| **10** | [`run_postmortem_analysis.py`](run_postmortem_analysis.py) | `run_postmortem_analysis` | [`10_audits.smk`](../workflow/rules/10_audits.smk) | `opt-in` | Evaluate `submission.zip`, `track1_physics_trunk.zip`, `A5` merges, and companion release archives (`base_assembly.zip`, `6` co-fold tarballs) against local unblinded crystals and full leaderboard into `11` Parquets plus `postmortem_summary.json` (also supports `--write-s5-pb27-audit` and `--write-cofold-pool-pb27-audit` with `--pb27-only` in `-e physics`). |
 
 ## 2. Standalone CLIs (`4` Scripts)
 
 | Stage | Script | Purpose |
 |---|---|---|
 | **01** | [`fetch_zikv_pdb_ids.py`](fetch_zikv_pdb_ids.py) | Query RCSB Search API v2 to verify (`--check`) or regenerate `data/manifests/zikv_pdb_ids.txt`. |
-| **01**–**10** | [`build_checkpoint_manifest.py`](build_checkpoint_manifest.py) | Deterministically build or verify (`--check`) all `474` entries in `results/audit/checkpoint_manifest.json`. |
+| **01**–**10** | [`build_checkpoint_manifest.py`](build_checkpoint_manifest.py) | Deterministically build or verify (`--check`) all `479` entries in `results/audit/checkpoint_manifest.json`. |
 | **10** | [`install_gnina_audit_binary.py`](install_gnina_audit_binary.py) | Download and SHA-256-verify upstream `gnina v1.3.3` into the isolated opt-in `gnina-audit` Pixi environment (`pixi run -e gnina-audit install-gnina`). |
 | **10** | [`package_and_verify_submission.py`](package_and_verify_submission.py) | Opt-in verdict-gated submission packager and verifier obeying `results/audit/stage0_verdict.json`. |
 
