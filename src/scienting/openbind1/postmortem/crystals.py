@@ -15,6 +15,11 @@ from numpy.typing import NDArray
 
 from scienting.openbind1 import scoring
 from scienting.openbind1.postmortem import types as pm_types
+from scienting.openbind1.postmortem.chem_utils import (
+    build_dominant_residue,
+    dominant_ligand_altloc,
+    select_orthosteric_unit,
+)
 from scienting.openbind1.postmortem.types import PostmortemError, UnblindedCrystalRecord
 from scienting.openbind1.structure_analysis import alignment as sa_align
 from scienting.openbind1.structure_analysis import geometry as sa_geom
@@ -57,57 +62,85 @@ def _parse_headers(pdb_text: str) -> tuple[float | None, float | None, float | N
 
 
 def _symmate_contacts(
-    st: gemmi.Structure, lig_atoms: list[gemmi.Atom]
-) -> tuple[float, bool, bool, int]:
-    """Compute minimum heavy-atom crystal symmetry-mate distance to ``LIG`` within 12 A."""
+    st: gemmi.Structure, lig_xyz: FloatArray
+) -> tuple[float | None, bool, bool, int]:
+    """Compute minimum dominant-conformer protein symmetry-mate distance to ``LIG`` within 12 A."""
     rad, cut4 = pm_types.SYMMATE_SEARCH_RADIUS_A, pm_types.SYMMATE_CONTACT_CUTOFF_A
-    ns = gemmi.NeighborSearch(st[0], st.cell, rad).populate(include_h=False)
-    min_d, close_4a = rad, set[tuple[int, int, int, int, tuple[int, int, int]]]()
-    for atom in lig_atoms:
-        for mk in ns.find_atoms(atom.pos, "\0", radius=rad):
-            mres = st[0][mk.chain_idx][mk.residue_idx]
-            matom = mres[mk.atom_idx]
-            if mres.name.upper() in _WATER_NAMES or matom.element.name.upper() in ("H", "D"):
-                continue
-            nim = st.cell.find_nearest_pbc_image(atom.pos, matom.pos, mk.image_idx)
+    st_prot = st.clone()
+    new_m = gemmi.Model(st_prot[0].num)
+    for ch in st_prot[0]:
+        new_ch = gemmi.Chain(ch.name)
+        for res in ch:
+            std = scoring._std_aa_name(res.name)
+            if (
+                gemmi.find_tabulated_residue(std).is_amino_acid()
+                and (dom := build_dominant_residue(res, std)) is not None
+            ):
+                new_ch.add_residue(dom)
+        if len(new_ch) > 0:
+            new_m.add_chain(new_ch)
+    st_prot[0] = new_m
+    ns = gemmi.NeighborSearch(st_prot[0], st_prot.cell, rad).populate(include_h=False)
+    min_d: float | None = None
+    close_4a = set[tuple[int, int, int, int, tuple[int, int, int]]]()
+    for row in lig_xyz:
+        lpos = gemmi.Position(float(row[0]), float(row[1]), float(row[2]))
+        for mk in ns.find_atoms(lpos, "\0", radius=rad):
+            matom = st_prot[0][mk.chain_idx][mk.residue_idx][mk.atom_idx]
+            nim = st_prot.cell.find_nearest_pbc_image(lpos, matom.pos, mk.image_idx)
             if mk.image_idx == 0 and nim.same_asu():
                 continue
             dist = float(nim.dist())
-            min_d = min(min_d, dist)
+            min_d = dist if min_d is None else min(min_d, dist)
             if dist < cut4:
                 sh = (int(nim.pbc_shift[0]), int(nim.pbc_shift[1]), int(nim.pbc_shift[2]))
                 close_4a.add((mk.chain_idx, mk.residue_idx, mk.atom_idx, mk.image_idx, sh))
-    return round(min_d, 4), min_d < cut4, min_d < pm_types.SYMMATE_TIGHT_CUTOFF_A, len(close_4a)
+    has_4 = min_d is not None and min_d < cut4
+    has_3 = min_d is not None and min_d < pm_types.SYMMATE_TIGHT_CUTOFF_A
+    return (None if min_d is None else round(min_d, 4)), has_4, has_3, len(close_4a)
 
 
 def _solvent_and_bridges(
-    st: gemmi.Structure, lig_xyz: FloatArray, prot_xyz: FloatArray
+    st: gemmi.Structure, lig_polar_xyz: FloatArray, prot_polar_xyz: FloatArray
 ) -> tuple[int, bool, int, str, int]:
-    """Count waters, DMSO, cosolvents, and protein-ligand bridging waters (<= 3.5 A)."""
-    w_pts, n_dmso, cosolv = list[list[float]](), 0, set[str]()
-    for ch in st[0]:
+    """Count waters, DMSO, cosolvents, and PBC-aware polar bridging waters (N/O/S <= 3.5 A)."""
+    w_st, w_cnt, n_dmso, cosolv = st.clone(), 0, 0, set[str]()
+    new_m = gemmi.Model(w_st[0].num)
+    for ch in w_st[0]:
+        new_ch = gemmi.Chain(ch.name)
         for res in ch:
             rn = res.name.strip().upper()
             if rn in _WATER_NAMES:
-                for a in res.first_conformer():
-                    if a.element.name.upper() not in ("H", "D"):
-                        w_pts.append([a.pos.x, a.pos.y, a.pos.z])
-                        break
+                if (dom := build_dominant_residue(res, res.name, first_atom_only=True)) is not None:
+                    new_ch.add_residue(dom)
+                    w_cnt += 1
             elif (
                 rn != "LIG"
                 and not gemmi.find_tabulated_residue(scoring._std_aa_name(rn)).is_amino_acid()
             ):
                 n_dmso += int(rn == "DMS")
                 cosolv.add(rn)
-    n_bridge = 0
-    if w_pts and lig_xyz.size > 0 and prot_xyz.size > 0:
-        w_arr, cut = np.asarray(w_pts, dtype=np.float64), pm_types.BRIDGING_WATER_CUTOFF_A
-        d_l = np.min(np.linalg.norm(w_arr[:, None, :] - lig_xyz[None, :, :], axis=2), axis=1)
-        near = w_arr[d_l <= cut]
-        if near.shape[0] > 0:
-            d_p = np.min(np.linalg.norm(near[:, None, :] - prot_xyz[None, :, :], axis=2), axis=1)
-            n_bridge = int(np.count_nonzero(d_p <= cut))
-    return len(w_pts), n_dmso > 0, n_dmso, ",".join(sorted(cosolv)), n_bridge
+        if len(new_ch) > 0:
+            new_m.add_chain(new_ch)
+    w_st[0] = new_m
+    seen_bridge = set[tuple[int, int, int, tuple[int, int, int]]]()
+    if w_cnt > 0 and lig_polar_xyz.size > 0 and prot_polar_xyz.size > 0:
+        cut = pm_types.BRIDGING_WATER_CUTOFF_A
+        ns = gemmi.NeighborSearch(w_st[0], w_st.cell, cut).populate(include_h=False)
+        for lp in lig_polar_xyz:
+            lpos = gemmi.Position(float(lp[0]), float(lp[1]), float(lp[2]))
+            for mk in ns.find_atoms(lpos, "\0", radius=cut):
+                matom = w_st[0][mk.chain_idx][mk.residue_idx][mk.atom_idx]
+                nim = w_st.cell.find_nearest_pbc_image(lpos, matom.pos, mk.image_idx)
+                sh = (int(nim.pbc_shift[0]), int(nim.pbc_shift[1]), int(nim.pbc_shift[2]))
+                wkey = (mk.chain_idx, mk.residue_idx, mk.image_idx, sh)
+                if float(nim.dist()) > cut or wkey in seen_bridge:
+                    continue
+                wp = w_st.cell.find_nearest_pbc_position(lpos, matom.pos, mk.image_idx)
+                wv = np.array([wp.x, wp.y, wp.z], dtype=np.float64)
+                if float(np.min(np.linalg.norm(prot_polar_xyz - wv[None, :], axis=1))) <= cut:
+                    seen_bridge.add(wkey)
+    return w_cnt, n_dmso > 0, n_dmso, ",".join(sorted(cosolv)), len(seen_bridge)
 
 
 def _safe_chi1(amap: _AtomMap, rk: tuple[str, int]) -> float | None:
@@ -160,46 +193,41 @@ def _classify_subpocket(d_asp129: float | None, d_his51: float | None) -> str:
 
 
 def _build_maps(
-    unit: dict[str, Any], rot: FloatArray, trans: FloatArray, ref_7h2o: sa_align.ReferenceFrame7H2O
+    unit: dict[str, Any],
+    rot: FloatArray,
+    trans: FloatArray,
+    ref_7h2o: sa_align.ReferenceFrame7H2O,
+    *,
+    preferred_altloc: str | None = None,
 ) -> tuple[_AtomMap, dict[tuple[str, int], FloatArray], list[float], FloatArray]:
-    """Build 7H2O-aligned canonicalized atom map, native coords, pocket B-factors, and protein."""
+    """Build 7H2O-aligned atom map, native coords, pocket B-factors, and polar protein coords."""
     amap, native = _AtomMap(), dict[tuple[str, int], FloatArray]()
-    pocket_bs, chunks = list[float](), list[FloatArray]()
+    pocket_bs, polar_chunks = list[float](), list[FloatArray]()
     sel = sa_align.select_best_altloc_heavy_atoms
     canon = sa_geom.canonicalize_symmetric_sidechain_atoms
     ns2b_0, ns3_0 = sa_types.CANONICAL_NS2B_RANGE[0], sa_types.CANONICAL_NS3_RANGE[0]
     for ch, st_n, umap in (("A", ns2b_0, unit["m_a"]), ("B", ns3_0, unit["m_b"])):
         for off, res in umap.items():
-            rk, raw = (ch, st_n + off), sel(res)
+            rk = (ch, st_n + off)
+            raw = sel(res, preferred_altloc=preferred_altloc)
             if raw:
-                pts = np.array([v[0] for v in raw.values()], dtype=np.float64)
-                native[rk] = pts
-                chunks.append(pts)
+                native[rk] = np.array([v[0] for v in raw.values()], dtype=np.float64)
+                p_pts = [v[0] for v in raw.values() if v[1].upper() in ("N", "O", "S")]
+                if p_pts:
+                    polar_chunks.append(np.array(p_pts, dtype=np.float64))
             aln = {an: (x @ rot.T + trans, el, b, oc) for an, (x, el, b, oc) in raw.items()}
             ref_r = ref_7h2o.heavy_atoms.get(rk)
             amap[rk] = canon(res.name, aln, ref_r) if ref_r else aln
             if rk in sa_types.ORTHOSTERIC_POCKET_RESIDUES:
                 pocket_bs.extend(v[2] for v in raw.values())
-    return amap, native, pocket_bs, (np.vstack(chunks) if chunks else np.empty((0, 3)))
+    prot_polar = np.vstack(polar_chunks) if polar_chunks else np.empty((0, 3), dtype=np.float64)
+    return amap, native, pocket_bs, prot_polar
 
 
 def analyze_unblinded_crystal(
     *, target_id: str, pdb_text: str, ref_7h2o: sa_align.ReferenceFrame7H2O
 ) -> UnblindedCrystalRecord:
-    """Characterize crystallographic quality, pocket plasticity, and subpocket occupancy.
-
-    Args:
-        target_id: Challenge target identifier.
-        pdb_text: Full PDB text of the unblinded crystal structure.
-        ref_7h2o: Preloaded canonical ``7H2O`` reference frame.
-
-    Returns:
-        Frozen ``UnblindedCrystalRecord`` with scalar crystallographic, pocket-state, and
-        subpocket features (zero raw 3D coordinates and zero filesystem paths).
-
-    Raises:
-        PostmortemError: If parsing, cell validation, ``LIG`` extraction, or alignment fails.
-    """
+    """Characterize crystallographic quality, pocket plasticity, and subpocket occupancy."""
     try:
         st = gemmi.read_pdb_string(pdb_text)
     except Exception as err:
@@ -215,14 +243,20 @@ def analyze_unblinded_crystal(
     _cd = scoring._chain_min_dist_to_points
     s1_pts = scoring._all_ns3_s1_quartet_coords(st[0]) if len(lig_cands) > 1 else np.empty((0, 3))
     lig_res = min(lig_cands, key=lambda r: _cd([r], s1_pts)) if len(s1_pts) > 0 else lig_cands[0]
-    lig_has_alt = any(a.has_altloc() for a in lig_res)
-    lig_atoms = [a for a in lig_res.first_conformer() if a.element.name.upper() not in ("H", "D")]
-    if not lig_atoms:
+    lig_has_alt = sa_align.residue_has_altloc(lig_res)
+    lig_alt = dominant_ligand_altloc(lig_res)
+    lig_amap = sa_align.select_best_altloc_heavy_atoms(lig_res, preferred_altloc=lig_alt)
+    if not lig_amap:
         raise PostmortemError(f"Ligand LIG has zero heavy atoms in {target_id}")
-    lig_xyz = np.array([[a.pos.x, a.pos.y, a.pos.z] for a in lig_atoms], dtype=np.float64)
-    lig_occs = [float(a.occ) for a in lig_atoms]
-    lig_mean_b = float(np.mean([float(a.b_iso) for a in lig_atoms]))
-    min_sym, has_sym4, has_sym3, n_sym4 = _symmate_contacts(st, lig_atoms)
+    lig_vals = list(lig_amap.values())
+    lig_xyz = np.array([v[0] for v in lig_vals], dtype=np.float64)
+    lig_polar = [v[0] for v in lig_vals if v[1].upper() in ("N", "O", "S")]
+    lig_polar_xyz = (
+        np.array(lig_polar, dtype=np.float64) if lig_polar else np.empty((0, 3), dtype=np.float64)
+    )
+    lig_occs = [float(v[3]) for v in lig_vals]
+    lig_mean_b = float(np.mean([float(v[2]) for v in lig_vals]))
+    min_sym, has_sym4, has_sym3, n_sym4 = _symmate_contacts(st, lig_xyz)
 
     st_norm = st.clone()
     for ch in st_norm[0]:
@@ -232,12 +266,16 @@ def analyze_unblinded_crystal(
     units = sa_align.find_protease_units(st_norm, ref_7h2o)
     if not units:
         raise PostmortemError(f"No canonical ZIKV protease unit in crystal {target_id}")
-    unit = min(units, key=lambda u: _cd([*u["m_a"].values(), *u["m_b"].values()], lig_xyz))
+    unit = select_orthosteric_unit(units, lig_xyz)
     xform, rot, trans = sa_align.align_unit_to_7h2o(
         pdb_id=target_id, source_dataset="unblinded", unit_index=0, unit=unit, ref=ref_7h2o
     )
-    amap, native, pocket_bs, prot_xyz = _build_maps(unit, rot, trans, ref_7h2o)
-    w_cnt, has_dmso, n_dmso, cosolv_csv, n_bridge = _solvent_and_bridges(st, lig_xyz, prot_xyz)
+    amap, native, pocket_bs, prot_polar = _build_maps(
+        unit, rot, trans, ref_7h2o, preferred_altloc=lig_alt
+    )
+    w_cnt, has_dmso, n_dmso, cosolv_csv, n_bridge = _solvent_and_bridges(
+        st, lig_polar_xyz, prot_polar
+    )
     pocket_b = round(float(np.mean(pocket_bs)), 4) if pocket_bs else None
     b_ratio = round(lig_mean_b / pocket_b, 4) if (pocket_b and pocket_b > 0.0) else None
 
@@ -281,7 +319,7 @@ def analyze_unblinded_crystal(
         cell_b_a=round(float(st.cell.b), 3),
         cell_c_a=round(float(st.cell.c), 3),
         cell_volume_a3=round(float(st.cell.volume), 1),
-        lig_heavy_atoms=len(lig_atoms),
+        lig_heavy_atoms=len(lig_vals),
         lig_mean_occupancy=round(float(np.mean(lig_occs)), 4),
         lig_min_occupancy=round(float(np.min(lig_occs)), 4),
         lig_has_altloc=lig_has_alt,
@@ -343,19 +381,7 @@ def _crystal_worker(task: tuple[str, str]) -> UnblindedCrystalRecord:
 def analyze_all_unblinded_crystals(
     *, unblinded_dir: Path, ref_7h2o_pdb: Path, workers: int = 8
 ) -> list[UnblindedCrystalRecord]:
-    """Characterize all unblinded crystal PDB structures in ``unblinded_dir``.
-
-    Args:
-        unblinded_dir: Directory containing ``*.pdb`` unblinded crystal structures.
-        ref_7h2o_pdb: Path to canonical ``7H2O`` reference receptor PDB.
-        workers: Number of worker processes (``<= 1`` runs sequentially in-process).
-
-    Returns:
-        List of ``UnblindedCrystalRecord`` sorted deterministically by ``target_id``.
-
-    Raises:
-        PostmortemError: If inputs are missing, empty, or any crystal fails characterization.
-    """
+    """Characterize all unblinded crystal PDB structures in ``unblinded_dir`` sorted by ID."""
     if not unblinded_dir.is_dir() or not ref_7h2o_pdb.is_file():
         raise PostmortemError("Required crystal analysis input path missing")
     pdb_paths = sorted(unblinded_dir.glob("*.pdb"))

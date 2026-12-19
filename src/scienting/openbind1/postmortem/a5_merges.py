@@ -73,18 +73,21 @@ def build_a5_complex_pdb(rec_pdb_text: str, sdf_path: Path) -> str:
         info.SetTempFactor(20.0)
         atom.SetMonomerInfo(info)
     rec_lines = [
-        ln
-        for ln in rec_pdb_text.splitlines()
-        if not ln.startswith(("END", "CONECT", "MASTER", "CRYST1"))
+        ln.rstrip() for ln in rec_pdb_text.splitlines() if ln.startswith(("ATOM  ", "TER"))
     ]
     if rec_lines and not rec_lines[-1].startswith("TER"):
         rec_lines.append("TER")
     rec_serials = [
         int(ln[6:11])
         for ln in rec_lines
-        if ln.startswith(("ATOM  ", "HETATM", "TER")) and ln[6:11].strip().isdigit()
+        if ln.startswith(("ATOM  ", "TER")) and ln[6:11].strip().isdigit()
     ]
     max_ser = max(rec_serials) if rec_serials else 0
+    if max_ser + mol.GetNumAtoms() > 99999:
+        raise PostmortemError(
+            f"PDB 5-digit serial overflow assembling {sdf_path.name}: "
+            f"{max_ser} + {mol.GetNumAtoms()} > 99999"
+        )
     out_lines = list(rec_lines)
     for ln in Chem.MolToPDBBlock(mol, flavor=4).splitlines():
         if ln.startswith(("HETATM", "ATOM  ")):

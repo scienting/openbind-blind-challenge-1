@@ -182,8 +182,10 @@ def run_postmortem_analysis(config: PostmortemConfig) -> dict[str, Any]:
         ref_7h2o_pdb=config.ref_7h2o_pdb,
         workers=config.workers,
     )
-    eval_df = pl.DataFrame([dataclasses.asdict(r) for r in eval_records])
-    crys_df = pl.DataFrame([dataclasses.asdict(r) for r in crys_records]).sort("target_id")
+    eval_df = pl.DataFrame([dataclasses.asdict(r) for r in eval_records], infer_schema_length=None)
+    crys_df = pl.DataFrame(
+        [dataclasses.asdict(r) for r in crys_records], infer_schema_length=None
+    ).sort("target_id")
     tel_df = extract_telemetry_df(sub_tel)
     risk_df = pl.read_csv(config.risk_triage_csv)
     aux_df = load_auxiliary_metadata(config)
@@ -224,6 +226,7 @@ def run_postmortem_analysis(config: PostmortemConfig) -> dict[str, Any]:
         ref_7h2o_pdb=config.ref_7h2o_pdb,
         df_per_target=df_per_target,
         df_cf=df_cf,
+        target_smiles=target_smiles,
         workers=config.workers,
     )
 

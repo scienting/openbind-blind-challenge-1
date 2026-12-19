@@ -22,7 +22,7 @@ Cryptographic digests and storage classes for all `479` artifacts live in [`CHEC
 ## Related Navigation Guides
 
 - **Project overview:** [`README.md`](../README.md) summarizes final Blind-400 and public-200 results, key terms, and quickstart commands.
-- **Package architecture:** [`src/README.md`](../src/README.md) maps `97` modules across `8` subpackages.
+- **Package architecture:** [`src/README.md`](../src/README.md) maps `100` modules across `8` subpackages.
 - **Script catalog:** [`scripts/README.md`](../scripts/README.md) classifies all `37` pipeline scripts by stage and execution role.
 - **Data and results:** [`data/README.md`](../data/README.md) and [`results/README.md`](../results/README.md) cover layouts, licensing, and tracked checkpoints across the repository.
 - **Container environments:** [`containers/README.md`](../containers/README.md) lists Apptainer and Docker build recipes plus public weight mounts.

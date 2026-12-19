@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import dataclasses
 import json
+import math
 import zipfile
 from collections.abc import Mapping
 from concurrent.futures import ProcessPoolExecutor
@@ -18,11 +19,12 @@ import polars as pl
 from rdkit import RDLogger
 
 from scienting.openbind1 import scoring
+from scienting.openbind1.postmortem.chem_utils import nonchiral_matches as _nonchiral_matches
 from scienting.openbind1.postmortem.counterfactual_summary import (
     mcnemar_exact_p,
     summarize_physics_vs_cofold,
 )
-from scienting.openbind1.postmortem.evaluator import _nonchiral_matches, evaluate_all_targets
+from scienting.openbind1.postmortem.evaluator import evaluate_all_targets
 from scienting.openbind1.postmortem.types import (
     OFFICIAL_BISY_MAX_A,
     OFFICIAL_LDDT_PLI_MIN,
@@ -137,6 +139,8 @@ def _pose_rmsd_worker(task: tuple[str, str, str, str]) -> tuple[str, float]:
     m5, c5_raw = scoring.extract_ligand_mol_from_structure(st5, "LIG", smi)
     m10, c10_raw = scoring.extract_ligand_mol_from_structure(st10, "LIG", smi)
     c5, c10 = np.asarray(c5_raw, dtype=np.float64), np.asarray(c10_raw, dtype=np.float64)
+    if not (np.all(np.isfinite(c5)) and np.all(np.isfinite(c10))):
+        raise PostmortemError(f"Non-finite S5 or S10 ligand coordinates for {tid}")
     tr, _ = scoring._binding_site_superpose(st5, st10, c5, bs_radius=4.0, pred_lig_coords=c10)
     r_mat = np.array(tr.mat.tolist(), dtype=np.float64)
     t_vec = np.array([tr.vec.x, tr.vec.y, tr.vec.z], dtype=np.float64)
@@ -147,6 +151,8 @@ def _pose_rmsd_worker(task: tuple[str, str, str, str]) -> tuple[str, float]:
     best = min(
         float(np.sqrt(np.mean(np.sum((c10_sup[list(m)] - c5) ** 2, axis=1)))) for m in matches
     )
+    if not math.isfinite(best):
+        raise PostmortemError(f"Non-finite S5-vs-S10 pose RMSD for {tid}")
     return tid, round(best, 6)
 
 
@@ -210,7 +216,7 @@ def build_physics_vs_cofold_table(
 ) -> pl.DataFrame:
     """Build coordinate-free 400-target paired S5 pure-physics vs. S10 hybrid table."""
     s5_df = (
-        pl.DataFrame([dataclasses.asdict(r) for r in s5_eval_records])
+        pl.DataFrame([dataclasses.asdict(r) for r in s5_eval_records], infer_schema_length=None)
         .select([pl.col("target_id"), *[pl.col(src).alias(dst) for src, dst in _S5_RENAMES]])
         .with_columns(
             (pl.col("s5_bisy_rmsd_a") < OFFICIAL_BISY_MAX_A).alias("s5_pass_bisy_1p5"),
@@ -261,7 +267,11 @@ def build_physics_vs_cofold_table(
             .then(pl.lit("cofold_regressed"))
             .otherwise(pl.lit("both_fail"))
             .alias("outcome_2x2"),
-            pl.when(pl.col("max_tan_holo") < 0.30)
+            pl.when(
+                pl.col("max_tan_holo").is_null() | pl.col("max_tan_holo").cast(pl.Float64).is_nan()
+            )
+            .then(pl.lit("unknown"))
+            .when(pl.col("max_tan_holo") < 0.30)
             .then(pl.lit("<0.30"))
             .when(pl.col("max_tan_holo") < 0.40)
             .then(pl.lit("0.30-0.40"))
@@ -271,7 +281,12 @@ def build_physics_vs_cofold_table(
             .then(pl.lit("0.50-0.65"))
             .otherwise(pl.lit(">=0.65"))
             .alias("tan_bin"),
-            pl.when(pl.col("rmsd_s5_s10_a") < 0.01)
+            pl.when(
+                pl.col("rmsd_s5_s10_a").is_null()
+                | pl.col("rmsd_s5_s10_a").cast(pl.Float64).is_nan()
+            )
+            .then(pl.lit("unknown"))
+            .when(pl.col("rmsd_s5_s10_a") < 0.01)
             .then(pl.lit("identical_lt_0p01A"))
             .when(pl.col("rmsd_s5_s10_a") <= 1.50)
             .then(pl.lit("refinement_le_1p5A"))
@@ -288,10 +303,20 @@ def build_physics_vs_cofold_table(
         )
     t1 = joined.filter(pl.col("selected_engine") == "track1_physics")
     if t1.height > 0:
-        max_drift = float(t1["delta_bisy_rmsd_a"].abs().max() or 0.0)  # type: ignore[arg-type]
-        if max_drift > 1e-5:
+        d_s = t1["delta_bisy_rmsd_a"].cast(pl.Float64)
+        p_s = t1["rmsd_s5_s10_a"].cast(pl.Float64)
+        if d_s.null_count() > 0 or p_s.null_count() > 0:
+            raise PostmortemError("Track-1 verbatim Policy (c) parity violated: null drift values")
+        d_arr = np.asarray(d_s.to_numpy(), dtype=np.float64)
+        p_arr = np.asarray(p_s.to_numpy(), dtype=np.float64)
+        if not (bool(np.all(np.isfinite(d_arr))) and bool(np.all(np.isfinite(p_arr)))):
+            raise PostmortemError("Track-1 verbatim Policy (c) parity violated: non-finite drift")
+        max_drift = float(np.max(np.abs(d_arr)))
+        max_pose = float(np.max(p_arr))
+        if max_drift > 1e-5 or max_pose > 1e-5:
             raise PostmortemError(
-                f"Track-1 verbatim Policy (c) parity violated: max |dBiSy|={max_drift:.6f} A"
+                f"Track-1 verbatim Policy (c) parity violated: "
+                f"max |dBiSy|={max_drift:.6f} A, max pose RMSD={max_pose:.6f} A"
             )
     return joined
 

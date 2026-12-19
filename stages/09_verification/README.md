@@ -36,7 +36,7 @@ Two scoring flags matter most. Legacy pocket-to-all (`p2a`) drifts by up to `+0.
 
 ## Automated Test Suite (`tests/`, 25 Modules)
 
-The deterministic `pytest` suite spans `25` modules—`18` root modules plus `7` under `tests/stage0_audit/`—comprising `193` test functions and `223` collected parametrized items.
+The deterministic `pytest` suite spans `25` modules—`18` root modules plus `7` under `tests/stage0_audit/`—comprising `196` test functions and `226` collected parametrized items.
 
 | Module (`tests/`) | Verified Scope |
 |---|---|

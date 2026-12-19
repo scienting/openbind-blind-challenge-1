@@ -53,6 +53,14 @@ def _parse_int_count(value: str, field: str) -> int:
     return int(ival)
 
 
+def _parse_finite_float(value: str, field: str) -> float:
+    """Parse finite float from CSV field, rejecting NaN and +/-inf."""
+    fval = float(value.strip())
+    if not math.isfinite(fval):
+        raise ValueError(f"Non-finite float in {field}: {value!r}")
+    return fval
+
+
 def _cld_tokens(cld_str: str) -> frozenset[str]:
     """Split comma-separated Compact Letter Display tokens."""
     return frozenset(tok.strip() for tok in cld_str.split(",") if tok.strip())
@@ -103,16 +111,20 @@ def _parse_leaderboard_rows(leaderboard_csv: Path, username: str) -> list[dict[s
                 {
                     "rank": _parse_int_count(raw["Rank"], "Rank"),
                     "username": uname,
-                    "success_rate_pct": float(raw["Success Rate (%)"]),
+                    "success_rate_pct": _parse_finite_float(
+                        raw["Success Rate (%)"], "Success Rate (%)"
+                    ),
                     "submitted_utc": raw["Submitted"].strip(),
                     "model_report_url": raw["Model Report Link"].strip(),
                     "significance_cld": raw["Significance (CLD)"].strip(),
-                    "lddt_pli_mean": float(raw["LDDT-PLI (mean)"]),
-                    "lddt_pli_se": float(raw["LDDT-PLI std"]),
-                    "bisy_rmsd_mean": float(raw["BiSyRMSD (mean)"]),
-                    "bisy_rmsd_se": float(raw["BiSyRMSD std"]),
-                    "lddt_lp_mean": float(raw["LDDT-LP (mean)"]),
-                    "lddt_lp_se": float(raw["LDDT-LP std"]),
+                    "lddt_pli_mean": _parse_finite_float(raw["LDDT-PLI (mean)"], "LDDT-PLI (mean)"),
+                    "lddt_pli_se": _parse_finite_float(raw["LDDT-PLI std"], "LDDT-PLI std"),
+                    "bisy_rmsd_mean": _parse_finite_float(
+                        raw["BiSyRMSD (mean)"], "BiSyRMSD (mean)"
+                    ),
+                    "bisy_rmsd_se": _parse_finite_float(raw["BiSyRMSD std"], "BiSyRMSD std"),
+                    "lddt_lp_mean": _parse_finite_float(raw["LDDT-LP (mean)"], "LDDT-LP (mean)"),
+                    "lddt_lp_se": _parse_finite_float(raw["LDDT-LP std"], "LDDT-LP std"),
                     "successes": succ,
                     "posebusters_successes": pb,
                     "lddt_pli_successes": pli_s,
@@ -256,12 +268,25 @@ def verify_local_vs_official_parity(
     )
     cont_k = ("local", "official", "delta", "local_se", "official_se")
     for col, mk, sk, tol in cont_specs:
-        arr = np.asarray(df_per_target[col].cast(pl.Float64).to_numpy(), dtype=np.float64)
-        loc_m, loc_se = float(np.mean(arr)), float(np.std(arr, ddof=1) / sqrt_n)
+        ser = df_per_target[col].cast(pl.Float64)
+        arr = np.asarray(ser.fill_null(math.nan).to_numpy(), dtype=np.float64)
         off_m, off_se = float(sc[mk]), float(sc[sk])
+        if ser.null_count() > 0 or not bool(np.all(np.isfinite(arr))):
+            errs.append(f"non-finite or null values in local {col}")
+            cont_out[col] = dict(
+                zip(cont_k, (math.nan, off_m, math.nan, math.nan, off_se), strict=True)
+            )
+            continue
+        if not (math.isfinite(off_m) and math.isfinite(off_se)):
+            errs.append(f"non-finite official leaderboard value for {col}")
+            cont_out[col] = dict(
+                zip(cont_k, (math.nan, off_m, math.nan, math.nan, off_se), strict=True)
+            )
+            continue
+        loc_m, loc_se = float(np.mean(arr)), float(np.std(arr, ddof=1) / sqrt_n)
         delta = loc_m - off_m
         cont_out[col] = dict(zip(cont_k, (loc_m, off_m, delta, loc_se, off_se), strict=True))
-        if abs(delta) > tol:
+        if not math.isfinite(delta) or abs(delta) > tol:
             errs.append(f"|delta {col}|={abs(delta):.6g} > {tol}")
     if errs:
         raise ValueError("Local vs official leaderboard parity failed: " + "; ".join(errs))

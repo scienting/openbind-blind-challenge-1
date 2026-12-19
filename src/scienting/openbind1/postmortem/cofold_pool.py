@@ -19,6 +19,7 @@ from rdkit import Chem, RDLogger
 
 from scienting.openbind1 import scoring
 from scienting.openbind1.pocket_prior.featurizer import measure_receptor_quadrant
+from scienting.openbind1.postmortem.chem_utils import nonchiral_matches as _nonchiral_matches
 from scienting.openbind1.postmortem.cofold_pool_io import (
     CofoldPoolPoseRecord,
     compute_calibrated_lig_confidence,
@@ -27,7 +28,7 @@ from scienting.openbind1.postmortem.cofold_pool_io import (
     load_and_verify_cofold_pool_pb27,
     read_tarballs_by_target,
 )
-from scienting.openbind1.postmortem.evaluator import _nonchiral_matches, _score_matches
+from scienting.openbind1.postmortem.evaluator import _score_matches
 from scienting.openbind1.postmortem.types import (
     CHIRAL_FALLBACK_PENALTY_RMSD_A,
     OFFICIAL_BISY_MAX_A,
@@ -47,6 +48,8 @@ _WORKER_REF_7H2O: sa_align.ReferenceFrame7H2O | None = None
 
 def _clean_structure_aa(st: gemmi.Structure) -> None:
     """Remove altlocs and normalize Amber residue names in-place."""
+    if len(st) == 0:
+        raise ValueError("Empty structure model encountered")
     st.remove_alternative_conformations()
     for ch in st[0]:
         for res in ch:
@@ -84,9 +87,11 @@ def check_heavy_tetrahedral_volume(
     pred_mol: Chem.Mol,
     inp_vs_pred: tuple[tuple[int, ...], ...],
 ) -> tuple[bool, float | None]:
-    """Check Stage-08 heavy tetrahedral volume flatness across defined CIP stereocenters."""
+    """Check Stage-08 heavy tetrahedral volume flatness across defined IUPAC-2013 CIP centers."""
     find_c: Any = Chem.FindMolChiralCenters
-    defined = [idx for idx, _ in find_c(inp_mol, includeUnassigned=False)]
+    defined = [
+        idx for idx, _ in find_c(inp_mol, includeUnassigned=False, useLegacyImplementation=False)
+    ]
     if not defined:
         return True, None
     if not inp_vs_pred:
@@ -138,6 +143,7 @@ def _failed_pose_record(
         used_nonchiral_fallback=False,
         pass_raw_geom_stereo_1p5=False,
         pass_raw_official=False,
+        pass_raw_stage08_strict=False,
         pass_raw_triage_2p0=False,
         pass_geometry_only_1p5=False,
         pass_geometry_only_2p0=False,
@@ -210,97 +216,99 @@ def _score_one_target_pool(
             tr, aligned_pairs = scoring._binding_site_superpose(
                 ref_clean, pred_st, ref_lig, bs_radius=4.0, pred_lig_coords=pred_raw
             )
-            r_tr = np.array(tr.mat.tolist(), dtype=np.float64)
-            t_tr = np.array([tr.vec.x, tr.vec.y, tr.vec.z], dtype=np.float64)
-            pred_lig = pred_raw @ r_tr.T + t_tr
-
-            chiral_m = scoring._get_chiral_symmetry_matches(ref_mol, pred_mol)
-            nonchiral_m = _nonchiral_matches(ref_mol, pred_mol)
-            inp_vs_pred = scoring._get_chiral_symmetry_matches(inp_mol, pred_mol)
-            if not (chiral_m or nonchiral_m):
-                raise ValueError("Zero graph matches between crystal and raw CIF ligand")
-            raw_stereo_ok = bool(inp_vs_pred)
-            tet_vol_ok, min_tet_vol = check_heavy_tetrahedral_volume(inp_mol, pred_mol, inp_vs_pred)
-            used_fb = (not bool(chiral_m)) and (not bool(inp_vs_ref)) and raw_stereo_ok
-            bisy_nc, pli_nc, _ = _score_matches(
-                ref_clean, ref_lig, pred_lig, tr, aligned_pairs, nonchiral_m or chiral_m
-            )
-            # Gate on raw_stereo_ok FIRST (REV-002): prevents unpenalized leakage when both
-            # crystal and raw CIF invert into the same wrong enantiomer.
-            if not raw_stereo_ok:
-                bisy_v, pli_v = CHIRAL_FALLBACK_PENALTY_RMSD_A, 0.0
-            elif chiral_m:
-                bisy_v, pli_v, _ = _score_matches(
-                    ref_clean, ref_lig, pred_lig, tr, aligned_pairs, chiral_m
-                )
-            elif used_fb:
-                bisy_v, pli_v = bisy_nc, pli_nc
-            else:
-                bisy_v, pli_v = CHIRAL_FALLBACK_PENALTY_RMSD_A, 0.0
-            lddt_lp = float(
-                scoring.compute_lddt_lp(ref_clean, pred_st, ref_mol=ref_mol, pred_mol=pred_mol)
-            )
-            sub_m = _nonchiral_matches(sub_mol, pred_mol)
-            d_sub: float | None = None
-            if sub_m:
-                best_sq = min(
-                    float(np.mean(np.sum((pred_lig[list(m)] - sub_lig_in_ref) ** 2, axis=1)))
-                    for m in sub_m
-                )
-                d_sub = round(math.sqrt(best_sq), 6)
-            quad, tyr_sh, asp_c1 = measure_receptor_quadrant(pred_st, _WORKER_REF_7H2O)
-            tyr_s, asp_s, _ = sa_geom.classify_quadrant(
-                tyr161_oh_shift_a=tyr_sh, asp129_chi1_deg=asp_c1
-            )
-            pass_gs15 = (
-                (bisy_v < OFFICIAL_BISY_MAX_A) and (pli_v > OFFICIAL_LDDT_PLI_MIN) and raw_stereo_ok
-            )
-            pass_off = pass_gs15 and tet_vol_ok and pb27_ok
-            pass_tri = (
-                (bisy_v < TRIAGE_BISY_MAX_A)
-                and (pli_v > TRIAGE_LDDT_PLI_MIN)
-                and raw_stereo_ok
-                and tet_vol_ok
-                and pb27_ok
-            )
-            pass_g15 = (bisy_nc < OFFICIAL_BISY_MAX_A) and (pli_nc > OFFICIAL_LDDT_PLI_MIN)
-            pass_g20 = (bisy_nc < TRIAGE_BISY_MAX_A) and (pli_nc > TRIAGE_LDDT_PLI_MIN)
-            out.append(
-                CofoldPoolPoseRecord(
-                    target_id=tid,
-                    engine=eng,
-                    seed_id=seed_id,
-                    pose_tag=pose_tag,
-                    extract_ok=True,
-                    is_submitted_winner=is_win,
-                    lig_iptm=conf.get("lig_iptm"),
-                    iptm=conf.get("iptm"),
-                    ranking_score=conf.get("ranking_score"),
-                    plddt=conf.get("plddt"),
-                    cal_conf=cal_conf,
-                    bisy_rmsd_a=round(bisy_v, 6),
-                    lddt_pli=round(pli_v, 6),
-                    bisy_rmsd_nonchiral_a=round(bisy_nc, 6),
-                    lddt_pli_nonchiral=round(pli_nc, 6),
-                    lddt_lp=round(lddt_lp, 6),
-                    raw_cif_stereo_ok=raw_stereo_ok,
-                    raw_cif_tet_vol_ok=tet_vol_ok,
-                    raw_min_tet_vol_a3=min_tet_vol,
-                    raw_cif_pb27_pass=pb27_ok,
-                    used_nonchiral_fallback=used_fb,
-                    pass_raw_geom_stereo_1p5=pass_gs15,
-                    pass_raw_official=pass_off,
-                    pass_raw_triage_2p0=pass_tri,
-                    pass_geometry_only_1p5=pass_g15,
-                    pass_geometry_only_2p0=pass_g20,
-                    lig_rmsd_to_submitted_a=d_sub,
-                    cif_quadrant=quad,
-                    cif_tyr161_state=tyr_s.value,
-                    cif_asp129_rotamer=asp_s.value,
-                )
-            )
         except (ValueError, RuntimeError):
             out.append(_failed_pose_record(tid, eng, seed_id, pose_tag, is_win, conf))
+            continue
+
+        r_tr = np.array(tr.mat.tolist(), dtype=np.float64)
+        t_tr = np.array([tr.vec.x, tr.vec.y, tr.vec.z], dtype=np.float64)
+        pred_lig = pred_raw @ r_tr.T + t_tr
+
+        chiral_m = scoring._get_chiral_symmetry_matches(ref_mol, pred_mol)
+        nonchiral_m = _nonchiral_matches(ref_mol, pred_mol)
+        inp_vs_pred = scoring._get_chiral_symmetry_matches(inp_mol, pred_mol)
+        if not (chiral_m or nonchiral_m):
+            out.append(_failed_pose_record(tid, eng, seed_id, pose_tag, is_win, conf))
+            continue
+        raw_stereo_ok = bool(inp_vs_pred)
+        tet_vol_ok, min_tet_vol = check_heavy_tetrahedral_volume(inp_mol, pred_mol, inp_vs_pred)
+        used_fb = (not bool(chiral_m)) and (not bool(inp_vs_ref)) and raw_stereo_ok
+        bisy_nc, pli_nc, _ = _score_matches(
+            ref_clean, ref_lig, pred_lig, tr, aligned_pairs, nonchiral_m or chiral_m
+        )
+        # Gate on raw_stereo_ok FIRST (REV-002): prevents unpenalized leakage when both
+        # crystal and raw CIF invert into the same wrong enantiomer.
+        if not raw_stereo_ok:
+            bisy_v, pli_v = CHIRAL_FALLBACK_PENALTY_RMSD_A, 0.0
+        elif chiral_m:
+            bisy_v, pli_v, _ = _score_matches(
+                ref_clean, ref_lig, pred_lig, tr, aligned_pairs, chiral_m
+            )
+        elif used_fb:
+            bisy_v, pli_v = bisy_nc, pli_nc
+        else:
+            bisy_v, pli_v = CHIRAL_FALLBACK_PENALTY_RMSD_A, 0.0
+        lddt_lp = float(
+            scoring.compute_lddt_lp(ref_clean, pred_st, ref_mol=ref_mol, pred_mol=pred_mol)
+        )
+        sub_m = _nonchiral_matches(sub_mol, pred_mol)
+        d_sub: float | None = None
+        if sub_m:
+            best_sq = min(
+                float(np.mean(np.sum((pred_lig[list(m)] - sub_lig_in_ref) ** 2, axis=1)))
+                for m in sub_m
+            )
+            d_sub = round(math.sqrt(best_sq), 6)
+        try:
+            quad, tyr_sh, asp_c1 = measure_receptor_quadrant(pred_st, _WORKER_REF_7H2O)
+        except (ValueError, RuntimeError):
+            quad, tyr_sh, asp_c1 = "missing", None, None
+        tyr_s, asp_s, _ = sa_geom.classify_quadrant(
+            tyr161_oh_shift_a=tyr_sh, asp129_chi1_deg=asp_c1
+        )
+        pass_gs15 = (
+            (bisy_v < OFFICIAL_BISY_MAX_A) and (pli_v > OFFICIAL_LDDT_PLI_MIN) and raw_stereo_ok
+        )
+        pass_off = pass_gs15 and pb27_ok
+        pass_s08 = pass_off and tet_vol_ok
+        pass_tri = (bisy_v < TRIAGE_BISY_MAX_A) and (pli_v > TRIAGE_LDDT_PLI_MIN) and raw_stereo_ok
+        pass_g15 = (bisy_nc < OFFICIAL_BISY_MAX_A) and (pli_nc > OFFICIAL_LDDT_PLI_MIN)
+        pass_g20 = (bisy_nc < TRIAGE_BISY_MAX_A) and (pli_nc > TRIAGE_LDDT_PLI_MIN)
+        out.append(
+            CofoldPoolPoseRecord(
+                target_id=tid,
+                engine=eng,
+                seed_id=seed_id,
+                pose_tag=pose_tag,
+                extract_ok=True,
+                is_submitted_winner=is_win,
+                lig_iptm=conf.get("lig_iptm"),
+                iptm=conf.get("iptm"),
+                ranking_score=conf.get("ranking_score"),
+                plddt=conf.get("plddt"),
+                cal_conf=cal_conf,
+                bisy_rmsd_a=round(bisy_v, 6),
+                lddt_pli=round(pli_v, 6),
+                bisy_rmsd_nonchiral_a=round(bisy_nc, 6),
+                lddt_pli_nonchiral=round(pli_nc, 6),
+                lddt_lp=round(lddt_lp, 6),
+                raw_cif_stereo_ok=raw_stereo_ok,
+                raw_cif_tet_vol_ok=tet_vol_ok,
+                raw_min_tet_vol_a3=min_tet_vol,
+                raw_cif_pb27_pass=pb27_ok,
+                used_nonchiral_fallback=used_fb,
+                pass_raw_geom_stereo_1p5=pass_gs15,
+                pass_raw_official=pass_off,
+                pass_raw_stage08_strict=pass_s08,
+                pass_raw_triage_2p0=pass_tri,
+                pass_geometry_only_1p5=pass_g15,
+                pass_geometry_only_2p0=pass_g20,
+                lig_rmsd_to_submitted_a=d_sub,
+                cif_quadrant=quad,
+                cif_tyr161_state=tyr_s.value,
+                cif_asp129_rotamer=asp_s.value,
+            )
+        )
     return out
 
 

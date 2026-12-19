@@ -15,9 +15,19 @@ import gemmi
 import numpy as np
 import polars as pl
 from numpy.typing import NDArray
+from rdkit import RDLogger
 
 from scienting.openbind1 import scoring
+from scienting.openbind1.postmortem.chem_utils import (
+    dominant_ligand_altloc,
+    select_orthosteric_unit,
+)
 from scienting.openbind1.postmortem.interactions_summary import summarize_interaction_recovery
+from scienting.openbind1.postmortem.interactions_typing import (
+    AtomPharmType,
+    type_ligand_atoms,
+    type_protein_atom,
+)
 from scienting.openbind1.postmortem.types import PostmortemError
 from scienting.openbind1.structure_analysis import alignment as sa_align
 from scienting.openbind1.structure_analysis import geometry as sa_geom
@@ -87,20 +97,6 @@ class ComplexInteractionProfile:
         }
 
 
-def _dominant_ligand_altloc(residue: gemmi.Residue) -> str | None:
-    """Return highest-occupancy non-empty altloc on ``residue`` matching Stage-02 interactions."""
-    alt_occs: dict[str, list[float]] = {}
-    for atom in residue:
-        if atom.element.name == "H":
-            continue
-        alt = "" if atom.altloc == "\x00" else atom.altloc.strip().upper()
-        if alt:
-            alt_occs.setdefault(alt, []).append(float(atom.occ))
-    if not alt_occs:
-        return None
-    return max(alt_occs, key=lambda a: (float(np.mean(alt_occs[a])), a == "A"))
-
-
 def _select_orthosteric_lig(model: gemmi.Model) -> gemmi.Residue:
     """Select the orthosteric ``LIG`` closest to the NS3 S1 quartet (matching ``scoring.py``)."""
     candidates = [res for ch in model for res in ch if res.name.upper() == "LIG"]
@@ -121,13 +117,13 @@ def _extract_protein_frame(
 ) -> tuple[
     FloatArray,
     FloatArray,
-    list[tuple[str, int, str, str, str]],
+    list[tuple[str, int, str, str, str, AtomPharmType]],
     list[tuple[ResKey, FloatArray, FloatArray]],
 ]:
-    """Collect canonical heavy-atom coordinates, vdW radii, metadata, and aromatic rings."""
+    """Collect canonical heavy-atom coords, vdW radii, chemical types, and aromatic rings."""
     p_coords: list[FloatArray] = []
     p_radii: list[float] = []
-    p_meta: list[tuple[str, int, str, str, str]] = []
+    p_meta: list[tuple[str, int, str, str, str, AtomPharmType]] = []
     p_rings: list[tuple[ResKey, FloatArray, FloatArray]] = []
     for ch_lbl, offset, umap in (
         ("A", sa_types.CANONICAL_NS2B_RANGE[0], unit["m_a"]),
@@ -139,7 +135,9 @@ def _extract_protein_frame(
             for aname, (xyz, elem, _, _) in amap.items():
                 p_coords.append(xyz)
                 p_radii.append(sa_geom.vdw_radius_for_element(elem))
-                p_meta.append((ch_lbl, rnum, rname, aname, elem))
+                p_meta.append(
+                    (ch_lbl, rnum, rname, aname, elem, type_protein_atom(rname, aname, elem))
+                )
             for atom_names in _PROTEIN_RING_SPECS.get(rname, ()):
                 if all(an in amap for an in atom_names):
                     pts = np.array([amap[an][0] for an in atom_names], dtype=np.float64)
@@ -154,31 +152,30 @@ def _extract_protein_frame(
 
 
 def extract_complex_interactions(
-    st_raw: gemmi.Structure, ref_7h2o: sa_align.ReferenceFrame7H2O
+    st_raw: gemmi.Structure,
+    ref_7h2o: sa_align.ReferenceFrame7H2O,
+    *,
+    smiles: str | None = None,
 ) -> ComplexInteractionProfile:
-    """Extract canonical residue-level 3D interactions and buried SASA in the native frame."""
+    """Extract chemically typed canonical 3D interactions and buried SASA in the native frame."""
     st = st_raw.clone()
     for ch in st[0]:
         for res in ch:
             if (std := scoring._std_aa_name(res.name)) != res.name:
                 res.name = std
     lig_res = _select_orthosteric_lig(st[0])
-    lig_alt = _dominant_ligand_altloc(lig_res)
+    lig_alt = dominant_ligand_altloc(lig_res)
     if not (lig_amap := sa_align.select_best_altloc_heavy_atoms(lig_res, preferred_altloc=lig_alt)):
         raise PostmortemError("Missing or empty LIG residue for interaction recovery profiling")
     l_names = list(lig_amap)
     l_xyz = np.array([lig_amap[n][0] for n in l_names], dtype=np.float64)
     l_elems = [lig_amap[n][1] for n in l_names]
+    l_types = type_ligand_atoms(lig_amap, smiles=smiles)
     l_rad = np.array([sa_geom.vdw_radius_for_element(e) for e in l_elems], dtype=np.float64)
     units = sa_align.find_protease_units(st, ref_7h2o)
     if not units:
         raise PostmortemError("No canonical ZIKV protease unit detected for interaction profiling")
-    unit = min(
-        units,
-        key=lambda u: scoring._chain_min_dist_to_points(
-            [*u["m_a"].values(), *u["m_b"].values()], l_xyz
-        ),
-    )
+    unit = select_orthosteric_unit(units, l_xyz)
     p_xyz, p_rad, p_meta, p_rings = _extract_protein_frame(unit, preferred_altloc=lig_alt)
     dmat = np.linalg.norm(l_xyz[:, None, :] - p_xyz[None, :, :], axis=2)
     sasa_free = float(np.sum(sa_geom.compute_shrake_rupley_sasa(l_xyz, l_rad)))
@@ -194,7 +191,7 @@ def extract_complex_interactions(
     delta_sasa = max(0.0, sasa_free - sasa_bound)
     c4a, hb, hyd, sb, xb = (set[ResKey]() for _ in range(5))
     lig_dmat = np.linalg.norm(l_xyz[:, None, :] - l_xyz[None, :, :], axis=2)
-    for li, lelem in enumerate(l_elems):
+    for li, (lelem, ltype) in enumerate(zip(l_elems, l_types, strict=True)):
         c_nbr: FloatArray | None = None
         if lelem in sa_types.HALOGEN_DONOR_ELEMENTS and l_xyz.shape[0] > 1:
             row_d = lig_dmat[li].copy()
@@ -210,25 +207,21 @@ def extract_complex_interactions(
                 c_nbr = l_xyz[nbr_i]
         for pi in np.flatnonzero(dmat[li] <= _PAIR_CUTOFF_A):
             dist = float(dmat[li, pi])
-            pch, prnum, prname, paname, pelem = p_meta[int(pi)]
+            pch, prnum, prname, paname, pelem, ptype = p_meta[int(pi)]
             rkey = (pch, prnum)
             if dist <= sa_types.HYDROPHOBIC_MAX_DIST_A:
                 c4a.add(rkey)
-            if dist <= sa_types.HBOND_MAX_DIST_A and lelem in ("N", "O") and pelem in ("N", "O"):
-                hb.add(rkey)
-            if dist <= sa_types.HYDROPHOBIC_MAX_DIST_A and lelem == "C" and pelem == "C":
-                hyd.add(rkey)
-            is_sb = (
-                lelem == "N"
-                and prname in sa_types.ACIDIC_RESIDUES
-                and paname in sa_types.ACIDIC_SIDECHAIN_O_ATOMS
-            ) or (
-                lelem == "O"
-                and prname in sa_types.BASIC_RESIDUES
-                and paname in sa_types.BASIC_SIDECHAIN_N_ATOMS
-            )
+            is_sb = (ltype.cationic and ptype.anionic) or (ltype.anionic and ptype.cationic)
             if dist <= sa_types.SALT_BRIDGE_MAX_DIST_A and is_sb:
                 sb.add(rkey)
+            if (
+                dist <= sa_types.HBOND_MAX_DIST_A
+                and not is_sb
+                and ((ltype.hbd and ptype.hba) or (ltype.hba and ptype.hbd))
+            ):
+                hb.add(rkey)
+            if dist <= sa_types.HYDROPHOBIC_MAX_DIST_A and ltype.hydrophobic and ptype.hydrophobic:
+                hyd.add(rkey)
             if (
                 pelem in sa_types.HALOGEN_ACCEPTOR_ELEMENTS
                 and paname != "N"
@@ -279,14 +272,20 @@ def _profile_sets(prof: ComplexInteractionProfile) -> dict[str, frozenset[Any]]:
     }
 
 
-def _interaction_worker(task: tuple[str, str, str, str]) -> dict[str, Any]:
+def _interaction_worker(task: tuple[str, str | None, str, str, str]) -> dict[str, Any]:
     """Profile crystal, S5, and S10 native interactions for one target."""
     if _WORKER_REF_7H2O is None:
         raise PostmortemError("Interaction worker invoked before 7H2O reference initialization")
-    tid, ref_txt, s5_txt, s10_txt = task
-    exp_p = extract_complex_interactions(gemmi.read_pdb_string(ref_txt), _WORKER_REF_7H2O)
-    s5_p = extract_complex_interactions(gemmi.read_pdb_string(s5_txt), _WORKER_REF_7H2O)
-    s10_p = extract_complex_interactions(gemmi.read_pdb_string(s10_txt), _WORKER_REF_7H2O)
+    tid, smiles, ref_txt, s5_txt, s10_txt = task
+    exp_p = extract_complex_interactions(
+        gemmi.read_pdb_string(ref_txt), _WORKER_REF_7H2O, smiles=smiles
+    )
+    s5_p = extract_complex_interactions(
+        gemmi.read_pdb_string(s5_txt), _WORKER_REF_7H2O, smiles=smiles
+    )
+    s10_p = extract_complex_interactions(
+        gemmi.read_pdb_string(s10_txt), _WORKER_REF_7H2O, smiles=smiles
+    )
     exp_sets = _profile_sets(exp_p)
     row: dict[str, Any] = {
         "target_id": tid,
@@ -324,8 +323,10 @@ def _interaction_worker(task: tuple[str, str, str, str]) -> dict[str, Any]:
 
 
 def _init_worker(ref_7h2o_pdb_str: str) -> None:
-    """Initialize per-process 7H2O reference frame."""
+    """Initialize per-process 7H2O reference frame and silence RDKit warnings."""
     global _WORKER_REF_7H2O
+    rdlogger: Any = RDLogger
+    rdlogger.DisableLog("rdApp.warning")
     _WORKER_REF_7H2O = sa_align.load_reference_7h2o(Path(ref_7h2o_pdb_str))
 
 
@@ -338,10 +339,11 @@ def run_interaction_recovery_audit(
     ref_7h2o_pdb: Path,
     df_per_target: pl.DataFrame,
     df_cf: pl.DataFrame,
+    target_smiles: Mapping[str, str] | None = None,
     workers: int = 8,
 ) -> tuple[pl.DataFrame, dict[str, Any]]:
     """Run native 3D interaction recovery for S5 and S10 across all 400 targets."""
-    tasks: list[tuple[str, str, str, str]] = []
+    tasks: list[tuple[str, str | None, str, str, str]] = []
     with (
         zipfile.ZipFile(track1_physics_zip, "r") as z5,
         zipfile.ZipFile(submission_zip, "r") as z10,
@@ -353,6 +355,7 @@ def run_interaction_recovery_audit(
             tasks.append(
                 (
                     tid,
+                    target_smiles.get(tid) if target_smiles is not None else None,
                     rpath.read_text(encoding="utf-8", errors="replace"),
                     z5.read(f"{tid}.pdb").decode("utf-8", errors="replace"),
                     z10.read(f"{tid}.pdb").decode("utf-8", errors="replace"),

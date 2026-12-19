@@ -2,7 +2,7 @@
 
 This guide traces the exact commands behind [Scienting](https://scient.ing/)'s final [OpenBind Blind Challenge 1](https://huggingface.co/spaces/openadmet/openbind-blind-challenge-1) submission (`results/releases/submission.zip`, `sha256: 730f804fb3f5...`, `73.0%` / `146/200` public-200 success, `400/400` [PoseBusters](https://github.com/maabuu/posebusters) `v0.6.5`).
 Read [`stages/README.md`](stages/README.md) for equations, design guardrails, and physical caveats at each stage.
-Check [`CHECKPOINTS.md`](CHECKPOINTS.md), [`data/README.md`](data/README.md), [`results/README.md`](results/README.md), and [`results/audit/checkpoint_manifest.json`](results/audit/checkpoint_manifest.json) for all `474` checkpoint digests.
+Check [`CHECKPOINTS.md`](CHECKPOINTS.md), [`data/README.md`](data/README.md), [`results/README.md`](results/README.md), and [`results/audit/checkpoint_manifest.json`](results/audit/checkpoint_manifest.json) for all `479` checkpoint digests.
 
 ## 0. Environment Setup, Modes, and Prerequisites
 
@@ -11,10 +11,10 @@ The workflow in [`workflow/Snakefile`](workflow/Snakefile) runs in two explicit 
 
 | Mode / Workflow Target | Prerequisites on Disk | Runtime Environment | Scope |
 |---|---|---|---|
-| **Fresh-clone offline checks** (`check-all`, manifest, `verify-provenance`, `dag-check-gpu`, live `verify`) | Git clone only (`submission.zip` and `track1_physics_trunk.zip` tracked in Git) | Local `pixi run -e dev` | Lint, strict `mypy`, `221` tests (`~40 s`), `474` checkpoint checks, `195-aa` MSA hashes, live `submission.zip` certification, and `38`-job `full_gpu` DAG. |
+| **Fresh-clone offline checks** (`check-all`, manifest, `verify-provenance`, `dag-check-gpu`, live `verify`) | Git clone only (`submission.zip` and `track1_physics_trunk.zip` tracked in Git) | Local `pixi run -e dev` | Lint, strict `mypy`, `226` tests (`~40 s`), `479` checkpoint checks, `195-aa` MSA hashes, live `submission.zip` certification, and `38`-job `full_gpu` DAG. |
 | **`mode=replay`** (default, CPU-only) | `6` external input release assets (`6` co-folding chunk tarballs; `track1_physics_trunk.zip` tracked in Git) | Local `pixi run -e dev` or `containers/core_cpu.sif` | Verifies inputs, runs Stage-08 assembly (`base_assembly.zip` -> `submission.zip`), and clears Stage-09 gates. |
 | **`mode=full_gpu`** (end-to-end) | Public Stage-07 weights at `/weights` + network for Stage-01 `provsnap` | `--use-singularity` (`core_cpu.sif`, `physics_soak.sif`, `cofold.sif`) | Fetches `955` raw files, rebuilds Stages `02`–`07`, runs generalized Stage-08 assembly, and certifies outputs. |
-| **Opt-in Stage-10 audits** | Tracked `submission.zip` (`risk-triage-audit` also needs `logs/09_verification_passed.ok`, companion archives, and all `154` `receptors_154/*.pdb`) | `pixi run -e dev` (`pocket_prior`, `stage0_gate`) or `pixi run -e gnina-audit` (`risk-triage-audit`) | Runs `GATE-001`, soft receptor-state prior, or post-hoc zero-leaderboard risk triage. |
+| **Opt-in Stage-10 audits** | Tracked `submission.zip` (`risk-triage-audit` also needs `logs/09_verification_passed.ok`, companion archives, and all `154` `receptors_154/*.pdb`; `run_postmortem_analysis` needs gitignored unblinded crystals, full leaderboard CSV, `base_assembly.zip`, and `6` co-fold tarballs) | `pixi run -e dev` (`pocket_prior`, `stage0_gate`), `pixi run -e gnina-audit` (`risk-triage-audit`), or `pixi run -e default` / `-e physics` (`postmortem`) | Runs `GATE-001`, soft receptor-state prior, post-hoc zero-leaderboard risk triage, or the unblinded `11`-Parquet post-mortem audit. |
 
 ### Fresh-Clone Offline Smoke Checks (Zero External Archives)
 
@@ -24,10 +24,10 @@ Run these commands right after cloning to verify code quality, OpenStructure par
 # Install the locked developer and verification environment:
 pixi install --locked -e dev
 
-# Run ruff, strict mypy, and all 221 offline pytest items (~40 s):
+# Run ruff, strict mypy, and all 226 offline pytest items (~40 s):
 pixi run -e dev check-all
 
-# Verify all 474 Stage 01-10 checkpoint entries and tracked SHA-256 digests:
+# Verify all 479 Stage 01-10 checkpoint entries and tracked SHA-256 digests:
 pixi run -e dev python scripts/build_checkpoint_manifest.py --check
 
 # Verify Stage-01 lockfile presence and offline 195-aa MSA SHA-256 hashes (< 2 s):
@@ -225,7 +225,7 @@ Every PDB in `results/releases/submission.zip` clears seven orthogonal release g
 
 Verify what each Stage-09 command actually runs.
 Inside [`workflow/rules/09_verification.smk`](workflow/rules/09_verification.smk), `certify_submission_archive` checks the `submission.zip` SHA-256 and the live Stage-08 certification ledger in `submission.telemetry.json`.
-Rules `run_pytest_suite` and `run_static_checks` execute all `221` pytest items (`10/10` OpenStructure `2.12.0` parity), `ruff`, and strict `mypy`.
+Rules `run_pytest_suite` and `run_static_checks` execute all `226` pytest items (`10/10` OpenStructure `2.12.0` parity), `ruff`, and strict `mypy`.
 Standalone CLI checks cover less ground.
 Calling `scienting-openbind1 verify --posebusters` runs **MDAnalysis-free** `validate_submission_zip` (`gemmi`, `RDKit`, and `PoseBusters`).
 That CLI skips Gate 2 (isolated official `MDAnalysis`) and Gate 6 (banned receptors and locked-122 drift); see [`stages/09_verification/README.md`](stages/09_verification/README.md) for full `MDAnalysis` re-verification via `scripts/package_and_verify_submission.py`.
@@ -237,14 +237,14 @@ pixi run -e dev snakemake --cores 12 logs/09_verification_passed.ok
 # Live MDAnalysis-free re-check (gemmi + RDKit + PoseBusters PB-27) on tracked submission.zip:
 pixi run -e dev scienting-openbind1 verify --posebusters results/releases/submission.zip
 
-# Run static checks, all 221 pytest items (10/10 OST 2.12.0 parity), and the manifest audit:
+# Run static checks, all 226 pytest items (10/10 OST 2.12.0 parity), and the manifest audit:
 pixi run -e dev check-all
 pixi run -e dev python scripts/build_checkpoint_manifest.py --check
 ```
 
 ---
 
-## Stage 10 (Opt-In) — Falsification, Receptor-State Prior, and Post-Hoc Risk-Triage Audits
+## Stage 10 (Opt-In) — Falsification, Receptor-State Prior, Risk-Triage, and Post-Mortem Audits
 
 **Rules:** [`workflow/rules/10_audits.smk`](workflow/rules/10_audits.smk) · **Docs:** [`stages/10_audits/README.md`](stages/10_audits/README.md)
 
@@ -257,6 +257,9 @@ Rebuilding that audit requires three local prerequisites.
 Ensure `logs/09_verification_passed.ok` (from `replay`), companion Stage-06/07/08 archives, and all `154` standardized receptors under `data/holo_library/receptors_154/*.pdb` (from `mode=full_gpu`) exist first.
 Mind the threshold: risk triage flags failures at `BiSyRMSD >= 2.0 Å` or `lDDT-PLI <= 0.80`, looser than the official `< 1.5 Å` leaderboard cutoff.
 
+The fourth audit (`run_postmortem_analysis`) evaluates frozen `submission.zip` and `track1_physics_trunk.zip` against locally staged, gitignored unblinded crystals (`data/raw/structure-dataset-unblinded/`) and the full `56`-entry leaderboard (`data/raw/structure_leaderboard_rpahli8m.csv`), writing `11` coordinate-free Parquets under `data/processed/postmortem_*.parquet` and [`results/audit/postmortem_summary.json`](results/audit/postmortem_summary.json).
+Supply pinned `base_assembly.zip` and the `6` co-fold chunk tarballs alongside `--require-release-assets` to include the `5,560`-pose co-fold oracle and `+7` surgical-patch audits, and use `pixi run -e physics` with `--write-s5-pb27-audit --write-cofold-pool-pb27-audit --pb27-only` to regenerate both standalone PoseBusters `v0.6.5` ledgers without unblinded crystals.
+
 ```bash
 # Soft Tyr161/Asp129 receptor-state prior audit (forces only this rule):
 pixi run -e dev snakemake -f --cores 4 results/audit/pocket_prior_summary.json
@@ -267,4 +270,8 @@ pixi run -e dev snakemake -f --cores 4 results/audit/stage0_verdict.json
 # Post-hoc zero-leaderboard failure-risk triage (isolated gnina-audit env; installs gnina v1.3.3;
 # requires logs/09_verification_passed.ok, companion archives, and all 154 receptors_154/*.pdb):
 pixi run -e gnina-audit risk-triage-audit
+
+# Unblinded Stage-10 post-mortem audit (requires gitignored unblinded crystals, full leaderboard CSV,
+# and release assets when passing --require-release-assets; see stages/10_audits/README.md):
+pixi run -e default python scripts/run_postmortem_analysis.py --require-release-assets --workers 8
 ```

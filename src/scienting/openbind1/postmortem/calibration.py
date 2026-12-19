@@ -234,7 +234,7 @@ def _cal_row(
     alo, ahi = pm.murcko_cluster_bootstrap_ci(yv, sv, sc_v, pm.compute_auroc, n_boot=nb, seed=sd)
     plo, phi = pm.murcko_cluster_bootstrap_ci(yv, sv, sc_v, pm.compute_auprc, n_boot=nb, seed=sd)
     if is_prob:
-        pc = np.clip(sv, 0.0, 1.0)
+        pc = pm.validate_probs(sv)
         ca, cb = pm.fit_logistic_recalibration(yv, pc)
         p1 = (pm.compute_brier(yv, pc), pm.compute_bss(yv, pc), pm.compute_logloss(yv, pc))
         p2 = (pm.compute_ece_uniform(yv, pc), pm.compute_ece_adaptive(yv, pc))
@@ -277,12 +277,8 @@ def build_confidence_calibration_table(
                     continue
                 vals = extract_f64(sub, col, mode)
                 m = np.isfinite(vals) & np.isfinite(y_all)
-                if (
-                    sn == "all_400"
-                    and has_t1_t2
-                    and not (
-                        np.any(m & (tr_arr == "Track-1")) and np.any(m & (tr_arr == "Track-2"))
-                    )
+                if has_t1_t2 and not (
+                    np.any(m & (tr_arr == "Track-1")) and np.any(m & (tr_arr == "Track-2"))
                 ):
                     continue
                 if int(np.sum(m)) >= 10:

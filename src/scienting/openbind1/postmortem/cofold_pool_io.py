@@ -57,6 +57,7 @@ class CofoldPoolPoseRecord:
     used_nonchiral_fallback: bool
     pass_raw_geom_stereo_1p5: bool
     pass_raw_official: bool
+    pass_raw_stage08_strict: bool
     pass_raw_triage_2p0: bool
     pass_geometry_only_1p5: bool
     pass_geometry_only_2p0: bool

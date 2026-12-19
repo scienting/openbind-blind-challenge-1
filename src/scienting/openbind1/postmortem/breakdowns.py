@@ -128,6 +128,11 @@ def build_risk_coverage_table(df: pl.DataFrame) -> pl.DataFrame:
     return pl.DataFrame(rows, schema=RC_COLS, orient="row")
 
 
+def _is_missing_num(col: str) -> pl.Expr:
+    """Return True for Polars null or IEEE NaN in numeric column ``col``."""
+    return pl.col(col).is_null() | pl.col(col).cast(pl.Float64).is_nan()
+
+
 def _bin_num(
     df: pl.DataFrame,
     out_c: str,
@@ -136,15 +141,20 @@ def _bin_num(
     labels: Sequence[str],
     *,
     le: bool,
+    null_label: str = "unknown",
 ) -> pl.Expr | None:
-    """Build null-safe numeric bin expression if ``out_c`` is absent and ``src`` is present."""
+    """Build null/NaN-safe numeric bin expression if ``out_c`` is absent and ``src`` is present."""
     if out_c in df.columns or src not in df.columns:
         return None
     rules = [
         ((pl.col(src) <= e) if le else (pl.col(src) < e), lb)
         for e, lb in zip(edges, labels[:-1], strict=True)
     ]
-    return priority_case([(pl.col(src).is_null(), "unknown"), *rules], labels[-1]).alias(out_c)
+    missing_rules = [
+        (pl.col(src).cast(pl.Float64).is_nan(), "unknown"),
+        (pl.col(src).is_null(), null_label),
+    ]
+    return priority_case([*missing_rules, *rules], labels[-1]).alias(out_c)
 
 
 def _ensure_bin_columns(df: pl.DataFrame) -> pl.DataFrame:
@@ -185,6 +195,7 @@ def _ensure_bin_columns(df: pl.DataFrame) -> pl.DataFrame:
             (3.0, 4.0),
             split_spec("<3.0A_tight 3.0-4.0A_contact >=4.0A_none"),
             le=False,
+            null_label=">=4.0A_none",
         ),
         _bin_num(
             df,
@@ -204,6 +215,7 @@ def _ensure_bin_columns(df: pl.DataFrame) -> pl.DataFrame:
         )
         st = (
             (undef, "undefined_stereo"),
+            (_is_missing_num("defined_stereo_centers"), "unknown"),
             (pl.col("defined_stereo_centers") == 0, "achiral"),
             (pl.col("defined_stereo_centers") == 1, "1_center"),
         )
@@ -216,6 +228,7 @@ def _ensure_bin_columns(df: pl.DataFrame) -> pl.DataFrame:
         )
         occ = (
             (alt, "altloc"),
+            (_is_missing_num("lig_mean_occupancy"), "unknown"),
             (pl.col("lig_mean_occupancy") >= 0.99, "full_1.0"),
             (pl.col("lig_mean_occupancy") >= 0.80, "high_0.8-0.99"),
         )

@@ -180,7 +180,7 @@ class UnblindedCrystalRecord:
     has_modeled_dmso: bool
     n_dmso: int
     cosolvents_csv: str
-    exp_min_symmate_dist_a: float
+    exp_min_symmate_dist_a: float | None
     exp_has_symmate_contact_lt_4a: bool
     exp_has_symmate_contact_lt_3a: bool
     exp_n_symmate_atoms_lt_4a: int

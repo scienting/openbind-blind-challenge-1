@@ -39,6 +39,8 @@ def _sha256_file(path: Path) -> str:
 
 def _extract_protein_only_pdb(st: gemmi.Structure) -> str:
     """Return heavy-atom amino-acid-only receptor PDB mirroring ``validation/gates.py``."""
+    if len(st) == 0:
+        raise ValueError("Empty structure model encountered during protein extraction")
     prot = st.clone()
     prot.remove_alternative_conformations()
     prot.remove_hydrogens()
@@ -54,7 +56,9 @@ def _extract_protein_only_pdb(st: gemmi.Structure) -> str:
     return prot.make_pdb_string()
 
 
-def _extract_ligand_explicit_conect(pdb_text: str, smiles: str) -> Chem.Mol:
+def _extract_ligand_explicit_conect(
+    pdb_text: str, smiles: str, *, strict_formal_charge: bool = True
+) -> Chem.Mol:
     """Extract ligand preserving explicit PDB CONECT topology (matching ``validation/gates.py``)."""
     lig_and_conect = [
         ln
@@ -82,22 +86,58 @@ def _extract_ligand_explicit_conect(pdb_text: str, smiles: str) -> Chem.Mol:
         )
     if raw_lig.GetNumHeavyAtoms() > 1 and not has_conect:
         raise ValueError("Explicit-CONECT records missing for multi-atom ligand PDB")
+    pdb_charges = sorted(
+        (a.GetSymbol(), int(a.GetFormalCharge()))
+        for a in raw_lig.GetAtoms()
+        if a.GetAtomicNum() > 1 and a.GetFormalCharge() != 0
+    )
+    exp_charges = sorted(
+        (a.GetSymbol(), int(a.GetFormalCharge()))
+        for a in tmpl.GetAtoms()
+        if a.GetAtomicNum() > 1 and a.GetFormalCharge() != 0
+    )
+    if strict_formal_charge and pdb_charges != exp_charges:
+        raise ValueError(
+            f"Ligand formal-charge mismatch: PDB={pdb_charges} vs SMILES={exp_charges}"
+        )
+    exp_heavy_bonds = sum(
+        1
+        for b in tmpl.GetBonds()
+        if b.GetBeginAtom().GetAtomicNum() > 1 and b.GetEndAtom().GetAtomicNum() > 1
+    )
+    conect_heavy_bonds = sum(
+        1
+        for b in raw_lig.GetBonds()
+        if b.GetBeginAtom().GetAtomicNum() > 1 and b.GetEndAtom().GetAtomicNum() > 1
+    )
+    if conect_heavy_bonds != exp_heavy_bonds:
+        raise ValueError(
+            f"Ligand heavy-bond count mismatch: CONECT={conect_heavy_bonds} "
+            f"vs SMILES={exp_heavy_bonds}"
+        )
+    raw_atom_charges = [int(a.GetFormalCharge()) for a in raw_lig.GetAtoms()]
     allchem: Any = AllChem
     lig_bo = allchem.AssignBondOrdersFromTemplate(tmpl, raw_lig)
+    if not strict_formal_charge and pdb_charges != exp_charges:
+        # Preserve valid PDB pH-4.8 charges (e.g. historical S5 [nH+]) so SanitizeMol rejects
+        # valence-breaking corrupt charges while allowing valid protonation states through PB-27.
+        for idx, q in enumerate(raw_atom_charges):
+            if q != 0 and lig_bo.GetAtomWithIdx(idx).GetFormalCharge() != q:
+                lig_bo.GetAtomWithIdx(idx).SetFormalCharge(q)
     Chem.SanitizeMol(lig_bo)
     return Chem.RemoveAllHs(lig_bo)
 
 
-def _pb27_worker(task: tuple[str, str, str]) -> dict[str, Any]:
+def _pb27_worker(task: tuple[str, str, str, bool]) -> dict[str, Any]:
     """Run PoseBusters redock (27 non-RMSD checks) on one PDB complex inside a worker."""
     from scienting.openbind1.validation.gates import _run_posebusters_dock
 
     rdlogger: Any = RDLogger
     rdlogger.DisableLog("rdApp.warning")
-    tid, smiles, pdb_text = task
+    tid, smiles, pdb_text, strict_fc = task
     st = gemmi.read_pdb_string(pdb_text)
     try:
-        lig_mol = _extract_ligand_explicit_conect(pdb_text, smiles)
+        lig_mol = _extract_ligand_explicit_conect(pdb_text, smiles, strict_formal_charge=strict_fc)
     except Exception as exc:
         return {
             "target_id": tid,
@@ -150,12 +190,13 @@ def run_archive_pb27_audit(
     target_smiles: Mapping[str, str],
     out_json: Path,
     workers: int = 8,
+    strict_formal_charge: bool = False,
 ) -> dict[str, Any]:
     """Run PoseBusters v0.6.5 ``redock`` (27 non-RMSD checks) across a 400-target PDB archive."""
     pb_version = _require_posebusters_version()
     if not archive_zip.is_file():
         raise PostmortemError(f"Release archive not found for PB-27 audit: {archive_zip}")
-    tasks: list[tuple[str, str, str]] = []
+    tasks: list[tuple[str, str, str, bool]] = []
     with zipfile.ZipFile(archive_zip, "r") as zf:
         members = set(zf.namelist())
         for tid in sorted(target_smiles):
@@ -163,7 +204,7 @@ def run_archive_pb27_audit(
             if mname not in members:
                 raise PostmortemError(f"Missing {mname} in archive {archive_zip.name}")
             pdb_s = zf.read(mname).decode("utf-8", errors="replace")
-            tasks.append((tid, target_smiles[tid], pdb_s))
+            tasks.append((tid, target_smiles[tid], pdb_s, strict_formal_charge))
     if workers <= 1:
         rows = [_pb27_worker(t) for t in tasks]
     else:
@@ -229,6 +270,8 @@ def _cofold_pb27_target_worker(
                 st = gemmi.make_structure_from_block(
                     gemmi.cif.read_string(cif_bytes.decode("utf-8", errors="replace")).sole_block()
                 )
+                if len(st) == 0:
+                    raise ValueError("Empty CIF model encountered")
                 comp_id = next(
                     (
                         str(res.name)
@@ -243,6 +286,20 @@ def _cofold_pb27_target_worker(
                 lig_mol, _ = scoring.extract_ligand_mol_from_structure(st, comp_id, smiles)
                 lig_3d = _prepare_3d_mol_for_posebusters(lig_mol)
                 prot_path.write_text(_extract_protein_only_pdb(st), encoding="utf-8")
+            except (ValueError, RuntimeError) as exc:
+                rows.append(
+                    {
+                        "target_id": tid,
+                        "engine": eng,
+                        "pose_tag": ptag,
+                        "extract_ok": False,
+                        "pb_pass": False,
+                        "pb_n_fail": 1,
+                        "pb_failed_checks": f"extract_failed:{type(exc).__name__}",
+                    }
+                )
+                continue
+            try:
                 df = buster.bust([lig_3d], tmpl_3d, str(prot_path))
                 row0 = df.iloc[0]
                 failed = [
@@ -265,16 +322,16 @@ def _cofold_pb27_target_worker(
                         "pb_failed_checks": ";".join(failed),
                     }
                 )
-            except (ValueError, RuntimeError) as exc:
+            except Exception as exc:
                 rows.append(
                     {
                         "target_id": tid,
                         "engine": eng,
                         "pose_tag": ptag,
-                        "extract_ok": False,
+                        "extract_ok": True,
                         "pb_pass": False,
                         "pb_n_fail": 1,
-                        "pb_failed_checks": f"extract_failed:{type(exc).__name__}",
+                        "pb_failed_checks": f"posebusters_runtime_error:{type(exc).__name__}",
                     }
                 )
     return rows

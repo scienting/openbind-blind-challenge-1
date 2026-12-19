@@ -63,12 +63,14 @@ _STRAT_COLS: tuple[str, ...] = (
 
 def mcnemar_exact_p(n_rescued: int, n_regressed: int) -> float:
     """Return exact two-sided binomial McNemar p-value for discordant paired outcomes."""
+    if n_rescued < 0 or n_regressed < 0:
+        raise ValueError(f"McNemar counts must be non-negative, got ({n_rescued}, {n_regressed})")
     n = n_rescued + n_regressed
-    if n <= 0:
+    if n == 0:
         return 1.0
     k = min(n_rescued, n_regressed)
-    tail = sum(math.comb(n, i) for i in range(k + 1)) / float(1 << n)
-    return min(1.0, 2.0 * tail)
+    tail = sum(math.comb(n, i) for i in range(k + 1)) / (1 << n)
+    return min(1.0, 2.0 * float(tail))
 
 
 def _paired_slice(
@@ -126,6 +128,16 @@ def _paired_slice(
         if "murcko_scaffold" not in df.columns:
             raise ValueError("_paired_slice(with_ci=True) requires 'murcko_scaffold' column")
         clusters = [str(v) for v in df["murcko_scaffold"].fill_null("NONE").to_list()]
+        ci_keys = (
+            "delta_pp_ci95",
+            "delta_bisy_mean_ci95",
+            "delta_pli_mean_ci95",
+            "delta_lp_mean_ci95",
+        )
+        if len(set(clusters)) < 2:
+            for key in ci_keys:
+                rec[key] = [math.nan, math.nan]
+            return rec
         dp = s10p.astype(np.float64) - s5p.astype(np.float64)
         db, dpl, dlp = b10 - b5, p10 - p5, l10 - l5
         b_dp = np.empty(n_boot, dtype=np.float64)
@@ -137,12 +149,7 @@ def _paired_slice(
             b_db[bi] = float(np.mean(db[idx]))
             b_pl[bi] = float(np.mean(dpl[idx]))
             b_lp[bi] = float(np.mean(dlp[idx]))
-        for key, vals in (
-            ("delta_pp_ci95", b_dp),
-            ("delta_bisy_mean_ci95", b_db),
-            ("delta_pli_mean_ci95", b_pl),
-            ("delta_lp_mean_ci95", b_lp),
-        ):
+        for key, vals in zip(ci_keys, (b_dp, b_db, b_pl, b_lp), strict=True):
             lo, hi = np.percentile(vals, [2.5, 97.5])
             rec[key] = [round(float(lo), 4), round(float(hi), 4)]
     return rec
@@ -256,8 +263,19 @@ def summarize_physics_vs_cofold(
     )
     t1_hits = int(t1["s10_pass_official"].cast(pl.Int64).sum())
     s5_hid, s10_hid = s5_hits - s5_pub, s10_hits - s10_pub
-    max_t1_bisy = float(t1["delta_bisy_rmsd_a"].abs().max() or 0.0)  # type: ignore[arg-type]
-    max_t1_rmsd = float(t1["rmsd_s5_s10_a"].max() or 0.0)  # type: ignore[arg-type]
+
+    def _strict_max(ser: pl.Series, *, take_abs: bool = False) -> float:
+        if ser.len() == 0:
+            return 0.0
+        if ser.null_count() > 0:
+            return math.nan
+        arr = np.asarray(ser.cast(pl.Float64).to_numpy(), dtype=np.float64)
+        if not bool(np.all(np.isfinite(arr))):
+            return math.nan
+        return float(np.max(np.abs(arr) if take_abs else arr))
+
+    max_t1_bisy = _strict_max(t1["delta_bisy_rmsd_a"], take_abs=True)
+    max_t1_rmsd = _strict_max(t1["rmsd_s5_s10_a"])
     s5_pb_cnt = (
         int(df_cf["s5_pass_pb27"].cast(pl.Int64).sum()) if "s5_pass_pb27" in df_cf.columns else None
     )
@@ -316,7 +334,7 @@ def summarize_physics_vs_cofold(
         "top_10_rescues": [
             dict(r)
             for r in t2.filter(pl.col("outcome_2x2") == "cofold_rescued")
-            .sort("delta_bisy_rmsd_a")
+            .sort(["delta_bisy_rmsd_a", "target_id"])
             .select(list(_CASE_COLS))
             .head(10)
             .iter_rows(named=True)
@@ -324,7 +342,7 @@ def summarize_physics_vs_cofold(
         "all_regressions": [
             dict(r)
             for r in t2.filter(pl.col("outcome_2x2") == "cofold_regressed")
-            .sort("delta_bisy_rmsd_a", descending=True)
+            .sort(["delta_bisy_rmsd_a", "target_id"], descending=[True, False])
             .select(list(_CASE_COLS))
             .iter_rows(named=True)
         ],

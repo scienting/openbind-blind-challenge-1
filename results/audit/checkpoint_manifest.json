@@ -35,7 +35,7 @@
       "09": 3,
       "10": 25
     },
-    "git_tracked_total_bytes": 41466131,
+    "git_tracked_total_bytes": 41459205,
     "release_asset_total_bytes": 268714235
   },
   "checkpoints": [
@@ -4139,8 +4139,8 @@
       "rule": "run_postmortem_analysis",
       "path": "data/processed/postmortem_cofold_pool_oracle.parquet",
       "storage_class": "git_tracked",
-      "sha256": "b49a235b264aa7c28ae5857634d46d8919f80805e6b0d332d9716de63ba46f80",
-      "bytes": 401812,
+      "sha256": "36e788dc37d71f7c287e335fd602cee28277cf4d74c7292cd13336d68273f9d6",
+      "bytes": 402801,
       "description": "Coordinate-free 5,560-pose raw dual-engine co-fold pool OST-parity evaluation table (278 unlocked targets x 20 poses) supporting oracle ceilings and causal E2 soak audits."
     },
     {
@@ -4148,8 +4148,8 @@
       "rule": "run_postmortem_analysis",
       "path": "data/processed/postmortem_confidence_calibration.parquet",
       "storage_class": "git_tracked",
-      "sha256": "8cc5e89b7b3f4f7ea4530e0140c740a60f7aac8ca588b74a0580c0743ce29fc2",
-      "bytes": 29946,
+      "sha256": "4c2b1d3beaa01d65245771179171185dd4f5b1fb97977938c95704d7c8e1b5ce",
+      "bytes": 25837,
       "description": "Post-mortem discrimination, calibration, Brier/BSS, ECE, and Murcko-bootstrap CI table across thresholds (1.5 A & 2.0 A), strata, and confidence predictors."
     },
     {
@@ -4157,8 +4157,8 @@
       "rule": "run_postmortem_analysis",
       "path": "data/processed/postmortem_interaction_recovery.parquet",
       "storage_class": "git_tracked",
-      "sha256": "ead93b45ebee8130e19c225f67ee07fb3925f8f13e26a90b6baff7a826aaffed",
-      "bytes": 88775,
+      "sha256": "d3abc2b43b96d6b501aa35d539cd496a57bff412f382ea4ee6060061f00f0b7b",
+      "bytes": 84684,
       "description": "Native-frame 3D interaction, key ZIKV pharmacophore, and buried-SASA recovery table comparing S5 and S10 against all 400 unblinded crystals."
     },
     {
@@ -4175,8 +4175,8 @@
       "rule": "run_postmortem_analysis",
       "path": "data/processed/postmortem_per_target.parquet",
       "storage_class": "git_tracked",
-      "sha256": "85072aa69098bd20c77977471c401ed788cb428ff84192ea296b48868654777f",
-      "bytes": 266316,
+      "sha256": "2cd2a14a862d77d2553b89a1f1a5f14cc0d9b95ead9bbb03000e9bb02a1098de",
+      "bytes": 266401,
       "description": "Post-mortem 400-target evaluation, error decomposition, stereo audit, pre-registered confidence/PI residuals, pocket-state match, and failure taxonomy."
     },
     {
@@ -4202,8 +4202,8 @@
       "rule": "run_postmortem_analysis",
       "path": "data/processed/postmortem_stratified_breakdown.parquet",
       "storage_class": "git_tracked",
-      "sha256": "0977a547631223e5c3542f7745369c49324ba3ab2f620dbb9ce3705b96ac2182",
-      "bytes": 16598,
+      "sha256": "6858c2c78bbc88ee61b2fb2281fe22ddafec38798a31f559a2f85703bb0c9820",
+      "bytes": 16560,
       "description": "Post-mortem multi-dimensional accuracy, geometry, and calibration breakdown across tracks, engines, policies, chemistry, triage tiers, and crystal confounders."
     },
     {
@@ -4220,8 +4220,8 @@
       "rule": "run_postmortem_analysis",
       "path": "data/processed/postmortem_unblinded_crystals.parquet",
       "storage_class": "git_tracked",
-      "sha256": "c6151d9907e7c1791dfddffb7857781e83aed0c8a31efdbbb387bff0fb7d08ac",
-      "bytes": 84851,
+      "sha256": "2dda7f9360007c1863fcf3d8fc85096b15f1c5ac71a9e8a5046bcab148fb3569",
+      "bytes": 84828,
       "description": "Coordinate-free post-mortem crystallographic quality, P4_3 2 2 lattice, symmetry-mate contact, bridging-water, and 7H2O-frame pocket plasticity table (400 crystals)."
     },
     {
@@ -4283,8 +4283,8 @@
       "rule": "run_postmortem_analysis",
       "path": "results/audit/postmortem_summary.json",
       "storage_class": "git_tracked",
-      "sha256": "86a0d94f33701d1d4d65bfd606f71f5dd4d2001df2e0b1fad5cb9fafa45a9120",
-      "bytes": 214554,
+      "sha256": "6679046737f4d78873cb3d73d7af83f23890dc3820e47a11694c6466bf78e6d3",
+      "bytes": 214815,
       "description": "Post-mortem master audit ledger pinning cryptographic anchors, official scorer parity, confidence calibration, pocket-prior validation, S5-vs-S10 counterfactual, 5,560-pose PB-27-certified co-fold pool oracle and causal E2 soak audit, exact +7 surgical-patch audit, 81-SDF A5 merge oracle, native 3D interaction recovery, and leaderboard summary."
     },
     {

@@ -82,9 +82,10 @@ def _top1_selector_vs_s10(
         if engine_filter is None
         else df_pool_t2.filter(pl.col("engine") == engine_filter)
     )
-    # Valid extracted poses rank ahead of extract_ok=False; null scores sort last.
+    # Valid extracted poses rank ahead of extract_ok=False; NaN and null scores sort last.
     top1 = (
-        sub.sort(
+        sub.with_columns(pl.col(score_col).cast(pl.Float64).fill_nan(None))
+        .sort(
             ["target_id", "extract_ok", score_col, "pose_tag"],
             descending=[False, True, True, False],
             nulls_last=[False, False, True, False],
@@ -183,11 +184,14 @@ def summarize_cofold_pool_oracle(
         ]
     ).join(df_cf.select(["target_id", "s5_pass_official"]), on="target_id", how="inner")
     joined_u = meta.join(t_oracles, on="target_id", how="inner")
+    if joined_u.filter(~pl.col("unlocked")).height > 0:
+        raise PostmortemError("Co-fold pool contains locked (unlocked=False) targets")
     t2 = joined_u.filter(pl.col("selected_engine") != "track1_physics")
     reverts = joined_u.filter(pl.col("selected_engine") == "track1_physics").sort("target_id")
     locked = meta.filter(~pl.col("unlocked"))
     if joined_u.height != 278:
         raise PostmortemError(f"Expected 278 unlocked co-fold targets, got {joined_u.height}")
+    n_total = locked.height + joined_u.height
 
     k_locked = _csum(locked["s5_pass_official"])
     k_u_off = _csum(joined_u["oracle_20_official_pass"])
@@ -286,6 +290,7 @@ def summarize_cofold_pool_oracle(
         d_bisy_nc = (sub["bisy_rmsd_a"] - sub["raw_bisy_nc_a"]).to_list()
         blk = _paired_transition_block(raw_p, shp_p, d_bisy, d_pli, d_lp, d_shift)
         blk["raw_pb27_pass_count"] = _csum(sub["raw_cif_pb27_pass"])
+        blk["raw_tet_vol_pass_count"] = _csum(sub["raw_cif_tet_vol_ok"])
         blk["geom_stereo_no_pb27_raw_hits"] = sum(raw_gs)
         blk["geom_stereo_no_pb27_rescued"] = sum(
             (not r) and s for r, s in zip(raw_gs, shp_p, strict=True)
@@ -355,15 +360,17 @@ def summarize_cofold_pool_oracle(
         },
         "full400_hybrid_ceilings": {
             "locked122_s5_plus_unlocked278_oracle20_official_pb27": _rate_block(
-                k_locked + k_u_off, 400
+                k_locked + k_u_off, n_total
             ),
             "locked122_s5_plus_unlocked278_oracle20_geom_stereo_no_pb27": _rate_block(
-                k_locked + k_u_gs, 400
+                k_locked + k_u_gs, n_total
             ),
-            "locked122_s5_plus_unlocked278_oracle20_geom": _rate_block(k_locked + k_u_geom, 400),
-            "all400_s5_or_oracle20_official_pb27": _rate_block(k_locked + k_u_e_off, 400),
-            "all400_s5_or_oracle20_geom_stereo_no_pb27": _rate_block(k_locked + k_u_e_gs, 400),
-            "all400_s5_or_oracle20_geom": _rate_block(k_locked + k_u_e_geom, 400),
+            "locked122_s5_plus_unlocked278_oracle20_geom": _rate_block(
+                k_locked + k_u_geom, n_total
+            ),
+            "all400_s5_or_oracle20_official_pb27": _rate_block(k_locked + k_u_e_off, n_total),
+            "all400_s5_or_oracle20_geom_stereo_no_pb27": _rate_block(k_locked + k_u_e_gs, n_total),
+            "all400_s5_or_oracle20_geom": _rate_block(k_locked + k_u_e_geom, n_total),
         },
         "track2_miss_decomposition": {
             "n_track2_misses": n_t2_miss,

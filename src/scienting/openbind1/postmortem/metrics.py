@@ -10,18 +10,23 @@ from collections.abc import Callable, Iterator, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
+from scienting.openbind1.postmortem.metrics_selective import (
+    DEFAULT_RISK_COVERAGES as DEFAULT_RISK_COVERAGES,
+)
+from scienting.openbind1.postmortem.metrics_selective import (
+    compute_pi_diagnostics as compute_pi_diagnostics,
+)
+from scienting.openbind1.postmortem.metrics_selective import (
+    compute_risk_coverage_curve as compute_risk_coverage_curve,
+)
+
 type FloatArray = NDArray[np.float64]
 type MetricFn = Callable[[FloatArray, FloatArray], float]
 
-DEFAULT_LOGLOSS_EPS = 1.0e-12
-DEFAULT_RECAL_EPS = DEFAULT_RECAL_RIDGE = 1.0e-6
+DEFAULT_LOGLOSS_EPS, DEFAULT_RECAL_EPS, DEFAULT_RECAL_RIDGE = 1.0e-12, 1.0e-6, 1.0e-6
 DEFAULT_WILSON_Z95, FISHER_PROB_REL_TOL = 1.959963984540054, 1.0 + 1.0e-12
 DEFAULT_RANDOM_SEED, MIN_VARIANCE_EPS = 20261218, 1.0e-15
 SIGMOID_CLIP_BOUND, PROB_DOMAIN_TOL = 30.0, 1.0e-9
-DEFAULT_RISK_COVERAGES = tuple(round(0.10 + 0.05 * i, 2) for i in range(19))
-_PI_S = "coverage frac_below_lo frac_above_hi mean_width median_width winkler_score"
-_RC_S = "coverage_target n_retained actual_coverage selective_fail_rate selective_pass_rate"
-_PI_KEYS, _RC_KEYS = tuple(_PI_S.split()), tuple(_RC_S.split())
 
 
 def _pair(a: FloatArray, b: FloatArray, na: str, nb: str) -> tuple[FloatArray, FloatArray]:
@@ -34,7 +39,7 @@ def _pair(a: FloatArray, b: FloatArray, na: str, nb: str) -> tuple[FloatArray, F
     return xa, xb
 
 
-def _probs(p: FloatArray) -> FloatArray:
+def validate_probs(p: FloatArray) -> FloatArray:
     """Validate probabilities lie in [0, 1] within floating-point tolerance."""
     if p.size > 0 and (
         float(np.min(p)) < -PROB_DOMAIN_TOL or float(np.max(p)) > 1.0 + PROB_DOMAIN_TOL
@@ -57,11 +62,12 @@ def _average_ranks(arr: FloatArray) -> FloatArray:
 def compute_auroc(y_true: FloatArray, scores: FloatArray) -> float:
     """Compute exact Mann-Whitney U ROC-AUC; returns ``nan`` on single-class inputs."""
     y, s = _pair(y_true, scores, "y_true", "scores")
-    pos = y > 0.5
-    if (n_pos := int(np.sum(pos))) in (0, y.size):
+    if (n_pos := int(np.sum(pos := y > 0.5))) in (0, y.size):
         return math.nan
-    u = float(np.sum(_average_ranks(s)[pos])) - 0.5 * n_pos * (n_pos + 1)
-    return float(u / (n_pos * (y.size - n_pos)))
+    return float(
+        (float(np.sum(_average_ranks(s)[pos])) - 0.5 * n_pos * (n_pos + 1))
+        / (n_pos * (y.size - n_pos))
+    )
 
 
 def compute_auprc(y_true: FloatArray, scores: FloatArray) -> float:
@@ -80,7 +86,7 @@ def compute_auprc(y_true: FloatArray, scores: FloatArray) -> float:
 def compute_brier(y_true: FloatArray, probs: FloatArray) -> float:
     """Compute mean squared probability error (Brier score)."""
     y, p = _pair(y_true, probs, "y_true", "probs")
-    return math.nan if y.size == 0 else float(np.mean((_probs(p) - y) ** 2))
+    return math.nan if y.size == 0 else float(np.mean((validate_probs(p) - y) ** 2))
 
 
 def compute_bss(y_true: FloatArray, probs: FloatArray) -> float:
@@ -88,7 +94,7 @@ def compute_bss(y_true: FloatArray, probs: FloatArray) -> float:
     y, p = _pair(y_true, probs, "y_true", "probs")
     if y.size == 0 or (denom := float(np.mean(y)) * (1.0 - float(np.mean(y)))) <= 0.0:
         return math.nan
-    return float(1.0 - float(np.mean((_probs(p) - y) ** 2)) / denom)
+    return float(1.0 - float(np.mean((validate_probs(p) - y) ** 2)) / denom)
 
 
 def compute_logloss(
@@ -100,7 +106,7 @@ def compute_logloss(
     y, p_raw = _pair(y_true, probs, "y_true", "probs")
     if y.size == 0:
         return math.nan
-    p = np.clip(_probs(p_raw), eps, 1.0 - eps)
+    p = np.clip(validate_probs(p_raw), eps, 1.0 - eps)
     return float(-np.mean(y * np.log(p) + (1.0 - y) * np.log(1.0 - p)))
 
 
@@ -111,7 +117,8 @@ def compute_ece_uniform(y_true: FloatArray, probs: FloatArray, *, n_bins: int = 
     y, p_raw = _pair(y_true, probs, "y_true", "probs")
     if y.size == 0:
         return math.nan
-    p, edges, ece, n_f = _probs(p_raw), np.linspace(0.0, 1.0, n_bins + 1), 0.0, float(y.size)
+    p, edges = validate_probs(p_raw), np.linspace(0.0, 1.0, n_bins + 1)
+    ece, n_f = 0.0, float(y.size)
     for b in range(n_bins):
         m = (p >= edges[b]) & (p <= edges[b + 1] if b == n_bins - 1 else p < edges[b + 1])
         if (cnt := int(np.sum(m))) > 0:
@@ -126,7 +133,7 @@ def compute_ece_adaptive(y_true: FloatArray, probs: FloatArray, *, n_bins: int =
     y, p_raw = _pair(y_true, probs, "y_true", "probs")
     if y.size == 0:
         return math.nan
-    p = _probs(p_raw)
+    p = validate_probs(p_raw)
     order = np.argsort(p, kind="mergesort")
     ps, ys = p[order], y[order]
     starts = np.flatnonzero(np.concatenate(([True], ps[1:] != ps[:-1])))
@@ -186,7 +193,7 @@ def fit_logistic_recalibration(
     if not (0.0 < eps < 0.5):
         raise ValueError(f"eps must lie in (0, 0.5), got {eps}")
     y, p_raw = _pair(y_true, probs, "y_true", "probs")
-    p = np.clip(_probs(p_raw), eps, 1.0 - eps)
+    p = np.clip(validate_probs(p_raw), eps, 1.0 - eps)
     if y.size < 2 or int(np.sum(y > 0.5)) in (0, y.size):
         return (math.nan, math.nan)
     x = np.log(p / (1.0 - p))
@@ -199,8 +206,7 @@ def fit_logistic_recalibration(
         w, diff = pr * (1.0 - pr), pr - y
         g0, g1 = float(np.sum(diff)) + r * a, float(np.dot(diff, x)) + r * b
         h00, h01, h11 = float(np.sum(w)) + r, float(np.dot(w, x)), float(np.dot(w, x * x)) + r
-        det = h00 * h11 - h01 * h01
-        if det <= 0.0:
+        if (det := h00 * h11 - h01 * h01) <= 0.0:
             break
         da, db, step = (h11 * g0 - h01 * g1) / det, (-h01 * g0 + h00 * g1) / det, 1.0
         while step >= 1.0e-8:
@@ -223,15 +229,9 @@ def wilson_ci95(k: int, n: int, *, z: float = DEFAULT_WILSON_Z95) -> tuple[float
     if n == 0:
         return (math.nan, math.nan)
     p, z2, nf = float(k) / float(n), z * z, float(n)
-    denom = 1.0 + z2 / nf
-    ctr = (p + z2 / (2.0 * nf)) / denom
-    hlf = (z / denom) * math.sqrt((p * (1.0 - p) + z2 / (4.0 * nf)) / nf)
-    return (max(0.0, ctr - hlf), min(1.0, ctr + hlf))
-
-
-def _lc(n: int, k: int) -> float:
-    """Compute log binomial coefficient via ``math.lgamma``."""
-    return math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1)
+    d = 1.0 + z2 / nf
+    c, h = (p + z2 / (2.0 * nf)) / d, (z / d) * math.sqrt((p * (1.0 - p) + z2 / (4.0 * nf)) / nf)
+    return (max(0.0, c - h), min(1.0, c + h))
 
 
 def exact_fisher_2x2(a: int, b: int, c: int, d: int) -> tuple[float, float]:
@@ -242,6 +242,10 @@ def exact_fisher_2x2(a: int, b: int, c: int, d: int) -> tuple[float, float]:
     r1, r2, c1 = a + b, c + d, a + c
     if r1 + r2 == 0:
         return (math.nan, 1.0)
+
+    def _lc(n: int, k: int) -> float:
+        return math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1)
+
     ld = _lc(r1 + r2, c1)
     p_thr = math.exp(_lc(r1, a) + _lc(r2, c1 - a) - ld) * FISHER_PROB_REL_TOL
     lo_x, hi_x = max(0, c1 - r2), min(r1, c1)
@@ -265,8 +269,7 @@ def cochran_armitage_trend_test(
     if tot_n <= 0.0 or tot_k <= 0.0 or tot_k >= tot_n:
         return (math.nan, math.nan)
     dt = t - float(np.dot(n, t)) / tot_n
-    var = (tot_k / tot_n) * (1.0 - tot_k / tot_n) * float(np.dot(n, dt * dt))
-    if var <= 0.0:
+    if (var := (tot_k / tot_n) * (1.0 - tot_k / tot_n) * float(np.dot(n, dt * dt))) <= 0.0:
         return (math.nan, math.nan)
     z_stat = float(np.dot(k, dt)) / math.sqrt(var)
     return (z_stat, float(math.erfc(abs(z_stat) / math.sqrt(2.0))))
@@ -279,8 +282,7 @@ def phipson_smyth_permutation_pvalue(
     if n_perm < 1:
         raise ValueError(f"n_perm must be >= 1, got {n_perm}")
     y, s = _pair(y_true, scores, "y_true", "scores")
-    pos = y > 0.5
-    if (n_pos := int(np.sum(pos))) in (0, y.size):
+    if (n_pos := int(np.sum(pos := y > 0.5))) in (0, y.size):
         return math.nan
     ranks, rng = _average_ranks(s), np.random.default_rng(seed)
     obs = float(np.sum(ranks[pos])) - 1.0e-12
@@ -291,7 +293,7 @@ def phipson_smyth_permutation_pvalue(
 def _iter_cluster_resamples(
     clusters: Sequence[str], n_rows: int, n_boot: int, seed: int
 ) -> Iterator[NDArray[np.intp]]:
-    """Yield ``n_boot`` index arrays resampling deterministically ordered clusters."""
+    """Validate inputs eagerly and yield ``n_boot`` deterministic cluster-resample arrays."""
     if n_boot < 1 or len(clusters) != n_rows:
         raise ValueError(f"Invalid bootstrap args: n_boot={n_boot}, len={len(clusters)}/{n_rows}")
     buckets: dict[str, list[int]] = {}
@@ -299,8 +301,16 @@ def _iter_cluster_resamples(
         buckets.setdefault(str(cid), []).append(i)
     c_idx = [np.asarray(buckets[k], dtype=np.intp) for k in sorted(buckets)]
     rng, nc = np.random.default_rng(seed), len(c_idx)
-    for _ in range(n_boot):
-        yield np.concatenate([c_idx[int(c)] for c in rng.integers(0, nc, size=nc)])
+    return (
+        np.concatenate([c_idx[int(c)] for c in rng.integers(0, nc, size=nc)]) for _ in range(n_boot)
+    )
+
+
+def _cluster_boot_check(clusters: Sequence[str], n_rows: int, n_boot: int) -> bool:
+    """Validate bootstrap arguments eagerly and return True iff >= 2 unique clusters exist."""
+    if n_boot < 1 or len(clusters) != n_rows:
+        raise ValueError(f"Invalid bootstrap args: n_boot={n_boot}, len={len(clusters)}/{n_rows}")
+    return len({str(c) for c in clusters}) >= 2
 
 
 def murcko_cluster_bootstrap_ci(
@@ -314,11 +324,11 @@ def murcko_cluster_bootstrap_ci(
 ) -> tuple[float, float]:
     """Compute 95% Murcko-scaffold cluster-bootstrap percentile CI ignoring NaN replicates."""
     y, s = _pair(y_true, scores, "y_true", "scores")
-    if y.size == 0:
+    if y.size == 0 or not _cluster_boot_check(clusters, y.size, n_boot):
         return (math.nan, math.nan)
     res = _iter_cluster_resamples(clusters, y.size, n_boot, seed)
     vals = [v for idx in res if math.isfinite(v := float(metric_fn(y[idx], s[idx])))]
-    if not vals:
+    if len(vals) < 2:
         return (math.nan, math.nan)
     lo, hi = np.percentile(np.asarray(vals, dtype=np.float64), [2.5, 97.5])
     return (float(lo), float(hi))
@@ -340,61 +350,18 @@ def paired_murcko_bootstrap_delta(
     va, vb = (float(metric_fn(y, sa)), float(metric_fn(y, sb))) if y.size else (math.nan, math.nan)
     if not (math.isfinite(va) and math.isfinite(vb)):
         return (math.nan, math.nan, math.nan, math.nan)
+    if not _cluster_boot_check(clusters, y.size, n_boot):
+        return (va - vb, math.nan, math.nan, math.nan)
+    res = _iter_cluster_resamples(clusters, y.size, n_boot, seed)
     deltas = [
         da - db
-        for idx in _iter_cluster_resamples(clusters, y.size, n_boot, seed)
+        for idx in res
         if math.isfinite(da := float(metric_fn(y[idx], sa[idx])))
         and math.isfinite(db := float(metric_fn(y[idx], sb[idx])))
     ]
-    if not deltas:
+    if len(deltas) < 2:
         return (va - vb, math.nan, math.nan, math.nan)
     arr = np.asarray(deltas, dtype=np.float64)
     lo, hi = np.percentile(arr, [2.5, 97.5])
     p_min = min(int(np.sum(arr <= 0.0)), int(np.sum(arr >= 0.0)))
     return (va - vb, float(lo), float(hi), float(min(1.0, 2.0 * (p_min + 1) / (arr.size + 1))))
-
-
-def compute_pi_diagnostics(
-    y_obs: FloatArray, y_lo: FloatArray, y_hi: FloatArray, *, alpha: float = 0.10
-) -> dict[str, float]:
-    """Compute empirical coverage, tail miss fractions, widths, and Winkler interval score."""
-    if not (0.0 < alpha < 1.0):
-        raise ValueError(f"alpha must lie in (0, 1), got {alpha}")
-    yo, lo = _pair(y_obs, y_lo, "y_obs", "y_lo")
-    _, hi = _pair(yo, y_hi, "y_obs", "y_hi")
-    if yo.size == 0:
-        return dict.fromkeys(_PI_KEYS, math.nan)
-    if np.any(lo > hi + 1.0e-12):
-        raise ValueError("y_lo exceeds y_hi for at least one observation")
-    bel, abv, w = yo < lo, yo > hi, np.maximum(0.0, hi - lo)
-    wink = w + (2.0 / alpha) * (np.maximum(0.0, lo - yo) + np.maximum(0.0, yo - hi))
-    r1 = (float(np.mean((~bel) & (~abv))), float(np.mean(bel)), float(np.mean(abv)))
-    r2 = (float(np.mean(w)), float(np.median(w)), float(np.mean(wink)))
-    return dict(zip(_PI_KEYS, (*r1, *r2), strict=True))
-
-
-def compute_risk_coverage_curve(
-    y_fail: FloatArray, confidence: FloatArray, *, coverages: Sequence[float] | None = None
-) -> tuple[list[dict[str, float]], float, float]:
-    """Compute tie-invariant selective risk-coverage curve, discrete AURC, and excess E-AURC."""
-    y, conf = _pair(y_fail, confidence, "y_fail", "confidence")
-    if (n := y.size) == 0:
-        return ([], math.nan, math.nan)
-    cov_grid = DEFAULT_RISK_COVERAGES if coverages is None else tuple(float(c) for c in coverages)
-    if any(not (0.0 < c <= 1.0) for c in cov_grid):
-        raise ValueError("coverage targets must lie in (0, 1]")
-    yb, order = (y > 0.5).astype(np.float64), np.argsort(-conf, kind="mergesort")
-    cs, ys = conf[order], yb[order]
-    starts = np.flatnonzero(np.concatenate(([True], cs[1:] != cs[:-1])))
-    counts = np.diff(np.concatenate((starts, [n])))
-    y_exp = np.repeat(np.add.reduceat(ys, starts) / counts, counts)
-    ks = np.arange(1, n + 1, dtype=np.float64)
-    risks, o_risks = np.cumsum(y_exp) / ks, np.cumsum(np.sort(yb)) / ks
-    aurc, aurc_o = float(np.mean(risks)), float(np.mean(o_risks))
-    curve = [
-        dict(zip(_RC_KEYS, (c, float(nr), nr / n, fr, 1.0 - fr), strict=True))
-        for c in cov_grid
-        for nr in (max(1, min(n, round(c * n))),)
-        for fr in (float(risks[nr - 1]),)
-    ]
-    return (curve, aurc, float(aurc - aurc_o))

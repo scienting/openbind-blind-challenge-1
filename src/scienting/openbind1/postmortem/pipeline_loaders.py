@@ -60,6 +60,11 @@ def verify_cryptographic_anchors(
     exp_risk = str(risk_man.get("preregistered_csv_sha256", ""))
     if risk_sha != exp_risk:
         raise PostmortemError(f"risk_triage_csv SHA-256 mismatch: {risk_sha} != {exp_risk}")
+    exp_risk_sub = str(risk_man.get("submission_zip_sha256", ""))
+    if exp_risk_sub != sub_sha:
+        raise PostmortemError(
+            f"risk_manifest submission_zip_sha256 mismatch: {exp_risk_sub} != {sub_sha}"
+        )
     t1_sha = sha256_file(config.track1_physics_zip)
     if t1_sha != EXPECTED_TRACK1_PHYSICS_SHA256:
         raise PostmortemError(f"track1_physics_trunk.zip SHA-256 mismatch: {t1_sha}")
@@ -116,7 +121,7 @@ def extract_telemetry_df(sub_tel: dict[str, Any]) -> pl.DataFrame:
                 "surgical_patch_rule": str(patch["rule"]) if patch is not None else "none",
             }
         )
-    return pl.DataFrame(rows)
+    return pl.DataFrame(rows, infer_schema_length=None)
 
 
 def load_auxiliary_metadata(config: PostmortemConfig) -> pl.DataFrame:

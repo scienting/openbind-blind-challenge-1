@@ -79,10 +79,13 @@ def _build_headline_block(df: pl.DataFrame) -> dict[str, Any]:
 
 
 def _group_counts(df: pl.DataFrame, col: str) -> dict[str, int]:
-    """Return descending frequency counts for a categorical column."""
+    """Return deterministically tie-broken descending frequency counts for a categorical column."""
     return {
         str(r[col]): int(r["len"])
-        for r in df.group_by(col).len().sort("len", descending=True).iter_rows(named=True)
+        for r in df.group_by(col)
+        .len()
+        .sort(["len", col], descending=[True, False])
+        .iter_rows(named=True)
     }
 
 
@@ -147,7 +150,9 @@ def build_postmortem_summary(
     )
     aurc_cols = ["threshold", "subset", "predictor", "n_total", "aurc", "e_aurc"]
     aurc_summary = _select_rows(
-        df_rc.select(aurc_cols).unique().sort(["threshold", "subset", "e_aurc", "aurc"]),
+        df_rc.select(aurc_cols)
+        .unique()
+        .sort(["threshold", "subset", "e_aurc", "aurc", "predictor"]),
         aurc_cols,
     )
     stereo_cols = [
@@ -197,13 +202,13 @@ def build_postmortem_summary(
     ]
     overconf = _select_rows(
         df_per_target.filter(pl.col("fail_official"))
-        .sort(["P_hat_fail", "bisy_rmsd_a"], descending=[False, True])
+        .sort(["P_hat_fail", "bisy_rmsd_a", "target_id"], descending=[False, True, False])
         .head(10),
         case_cols,
     )
     pessimistic = _select_rows(
         df_per_target.filter(pl.col("pass_official"))
-        .sort(["P_hat_fail", "bisy_rmsd_a"], descending=[True, False])
+        .sort(["P_hat_fail", "bisy_rmsd_a", "target_id"], descending=[True, False, False])
         .head(10),
         case_cols,
     )

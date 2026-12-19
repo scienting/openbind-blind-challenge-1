@@ -17,12 +17,18 @@ from numpy.typing import NDArray
 from rdkit import Chem, RDLogger
 
 from scienting.openbind1 import scoring
-from scienting.openbind1._resonance_core import (
-    DEFAULT_MAX_AUTOMORPHISM_MATCHES,
-    _resonance_symmetrize_mol,
-)
 from scienting.openbind1.pocket_prior.featurizer import measure_receptor_quadrant
 from scienting.openbind1.postmortem import types as pm_types
+from scienting.openbind1.postmortem.chem_utils import (
+    classify_stereo as _classify_stereo,
+)
+from scienting.openbind1.postmortem.chem_utils import (
+    dominant_ligand_altloc,
+    select_orthosteric_unit,
+)
+from scienting.openbind1.postmortem.chem_utils import (
+    nonchiral_matches as _nonchiral_matches,
+)
 from scienting.openbind1.postmortem.types import PostmortemError, TargetEvalRecord
 from scienting.openbind1.structure_analysis import alignment as sa_align
 from scienting.openbind1.structure_analysis import geometry as sa_geom
@@ -32,55 +38,6 @@ FloatArray = NDArray[np.float64]
 BoolArray = NDArray[np.bool_]
 _Block = tuple[FloatArray, BoolArray, FloatArray | None, BoolArray | None, FloatArray, BoolArray]
 _WORKER_REF_7H2O: sa_align.ReferenceFrame7H2O | None = None
-
-
-def _nonchiral_matches(
-    query: Chem.Mol, target: Chem.Mol, *, max_matches: int = DEFAULT_MAX_AUTOMORPHISM_MATCHES
-) -> tuple[tuple[int, ...], ...]:
-    """Return resonance-symmetrized non-chiral graph matches of ``query`` onto ``target``."""
-    for neutralize in (False, True):
-        try:
-            q_m = scoring._neutralize_protonation_heavy(query) if neutralize else query
-            t_m = scoring._neutralize_protonation_heavy(target) if neutralize else target
-            q_s, t_s = _resonance_symmetrize_mol(q_m), _resonance_symmetrize_mol(t_m)
-        except (ValueError, RuntimeError):
-            return ()
-        if q_s.GetNumAtoms() != t_s.GetNumAtoms():
-            return ()
-        if raw := t_s.GetSubstructMatches(
-            q_s, uniquify=False, useChirality=False, maxMatches=max_matches
-        ):
-            if len(raw) >= max_matches:
-                raise PostmortemError(f"Non-chiral automorphism count hit ceiling ({max_matches})")
-            return tuple(tuple(int(i) for i in m) for m in raw)
-    return ()
-
-
-def _classify_stereo(
-    inp_mol: Chem.Mol, ref_h: Chem.Mol, pred_h: Chem.Mol, inp_vs_ref: tuple[tuple[int, ...], ...]
-) -> tuple[bool, str, str, str, str]:
-    """Compare input, predicted, and crystal CIP centers independently of prediction parity."""
-    find_c: Any = Chem.FindMolChiralCenters
-    inp_c: list[tuple[int, str]] = list(find_c(inp_mol, includeUnassigned=False))
-    pred_c: list[tuple[int, str]] = list(find_c(pred_h, includeUnassigned=False))
-    ref_c: list[tuple[int, str]] = list(find_c(ref_h, includeUnassigned=False))
-    inp_s, pred_s, ref_s = (
-        ";".join(f"{i}:{lb}" for i, lb in sorted(cs)) for cs in (inp_c, pred_c, ref_c)
-    )
-    if inp_vs_ref:
-        return True, "none", inp_s, pred_s, ref_s
-    if not inp_c:
-        return False, "cis_trans_ring_inversion", inp_s, pred_s, ref_s
-    rmap, m_all = dict(ref_c), _nonchiral_matches(inp_mol, ref_h)
-    diff = (
-        min(sum(1 for i, lb in inp_c if rmap.get(m[i]) != lb) for m in m_all)
-        if m_all
-        else sum(1 for i, lb in inp_c if rmap.get(i) != lb)
-    )
-    if diff == 0:
-        return False, "cis_trans_ring_inversion", inp_s, pred_s, ref_s
-    kind = "enantiomer_inversion" if diff == len(inp_c) else "diastereomer_inversion"
-    return False, kind, inp_s, pred_s, ref_s
 
 
 def _res_pred_coords(
@@ -164,6 +121,7 @@ def _score_matches(
 
 
 def _compute_pocket_errors(
+    ref_raw: gemmi.Structure,
     ref_clean: gemmi.Structure,
     ref_lig: FloatArray,
     r_tr: FloatArray,
@@ -171,20 +129,22 @@ def _compute_pocket_errors(
     aligned_pairs: list[tuple[gemmi.Residue, gemmi.Residue]],
     ref_7h2o: sa_align.ReferenceFrame7H2O,
     target_id: str,
+    lig_alt: str | None,
 ) -> tuple[float, float, float | None, float | None, float | None]:
     """Compute superposed pocket CA/heavy RMSD, Tyr161 OH, Asp129 OD, and Loop157-159 CA errors."""
-    units = sa_align.find_protease_units(ref_clean, ref_7h2o)
+    units = sa_align.find_protease_units(ref_raw, ref_7h2o)
     if not units:
         raise PostmortemError(f"No canonical ZIKV protease unit found for {target_id}")
-    _ud = scoring._chain_min_dist_to_points
-    unit = min(units, key=lambda u: _ud([*u["m_a"].values(), *u["m_b"].values()], ref_lig))
-    amap_id = {id(rr): pr for rr, pr in aligned_pairs}
+    unit = select_orthosteric_unit(units, ref_lig)
+    clean_key = {id(r): (ch.name, str(r.seqid)) for ch in ref_clean[0] for r in ch}
+    raw_key = {id(r): (ch.name, str(r.seqid)) for ch in ref_raw[0] for r in ch}
+    amap_key = {clean_key[id(rr)]: pr for rr, pr in aligned_pairs if id(rr) in clean_key}
     ns2b_0, ns3_0 = sa_types.CANONICAL_NS2B_RANGE[0], sa_types.CANONICAL_NS3_RANGE[0]
     canon = {
         (ch, st + off): (rr, pr)
         for ch, st, umap in (("A", ns2b_0, unit["m_a"]), ("B", ns3_0, unit["m_b"]))
         for off, rr in umap.items()
-        if (pr := amap_id.get(id(rr))) is not None
+        if (rk_raw := raw_key.get(id(rr))) is not None and (pr := amap_key.get(rk_raw)) is not None
     }
     sel = sa_align.select_best_altloc_heavy_atoms
     ca_sq, hv_sq, lp_sq = list[float](), list[float](), list[float]()
@@ -194,7 +154,7 @@ def _compute_pocket_errors(
         if (pair := canon.get(rk)) is None:
             continue
         rr, pr = pair
-        r_at = {an: xyz for an, (xyz, _, _, _) in sel(rr).items()}
+        r_at = {an: xyz for an, (xyz, _, _, _) in sel(rr, preferred_altloc=lig_alt).items()}
         p_tr = {an: (x @ r_tr.T + t_tr, el, b, oc) for an, (x, el, b, oc) in sel(pr).items()}
         p_c = sa_geom.canonicalize_symmetric_sidechain_atoms(rr.name, p_tr, r_at)
         if "CA" in r_at and "CA" in p_c:
@@ -206,11 +166,12 @@ def _compute_pocket_errors(
             od_sq = sum(float(np.sum((p_c[a][0] - r_at[a]) ** 2)) for a in ("OD1", "OD2"))
             asp_err = math.sqrt(0.5 * od_sq)
     for rn in pm_types.LOOP157_159_RESSEQS:
-        if (pair := canon.get(("B", rn))) is not None and "CA" in pair[0] and "CA" in pair[1]:
-            rp, pp = pair[0]["CA"][0].pos, pair[1]["CA"][0].pos
-            p_vec = np.array([pp.x, pp.y, pp.z], dtype=np.float64) @ r_tr.T + t_tr
-            r_vec = np.array([rp.x, rp.y, rp.z], dtype=np.float64)
-            lp_sq.append(float(np.sum((p_vec - r_vec) ** 2)))
+        if (pair := canon.get(("B", rn))) is not None:
+            r_lp = sel(pair[0], preferred_altloc=lig_alt)
+            p_lp = sel(pair[1])
+            if "CA" in r_lp and "CA" in p_lp:
+                p_vec = p_lp["CA"][0] @ r_tr.T + t_tr
+                lp_sq.append(float(np.sum((p_vec - r_lp["CA"][0]) ** 2)))
     if not ca_sq or not hv_sq:
         raise PostmortemError(f"No aligned orthosteric pocket atoms found for {target_id}")
     ca_r, hv_r = math.sqrt(float(np.mean(ca_sq))), math.sqrt(float(np.mean(hv_sq)))
@@ -229,18 +190,30 @@ def evaluate_target_complex(
     rdlogger: Any = RDLogger
     rdlogger.DisableLog("rdApp.warning")
     try:
-        ref_clean = gemmi.read_pdb_string(ref_pdb_text)
+        ref_raw = gemmi.read_pdb_string(ref_pdb_text)
         pred_clean = gemmi.read_pdb_string(pred_pdb_text)
     except Exception as err:
         raise PostmortemError(f"Failed to parse PDB text for {target_id}: {err}") from err
-    if len(ref_clean) == 0 or len(pred_clean) == 0:
+    if len(ref_raw) == 0 or len(pred_clean) == 0:
         raise PostmortemError(f"Empty PDB model encountered for {target_id}")
-    for st in (ref_clean, pred_clean):
-        st.remove_alternative_conformations()
+    for st in (ref_raw, pred_clean):
         for ch in st[0]:
             for res in ch:
                 if (std := scoring._std_aa_name(res.name)) != res.name:
                     res.name = std
+    ref_clean = ref_raw.clone()
+    ref_clean.remove_alternative_conformations()
+    pred_clean.remove_alternative_conformations()
+    lig_cands = [r for ch in ref_raw[0] for r in ch if r.name.upper() == "LIG"]
+    s1_pts = (
+        scoring._all_ns3_s1_quartet_coords(ref_raw[0]) if len(lig_cands) > 1 else np.empty((0, 3))
+    )
+    ref_lig_res = (
+        min(lig_cands, key=lambda r: scoring._chain_min_dist_to_points([r], s1_pts))
+        if (lig_cands and len(s1_pts) > 0)
+        else (lig_cands[0] if lig_cands else None)
+    )
+    lig_alt = dominant_ligand_altloc(ref_lig_res) if ref_lig_res is not None else None
     if (input_raw := Chem.MolFromSmiles(smiles)) is None:
         raise PostmortemError(f"Invalid input SMILES for {target_id}")
     input_mol = Chem.RemoveAllHs(input_raw)
@@ -268,8 +241,15 @@ def evaluate_target_complex(
     inp_vs_pred = scoring._get_chiral_symmetry_matches(input_mol, pred_mol)
     if not (chiral_m or nonchiral_m):
         raise PostmortemError(f"Zero ligand graph matches for {target_id}")
-    used_fb = (not bool(chiral_m)) and (not bool(inp_vs_ref)) and bool(inp_vs_pred)
-    if chiral_m:
+    pred_stereo_ok = bool(inp_vs_pred)
+    used_fb = pred_stereo_ok and (not bool(chiral_m)) and (not bool(inp_vs_ref))
+    if not pred_stereo_ok:
+        best_m = min(
+            nonchiral_m or chiral_m, key=lambda m: float(np.sum((pred_lig[list(m)] - ref_lig) ** 2))
+        )
+        bisy_v = bisy_c = pm_types.CHIRAL_FALLBACK_PENALTY_RMSD_A
+        pli_v = pli_c = 0.0
+    elif chiral_m:
         bisy_v, pli_v, best_m = _score_matches(
             ref_clean, ref_lig, pred_lig, tr, aligned_pairs, chiral_m
         )
@@ -301,7 +281,7 @@ def evaluate_target_complex(
         int_rmsd = 0.0
         rot_comp = float(np.sqrt(np.mean(np.sum(((mapped - c_p) - (ref_lig - c_q)) ** 2, axis=1))))
     p_ca, p_hv, tyr_e, asp_e, lp_ca = _compute_pocket_errors(
-        ref_clean, ref_lig, r_tr, t_tr, aligned_pairs, ref_7h2o, target_id
+        ref_raw, ref_clean, ref_lig, r_tr, t_tr, aligned_pairs, ref_7h2o, target_id, lig_alt
     )
     try:
         sub_q, sub_tyr, sub_asp = measure_receptor_quadrant(pred_clean, ref_7h2o)
